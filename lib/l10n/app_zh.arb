@@ -1,0 +1,800 @@
+{
+    "aboutFlauncher": "关于 LTvLauncher",
+    "addCategory": "添加类别",
+    "addSection": "添加分区",
+    "alphabetical": "按字母顺序",
+    "appCardHighlightAnimation": "应用卡片高亮动画",
+    "appInfo": "应用信息",
+    "appKeyClick": "按键提示音",
+    "applications": "应用",
+    "autoHideAppBar": "自动隐藏状态栏",
+    "hotRecommendations": "热播推荐",
+    "liveButton": "直播按钮",
+    "shelltvNeedInstall": "播放功能需要安装ShellTV（v2.1 版本及以上），是否下载安装？",
+    "shelltvVersionLow": "ShellTV 版本过旧，请升级后使用",
+    "shelltvVersionLowMessage": "当前 ShellTV 版本低于 2.0，播放功能无法正常使用，是否下载安装最新版？",
+    "shelltvFetchingUrl": "正在获取下载地址…",
+    "shelltvInstalling": "正在安装 ShellTV…",
+    "shelltvDownloading": "正在下载 ShellTV…",
+    "shelltvUrlFailed": "获取下载地址失败，请检查网络后重试",
+    "shelltvInstallFailed": "安装失败，请稍后重试",
+    "shelltvInstallDowngradeFailed": "已安装更高版本的 ShellTV，无需重装",
+    "shelltvDisabled": "ShellTV 已停用",
+    "shelltvDisabledMessage": "检测到 ShellTV 处于停用状态，请到应用设置中启用后再观看。",
+    "shelltvNeedInstallPermission": "未开启「安装未知应用」权限，无法安装 ShellTV。请去开启，授权后自动继续下载。",
+    "shelltvWaitingPermission": "等待授权…",
+    "backButtonAction": "返回键行为",
+    "category": "类别",
+    "categories": "类别",
+    "columnCount": "列数",
+    "date": "日期",
+    "dateAndTimeFormat": "日期和时间格式",
+    "delete": "删除",
+    "dialogOptionBackButtonActionDoNothing": "无操作",
+    "dialogOptionBackButtonActionShowScreensaver": "显示屏保",
+    "dialogOptionBackButtonActionShowClock": "显示时钟",
+    "dialogTextNoFileExplorer": "请安装文件管理器以选择图片。",
+    "dialogTitleBackButtonAction": "选择返回键行为",
+    "disambiguateCategoryTitle": "{title}（类别）",
+    "@disambiguateCategoryTitle": {
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "formattedDate": "格式化日期：{dateString}",
+    "@formattedDate": {
+        "placeholders": {
+            "dateString": {
+                "type": "String"
+            }
+        }
+    },
+    "formattedTime": "格式化时间：{timeString}",
+    "@formattedTime": {
+        "placeholders": {
+            "timeString": {
+                "type": "String"
+            }
+        }
+    },
+    "gradient": "渐变",
+    "favoriteApps": "收藏应用",
+    "grid": "网格",
+    "height": "高度",
+    "hide": "隐藏",
+    "hiddenApplications": "已隐藏应用",
+    "launcherSections": "分区",
+    "layout": "布局",
+    "loading": "加载中",
+    "manual": "手动",
+    "modifySection": "修改分区",
+    "mustNotBeEmpty": "不能为空",
+    "name": "名称",
+    "newSection": "新建分区",
+    "noDateFormatSpecified": "未指定日期格式",
+    "noTimeFormatSpecified": "未指定时间格式",
+    "nonTvApplications": "非电视应用",
+    "open": "打开",
+    "orSelectFormatSpecifiers": "或选择格式说明符",
+    "picture": "图片",
+    "removeFrom": "从{name}中移除",
+    "@removeFrom": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "renameCategory": "重命名类别",
+    "reorder": "重新排序",
+    "row": "行",
+    "rowHeight": "行高",
+    "save": "保存",
+    "spacer": "间隔",
+    "spacerMaxHeightRequirement": "必须大于 0 且小于等于 500",
+    "statusBar": "首页",
+    "live": "直播",
+    "settings": "设置",
+    "show": "显示",
+    "showCategoryTitles": "显示类别标题",
+    "showCategoryAppCount": "在类别中显示应用数量",
+    "themes": "主题",
+    "hideHighlightOutlineOnHomescreen": "在主屏幕隐藏高亮边框",
+    "appSelectorTransitionAnimation": "应用选择器转场动画",
+    "sort": "排序",
+    "systemSettings": "系统设置",
+    "developerOptions": "开发者选项",
+    "textAboutDialog": "LTvLauncher 是一款基于 FLauncher 定制的开源 Android TV 桌面启动器。\n\n由 LeanBitLab 开发。\n源代码可在 {repoUrl} 获取。",
+    "@textAboutDialog": {
+        "placeholders": {
+            "repoUrl": {
+                "type": "String"
+            }
+        }
+    },
+    "textEmptyCategory": "此类别为空。",
+    "time": "时间",
+    "titleStatusBarSettingsPage": "选择状态栏中显示的内容",
+    "tvApplications": "电视应用",
+    "type": "类型",
+    "typeInTheDateFormat": "输入日期格式",
+    "typeInTheHourFormat": "输入时间格式",
+    "uninstall": "卸载",
+    "wallpaper": "壁纸",
+    "wallpaperBlur": "模糊处理",
+    "wallpaperBlurOff": "不处理",
+    "withEllipsisAddTo": "添加到…",
+    "timeBasedWallpaper": "按时间切换壁纸",
+    "pickDayWallpaper": "选择日间壁纸",
+    "pickNightWallpaper": "选择夜间壁纸",
+    "accessibility": "无障碍",
+    "defaultLauncherIsDefault": "66TV 是默认桌面",
+    "defaultLauncherNotDefault": "66TV 不是默认桌面",
+    "setAsDefaultLauncher": "设为默认桌面",
+    "defaultLauncherDescription": "设为默认桌面后，按 Home 键将始终返回 66TV。电视开机也会直接进入 66TV。",
+    "inputs": "输入源",
+    "inputSources": "输入源",
+    "backupAndRestore": "备份与恢复",
+    "exportBackup": "导出备份",
+    "importBackup": "导入备份",
+    "exportSuccess": "备份已成功导出到 {path}",
+    "@exportSuccess": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "importSuccess": "备份导入成功",
+    "importConfirm": "确定要导入备份吗？这将会覆盖你当前的设置和布局。",
+    "importError": "导入备份失败：{error}",
+    "@importError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "exportError": "导出备份失败：{error}",
+    "@exportError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "shareBackup": "共享备份",
+    "shareBackupDescription": "与局域网中的其他设备共享备份",
+    "stopSharing": "停止共享",
+    "localNetworkSharingActive": "局域网共享已开启！",
+    "localNetworkSharingInstructions": "将另一台设备连接到同一 Wi-Fi 网络，并在浏览器中打开以下地址：",
+    "localNetworkSharingDetails": "你可以在此下载电视的设置/布局，或将备份文件上传回这台电视。",
+    "failedToStartServer": "启动共享服务失败：{error}",
+    "@failedToStartServer": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationBell": "通知铃铛",
+    "autoHideNotificationBell": "自动隐藏通知铃铛",
+    "continueWatching": "继续观看",
+    "showContinueWatchingOnHome": "在主页显示「继续观看」",
+    "permissionDeniedContinueWatching": "显示「继续观看」需要权限",
+    "interface": "界面",
+    "system": "系统",
+    "accentColor": "强调色",
+    "miscellaneous": "其他",
+    "brightnessScheduler": "亮度定时",
+    "screensaverSettings": "屏保设置",
+    "screensaverClockStyle": "屏保时钟样式",
+    "dataUsagePeriod": "数据使用周期",
+    "notificationAccess": "通知访问权限",
+    "notificationAccessPrompt": "通知访问权限需要在系统设置中开启，是否前往？",
+    "granted": "已授予",
+    "permissionRequired": "需要权限",
+    "systemWidePopupAlert": "全局弹窗提醒",
+    "overlayPermissionRequired": "需要悬浮窗权限",
+    "enabled": "已启用",
+    "notEnabled": "未启用",
+    "disabled": "已禁用",
+    "showAppNamesBelowIcons": "在图标下方显示应用名称",
+    "dataUsage": "数据使用",
+    "networkIndicator": "网络",
+    "homeButtonFix": "Home 键修复（Google TV）",
+    "startOnBoot": "开机时启动 (Google TV / Fire TV)",
+    "appLanguage": "语言",
+    "systemDefault": "跟随系统",
+    "english": "英语",
+    "spanish": "西班牙语",
+    "ukrainian": "乌克兰语",
+    "chinese": "中文",
+    "french": "法语",
+    "german": "德语",
+    "japanese": "日语",
+    "portuguese": "葡萄牙语",
+    "russian": "俄语",
+    "italian": "意大利语",
+    "hindi": "印地语",
+    "korean": "韩语",
+    "arabic": "阿拉伯语",
+    "turkish": "土耳其语",
+    "slovenian": "斯洛文尼亚语",
+    "hebrew": "希伯来语",
+    "hidePersistentNotifications": "隐藏常驻通知",
+    "hidePersistentNotificationsDesc": "隐藏后台服务和系统常驻通知",
+    "blockedNotificationApps": "已屏蔽的应用",
+    "blockAppNotifications": "屏蔽通知",
+    "unblockAppNotifications": "取消屏蔽通知",
+    "noBlockedApps": "暂无已屏蔽的应用",
+    "persistentNotification": "常驻",
+    "unblockAll": "全部取消屏蔽",
+    "weather": "天气",
+    "showWeatherWarnings": "显示降雨及天气预警",
+    "temperatureUnit": "温度单位",
+    "celsius": "摄氏度 (°C)",
+    "fahrenheit": "华氏度 (°F)",
+    "breezyWeatherSetupHint": "安装 Breezy Weather 并在其设置中开启“本地数据共享”/“Gadgetbridge”以显示天气和降雨预警。",
+    "displayAndScreensaver": "屏幕保护",
+    "notifications": "通知",
+    "continueWatchingDescription": "在主屏幕上显示支持的应用最近观看的电影和电视剧",
+    "continueWatchingPermissionDesc": "需要特殊权限才能读取电视应用的观看历史记录：",
+    "requestPermission": "请求权限",
+    "dismiss": "关闭",
+    "openApp": "打开",
+    "notificationOptions": "通知选项",
+    "noBlockedAppsDesc": "当前所有应用均允许显示通知",
+    "notificationsAllowed": "允许通知",
+    "notificationsBlocked": "已屏蔽通知",
+    "dpadDismissHint": "左键: 关闭 • 确定: 选项",
+    "screensaverAnimation": "屏幕保护动画",
+    "screensaverAnimationBounce": "DVD 弹跳",
+    "screensaverAnimationBounceSubtitle": "经典 DVD 图标边缘碰撞变色弹跳",
+    "screensaverAnimationFade": "极简淡入淡出",
+    "screensaverAnimationFadeSubtitle": "在不同位置平滑淡出与淡入",
+    "screensaverAnimationScatter": "字符散开",
+    "screensaverAnimationScatterSubtitle": "趣味跳跃字符",
+    "autoAddNewApps": "将新安装的应用添加到启动器",
+    "ok": "确定",
+    "cancel": "取消",
+    "accessibilityPermission": "无障碍权限",
+    "addToCategory": "添加到分类",
+    "allHiddenProgramsRestored": "已恢复所有隐藏的节目",
+    "appsWithContinueWatching": "支持继续观看的应用",
+    "cardSize": "卡片大小",
+    "clearCustomBanner": "清除自定义横幅",
+    "customName": "自定义名称",
+    "customNameEllipsis": "自定义…",
+    "selectName": "选择名称",
+    "sectionFavorites": "收藏夹",
+    "sectionMoviesShows": "影视",
+    "sectionMusic": "音乐",
+    "sectionGames": "游戏",
+    "sectionEntertainment": "娱乐",
+    "sectionLiveTv": "直播",
+    "sectionSports": "体育",
+    "sectionNews": "新闻",
+    "sectionTools": "工具",
+    "episodeVideoDetails": "剧集与视频详情",
+    "failedToClearBanner": "清除自定义横幅失败：{error}",
+    "failedToSetBanner": "设置自定义横幅失败：{error}",
+    "hideNearlyFinished": "隐藏快看完的条目",
+    "lastUsed": "最近使用",
+    "maximumItems": "最大条目数",
+    "notificationAccessAdb": "通知读取权限（需 ADB 授予）",
+    "openAppInfo": "打开应用信息",
+    "overlayPermission": "悬浮窗权限",
+    "playResume": "播放 / 继续",
+    "playbackPercentage": "播放百分比",
+    "playbackProgressBar": "播放进度条",
+    "setCustomBanner": "设置自定义横幅",
+    "watchNextAccessAdb": "Watch Next 权限（需 ADB 授予）",
+    "clearAll": "全部清除",
+    "exportFailed": "导出失败",
+    "exportSuccessTitle": "导出成功",
+    "importLabel": "导入",
+    "importFailed": "导入失败",
+    "importSuccessTitle": "导入成功",
+    "shareFailed": "分享失败",
+    "noBackupFilesFound": "未找到备份文件",
+    "failedToShareBackup": "分享备份失败：{error}",
+    "supportAndDonate": "支持与捐赠",
+    "addToFavorites": "加入收藏",
+    "removeFromFavorites": "取消收藏",
+    "autoUpdateWallpaper": "自动更新",
+    "wallpaperUpdateInterval": "更新频率",
+    "intervalMinute": "1 分钟",
+    "intervalNever": "不更新",
+    "intervalMinutes": "{count} 分钟",
+    "reorderSectionsHint": "按 ◄ / ► 选中后，用 ▲ / ▼ 调整顺序。分隔线以上的分区固定置顶，不可移动；下方的分区不可越过分隔线",
+    "notificationAccessInstructions": "Android TV 没有提供“通知访问”的系统设置界面（用于监听其他应用的通知）。\n\n注意：在电视应用设置中开启“显示通知”仅控制本应用发出的通知，与通知访问无关。\n\n如需授予通知访问权限，请通过 ADB 连接电视并执行：",
+    "overlayPermissionInstructions": "在此设备上无法自动打开悬浮窗权限设置界面。\n\n如需启用悬浮弹窗，请在连接到电视的电脑上通过 ADB 手动授予权限：",
+    "wallpaperSource": "数据源",
+    "wallpaperSourceUrl": "网址",
+    "wallpaperSourceFolder": "本地文件夹",
+    "wallpaperUrl": "壁纸 URL",
+    "wallpaperFolderPath": "文件夹路径",
+    "wallpaperFolderImages": "{count} 张图片",
+    "wallpaperFolderInvalid": "文件夹不存在或没有图片",
+    "browseFolders": "浏览文件夹",
+    "selectThisFolder": "使用此文件夹",
+    "parentFolder": "上级目录",
+    "wallpaperChannelHome": "壁纸（首页）",
+    "wallpaperChannelApps": "背景（应用页）",
+    "wallpaperChannelScreensaver": "屏保",
+    "wallpaperSourceBuiltin": "系统自带",
+    "wallpaperSourceNone": "无（仅色调）",
+    "manualSelectImage": "手动选择图片",
+    "nextImage": "换一张",
+    "autoUpdateBackground": "自动切换背景",
+    "backgroundUpdateInterval": "切换频度",
+    "screensaverUpdateInterval": "图片切换频度",
+    "imageUpdateFailed": "未获取到图片（请检查来源）",
+    "imageApplied": "图片已更新",
+    "screensaverNote": "屏保图片始终自动轮换。",
+    "wallpaperUrlEditingHint": "按 OK 编辑，按返回键完成",
+    "wallpaperUrlHint": "http://... 或 https://...",
+    "wallpaperHomeSection": "主页设置",
+    "wallpaperAppsSection": "应用页设置",
+    "installTitle": "安装应用",
+    "installStorageAccessRequired": "浏览文件需要存储访问权限",
+    "installGrantAccess": "去授权",
+    "installLocal": "本机安装",
+    "installLocalDesc": "浏览 U 盘或本机目录中的 APK",
+    "installPush": "局域网推送",
+    "installPushDesc": "在电脑浏览器上传 APK 到盒子",
+    "unknownSourcesWarning": "「安装未知应用」权限未开启",
+    "openSettingsAction": "去开启",
+    "parentDirectory": "上级目录",
+    "emptyDirectory": "此目录下没有可安装的 APK",
+    "apkInfoSection": "应用信息",
+    "apkLabel": "名称",
+    "iconLabel": "图标",
+    "packageNameLabel": "包名",
+    "versionLabel": "版本",
+    "versionNumberLabel": "版本号",
+    "versionNameLabel": "版本名",
+    "versionCodeLabel": "版本号",
+    "sizeLabel": "大小",
+    "sdkLabel": "SDK（目标/最低）",
+    "noPermissions": "未声明权限",
+    "installAction": "安装",
+    "cancelAction": "取消",
+    "installingTitle": "正在安装…",
+    "installWaitConfirm": "等待系统确认，请在弹窗中选择“安装”",
+    "installSuccessTitle": "安装完成",
+    "installFailedTitle": "安装失败",
+    "installHandoffTitle": "已转交系统安装器",
+    "installHandoffMessage": "请在系统安装界面中完成安装。",
+    "installHandoffFailed": "系统安装器不可用。",
+    "failureBlocked": "被系统阻止（可能被设备策略或家长控制限制）",
+    "failureAborted": "安装已取消",
+    "failureConflict": "签名或版本冲突，请先卸载旧版本再安装",
+    "failureIncompatible": "应用与设备不兼容（CPU 架构或系统版本不符）",
+    "failureInvalid": "安装包无效或已损坏",
+    "failureStorage": "存储空间不足",
+    "failureGeneric": "未知错误",
+    "pushUrlTitle": "在电脑浏览器打开以下地址",
+    "pushWaiting": "等待上传，请保持此页面打开",
+    "pushReceiving": "正在接收",
+    "pushFailedTitle": "服务启动失败",
+    "pushHintSameLan": "电脑需与盒子在同一局域网",
+    "readApkFailed": "无法读取安装包信息",
+    "installTimeout": "等待结果超时，请检查电视上的系统弹窗",
+    "doneAction": "完成",
+    "permissionsLabel": "权限（共 {count} 项）",
+    "@permissionsLabel": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "installSuccessBody": "已安装：{packageName}",
+    "@installSuccessBody": {
+        "placeholders": {
+            "packageName": {
+                "type": "String"
+            }
+        }
+    },
+    "systemApps": "系统自带应用",
+    "systemAppsDesc": "服务器推荐",
+    "downloadFailedHttp": "下载失败 HTTP {code}",
+    "@downloadFailedHttp": {
+        "placeholders": {
+            "code": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadFailed": "下载失败：{error}",
+    "@downloadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadingProgress": "下载中 {name}  {received}{total}",
+    "@downloadingProgress": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "received": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "loadFailed": "加载失败：{error}",
+    "@loadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "retry": "重试",
+    "lanPush": "局域网推送",
+    "restoreBackup": "恢复备份",
+    "restoreOverwriteWarning": "当前设置将被此备份覆盖",
+    "restoreFailed": "恢复失败：{error}",
+    "@restoreFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreAction": "恢复",
+    "saveConfig": "保存配置",
+    "configBackupManager": "配置备份管理",
+    "uploadApkOrBackup": "上传 APK 或备份文件",
+    "storagePermissionRequired": "需要存储权限",
+    "storagePermissionDesc": "导出备份到 内部存储/Download 需要授予存储读写权限。\n\n授权后，即使卸载应用，备份文件也不会丢失。",
+    "exportToPrivateDir": "导出到私有目录",
+    "grantAccess": "去授权",
+    "privateDirWarning": "{path}\n\n注意：此为应用私有目录，卸载应用后备份将被删除。",
+    "@privateDirWarning": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "loadBackupFailed": "加载备份失败: {error}",
+    "@loadBackupFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "noBackupFiles": "暂无备份文件",
+    "phoneDownloadUrl": "手机下载: {url}/backups（与盒子同一WiFi）",
+    "@phoneDownloadUrl": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "phoneDownloadFailed": "手机下载服务启动失败（端口被占用），可在「安装→推送安装」重试",
+    "phoneDownloadStarting": "手机下载服务启动中…",
+    "storageAccessWarning": "未授予「所有文件访问权限」，无法读取内部存储的备份",
+    "confirmRestore": "确定要恢复「{name}」吗？\n当前设置将被此备份覆盖。",
+    "@confirmRestore": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreSuccess": "恢复成功",
+    "restoreSuccessBody": "设置已从备份恢复。",
+    "confirmDelete": "确定删除「{name}」吗？\n删除后不可恢复。",
+    "@confirmDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteAction": "删除",
+    "deleteBackupTitle": "删除备份",
+    "exportAction": "导出",
+    "deleteFailed": "删除失败",
+    "deleteFailedBody": "无法删除该文件，请检查存储权限。",
+    "internalStorage": "内部存储",
+    "failedToLoadBackups": "加载备份失败: {error}",
+    "@failedToLoadBackups": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "saveConfiguration": "保存配置",
+    "storagePermissionExplanation": "导出备份到 内部存储/Download 需要授予「所有文件访问权限」。\n\n授权后，即使卸载应用，备份文件也不会丢失。",
+    "goAuthorize": "去授权",
+    "cornerRadiusLabel": "形状",
+    "colorLabel": "颜色",
+    "backgroundColorLabel": "背景图案",
+    "retryLabel": "重试",
+    "defaultLabel": "默认",
+    "wallpaperSourceCustom": "用户自定义",
+    "appliedLabel": "已生效",
+    "applyFailedLabel": "生效失败",
+    "applyLabel": "生效",
+    "currentLabel": "当前",
+    "wallpaperPreviewHint": "点「换一张」预览新壁纸",
+    "previewLoadedApplyHint": "已加载预览，点「生效」应用",
+    "fetchFailedWallpaperUnchanged": "拉取失败，壁纸未变",
+    "wallpaperCategoryMultiSelect": "壁纸类别（可多选）",
+    "loadingCategoriesLabel": "正在加载类别…",
+    "failedToLoadCategories": "未获取到类别，请检查网络",
+    "failedToLoadCategoriesWithError": "未获取到类别（{error}），请检查网络",
+    "@failedToLoadCategoriesWithError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "invalidUrlHint": "网址无效：需要 http:// 或 https:// 开头的完整地址",
+    "screensaverTimeoutLabel": "屏保超时",
+    "offLabel": "关闭",
+    "minutesCount": "{minutes} 分钟",
+    "@minutesCount": {
+        "placeholders": {
+            "minutes": {
+                "type": "String"
+            }
+        }
+    },
+    "themeNameModern": "默认",
+    "themeNamePremium": "高级",
+    "themeNameGlow": "光晕",
+    "themeNameSquircle": "超椭圆",
+    "themeNameClassic": "经典",
+    "themeNameMinimal": "极简",
+    "themeNameCapsule": "胶囊",
+    "todayWeatherLabel": "今日天气",
+    "todayCondition": "今日 {condition}",
+    "@todayCondition": {
+        "placeholders": {
+            "condition": {
+                "type": "String"
+            }
+        }
+    },
+    "noDataLabel": "暂无数据",
+    "airQualityLabel": "空气质量",
+    "refreshWeatherLabel": "刷新天气",
+    "cityDialogTitle": "城市",
+    "cityInputHint": "如：北京",
+    "weekdayCondition": "{weekday} {condition}",
+    "@weekdayCondition": {
+        "placeholders": {
+            "weekday": {
+                "type": "String"
+            },
+            "condition": {
+                "type": "String"
+            }
+        }
+    },
+    "lunarDateLabel": "农历  {month}月{day}",
+    "@lunarDateLabel": {
+        "placeholders": {
+            "month": {
+                "type": "String"
+            },
+            "day": {
+                "type": "String"
+            }
+        }
+    },
+    "wuxingChongshaLabel": "五行: {nayin}   冲煞: {chong}{sha}",
+    "@wuxingChongshaLabel": {
+        "placeholders": {
+            "nayin": {
+                "type": "String"
+            },
+            "chong": {
+                "type": "String"
+            },
+            "sha": {
+                "type": "String"
+            }
+        }
+    },
+    "yiLabel": "宜",
+    "jiLabel": "忌",
+    "yearMonthFormat": "{year}年{month}月",
+    "@yearMonthFormat": {
+        "placeholders": {
+            "year": {
+                "type": "String"
+            },
+            "month": {
+                "type": "String"
+            }
+        }
+    },
+    "calendarWeekday1": "一",
+    "calendarWeekday2": "二",
+    "calendarWeekday3": "三",
+    "calendarWeekday4": "四",
+    "calendarWeekday5": "五",
+    "calendarWeekday6": "六",
+    "calendarWeekday7": "日",
+    "weatherClear": "晴",
+    "weatherPartlyCloudy": "多云",
+    "weatherOvercast": "阴",
+    "weatherFog": "雾",
+    "weatherDrizzle": "毛毛雨",
+    "weatherFreezingDrizzle": "冻毛毛雨",
+    "weatherLightRain": "小雨",
+    "weatherRain": "雨",
+    "weatherHeavyRain": "大雨",
+    "weatherFreezingRain": "冻雨",
+    "weatherLightSnow": "小雪",
+    "weatherSnow": "雪",
+    "weatherHeavySnow": "大雪",
+    "weatherRainShowers": "阵雨",
+    "weatherHeavyRainShowers": "强阵雨",
+    "weatherSnowShowers": "阵雪",
+    "weatherThunderstorm": "雷暴",
+    "weatherThunderstormHail": "雷暴伴冰雹",
+    "weatherDefault": "多云",
+    "aqiGood": "优",
+    "aqiModerate": "良",
+    "aqiUnhealthyForSensitive": "轻度污染",
+    "aqiUnhealthy": "中度污染",
+    "aqiVeryUnhealthy": "重度污染",
+    "aqiHazardous": "严重污染",
+    "weekdayShort1": "周一",
+    "weekdayShort2": "周二",
+    "weekdayShort3": "周三",
+    "weekdayShort4": "周四",
+    "weekdayShort5": "周五",
+    "weekdayShort6": "周六",
+    "weekdayShort7": "周日",
+    "dateMonthDayFormat": "{month}月{day}日",
+    "@dateMonthDayFormat": {
+        "placeholders": {
+            "month": {
+                "type": "String"
+            },
+            "day": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdayLong1": "星期一",
+    "weekdayLong2": "星期二",
+    "weekdayLong3": "星期三",
+    "weekdayLong4": "星期四",
+    "weekdayLong5": "星期五",
+    "weekdayLong6": "星期六",
+    "weekdayLong7": "星期日",
+    "screensaverDateFormat": "{weekday}  {month}月{day}日",
+    "@screensaverDateFormat": {
+        "placeholders": {
+            "weekday": {
+                "type": "String"
+            },
+            "month": {
+                "type": "String"
+            },
+            "day": {
+                "type": "String"
+            }
+        }
+    },
+    "clockStyleMinimalTitle": "简约",
+    "clockStyleMinimalSubtitle": "纤细优雅的字体（默认）",
+    "clockStyleBoldTitle": "粗体",
+    "clockStyleBoldSubtitle": "粗体高可见度字体",
+    "clockStyleRetroTitle": "复古",
+    "clockStyleRetroSubtitle": "等宽复古终端风格",
+    "clockStyleElegantTitle": "优雅",
+    "clockStyleElegantSubtitle": "经典衬线字体",
+    "clockStyleNeonTitle": "霓虹",
+    "clockStyleNeonSubtitle": "超细发光风格",
+    "clockStylePixelTitle": "像素",
+    "clockStylePixelSubtitle": "粗体等宽，街机风格",
+    "clockStyleDigitalTitle": "数码",
+    "clockStyleDigitalSubtitle": "简洁等宽显示",
+    "developedByLabel": "由 LeanBitLab 开发",
+    "aboutAppDescription": "一款专为 Android TV、Google TV 和 Fire TV 设计的快速、私密、可定制的开源启动器。100% 无广告、无追踪。",
+    "communityLinksLabel": "社区与链接",
+    "websiteLabel": "官方网站",
+    "githubRepositoryLabel": "GitHub 仓库",
+    "closeLabel": "关闭",
+    "donateDialogTitle": "支持 LTvLauncher",
+    "donateScanHint": "用手机相机扫码捐赠：",
+    "openInBrowserLabel": "在浏览器打开",
+    "grantUsagePermissionLabel": "授予用量访问权限",
+    "dataUsageDailyLabel": "今日：",
+    "dataUsageWeeklyLabel": "本周：",
+    "dataUsageMonthlyLabel": "本月：",
+    "serverRecommendedLabel": "服务器推荐",
+    "downloadProgressLabel": "Downloading {name}  {progress}",
+    "@downloadProgressLabel": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "progress": {
+                "type": "String"
+            }
+        }
+    },
+    "cityCurrent": "城市：{city}",
+    "@cityCurrent": {
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "about66tvTitle": "关于 66TV",
+    "about66tvDescription": "66TV是LTvLauncher开源项目的二次开发，具有如下特色：\n1.增加首页概念\n2.增强的壁纸功能\n3.增加应用安装功能\n4.增加原生系统设置调用\n5.增加热播推荐功能",
+    "urlProbeChecking": "检测中…",
+    "urlProbeOk": "✅ URL 可以获取图片",
+    "urlProbeFail": "❌ URL无法获取图片",
+    "doubanHotMovies": "热播电影",
+    "doubanHotTvShows": "热播电视剧",
+    "doubanNoRating": "暂无",
+    "doubanTvBoxNotFound": "未找到 TVBox，无法搜索",
+    "doubanDirector": "导演",
+    "doubanWriters": "编剧",
+    "doubanCast": "主演",
+    "doubanGenre": "类型",
+    "doubanRegion": "制片国家/地区",
+    "doubanLanguage": "语言",
+    "doubanRelease": "上映日期",
+    "doubanDuration": "片长",
+    "doubanEpisodesInfo": "集数/更新",
+    "doubanAka": "又名",
+    "doubanOriginalTitle": "原名",
+    "doubanImdb": "IMDb",
+    "doubanRating": "豆瓣评分",
+    "doubanRatingCountSuffix": "人评价",
+    "doubanStarUnit": "星",
+    "doubanNoDistribution": "暂无评分分布",
+    "doubanBetterThan": "好于 {percent}% {type}",
+    "@doubanBetterThan": {
+        "placeholders": {
+            "percent": {
+                "type": "String"
+            },
+            "type": {
+                "type": "String"
+            }
+        }
+    },
+    "doubanIntroTitle": "剧情简介",
+    "@doubanIntroTitle": {
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "doubanNoIntro": "暂无剧情简介",
+    "doubanNoPoster": "暂无海报",
+  "doubanWatch": "观看",
+  "doubanBack": "返回",
+    "doubanHint": "OK：在 TVBox 搜索  |  长按/菜单：详情",
+    "doubanClose": "关闭"
+}

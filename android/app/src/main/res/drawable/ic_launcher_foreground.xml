@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 66TV adaptive foreground v3: orange 66 + orange TV stand (direction D), no lettering -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FE7954" android:pathData="M34.84 27.87 L53.71 27.87 L53.71 28.65 L53.36 29.37 L48.28 38.02 L37.41 38.16 L37.41 46.10 L47.71 46.17 L53.71 52.61 L53.71 73.48 L47.71 80.13 L34.77 80.13 L28.19 73.05 L28.19 35.02 Z M37.41 69.77 L44.99 69.77 L44.99 56.47 L37.41 56.47 Z M60.94 27.87 L79.81 27.87 L79.81 28.65 L79.45 29.37 L74.38 38.02 L63.51 38.16 L63.51 46.10 L73.81 46.17 L79.81 52.61 L79.81 73.48 L73.81 80.13 L60.86 80.13 L54.29 73.05 L54.29 35.02 Z M63.51 69.77 L71.09 69.77 L71.09 56.47 L63.51 56.47 Z M51.85 80.06 L56.15 80.06 L56.15 82.64 L51.85 82.64 Z M42.56 82.64 L65.44 82.64 L65.44 84.64 L42.56 84.64 Z"/>
+</vector>

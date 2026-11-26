@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<!--    <color name="ic_launcher_background">#193662</color>-->
+    <!-- 66 TV brand navy, sampled from the shipped launcher APK -->
+    <color name="ic_launcher_background">#FF193662</color>
+</resources>

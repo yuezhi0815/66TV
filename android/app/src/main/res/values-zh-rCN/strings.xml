@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">66TV</string>
+    <string name="screensaver_service_label">66TV 时钟屏保</string>
+    <string name="notification_service_label">66TV 通知服务</string>
+    <string name="accessibility_service_label">66TV 返回键修复</string>
+</resources>

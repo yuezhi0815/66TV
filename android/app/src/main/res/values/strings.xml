@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">66TV</string>
+    <string name="screensaver_service_label">66TV Clock</string>
+    <string name="notification_service_label">66TV Notification Service</string>
+    <string name="accessibility_service_label">66TV Home Button Fix</string>
+</resources>

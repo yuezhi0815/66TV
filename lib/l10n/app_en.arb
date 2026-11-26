@@ -1,0 +1,835 @@
+{
+    "aboutFlauncher": "About LTvLauncher",
+    "addCategory": "Add category",
+    "addSection": "Add section",
+    "alphabetical": "Alphabetical",
+    "appCardHighlightAnimation": "App card highlight animation",
+    "appInfo": "Application info",
+    "appKeyClick": "Click sound on key press",
+    "applications": "Applications",
+    "autoHideAppBar": "Automatically hide status bar",
+    "hotRecommendations": "Hot recommendations",
+    "liveButton": "Live button",
+    "shelltvNeedInstall": "Playback requires ShellTV (v2.1 or later). Download and install it now?",
+    "shelltvVersionLow": "ShellTV version too old. Please upgrade",
+    "shelltvVersionLowMessage": "The installed ShellTV is older than 2.0 and cannot play properly. Download the latest version now?",
+    "shelltvFetchingUrl": "Fetching download link…",
+    "shelltvInstalling": "Installing ShellTV…",
+    "shelltvDownloading": "Downloading ShellTV…",
+    "shelltvUrlFailed": "Failed to get download link. Check network and retry.",
+    "shelltvInstallFailed": "Install failed. Please retry later.",
+    "shelltvInstallDowngradeFailed": "A newer ShellTV is already installed. No reinstall needed.",
+    "shelltvDisabled": "ShellTV is disabled",
+    "shelltvDisabledMessage": "ShellTV is disabled. Enable it in app settings to continue watching.",
+    "shelltvNeedInstallPermission": "Unknown-sources permission is off, so ShellTV cannot be installed. Open settings to allow it, then the download continues automatically.",
+    "shelltvWaitingPermission": "Waiting for permission…",
+    "backButtonAction": "Back button action",
+    "category": "Category",
+    "categories": "Categories",
+    "columnCount": "Column count",
+    "date": "Date",
+    "dateAndTimeFormat": "Date and time format",
+    "delete": "Delete",
+    "dialogOptionBackButtonActionDoNothing": "Do nothing",
+    "dialogOptionBackButtonActionShowScreensaver": "Show screensaver",
+    "dialogOptionBackButtonActionShowClock": "Show clock",
+    "dialogTextNoFileExplorer": "Please install a file explorer in order to pick a picture.",
+    "dialogTitleBackButtonAction": "Choose the back button action",
+    "disambiguateCategoryTitle": "{title} (Category)",
+    "@disambiguateCategoryTitle": {
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "formattedDate": "Formatted date: {dateString}",
+    "@formattedDate": {
+        "placeholders": {
+            "dateString": {
+                "type": "String"
+            }
+        }
+    },
+    "formattedTime": "Formatted time: {timeString}",
+    "@formattedTime": {
+        "placeholders": {
+            "timeString": {
+                "type": "String"
+            }
+        }
+    },
+    "gradient": "Gradient",
+    "favoriteApps": "Favorite Apps",
+    "grid": "Grid",
+    "height": "Height",
+    "hide": "Hide",
+    "hiddenApplications": "Hidden Apps",
+    "launcherSections": "Sections",
+    "layout": "Layout",
+    "loading": "Loading",
+    "manual": "Manual",
+    "modifySection": "Modify section",
+    "mustNotBeEmpty": "Must not be empty",
+    "name": "Name",
+    "newSection": "New section",
+    "noDateFormatSpecified": "No date format specified",
+    "noTimeFormatSpecified": "No time format specified",
+    "nonTvApplications": "Non-TV Apps",
+    "open": "Open",
+    "orSelectFormatSpecifiers": "Or select format specifiers",
+    "picture": "Picture",
+    "removeFrom": "Remove from {name}",
+    "@removeFrom": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "renameCategory": "Rename category",
+    "reorder": "Reorder",
+    "row": "Row",
+    "rowHeight": "Row height",
+    "save": "Save",
+    "spacer": "Spacer",
+    "spacerMaxHeightRequirement": "Must be greater than 0 and less than or equal to 500",
+    "statusBar": "Home",
+    "live": "Live",
+    "settings": "Settings",
+    "show": "Show",
+    "showCategoryTitles": "Show category titles",
+    "showCategoryAppCount": "Show app count in categories",
+    "themes": "Themes",
+    "hideHighlightOutlineOnHomescreen": "Hide highlight outline on homescreen",
+    "appSelectorTransitionAnimation": "App selector transition animation",
+    "sort": "Sort",
+    "systemSettings": "System settings",
+    "developerOptions": "Developer options",
+    "textAboutDialog": "LTvLauncher is a customized open-source launcher for Android TV, based on FLauncher.\n\nDeveloped by LeanBitLab.\nSource code available at {repoUrl}.",
+    "@textAboutDialog": {
+        "placeholders": {
+            "repoUrl": {
+                "type": "String"
+            }
+        }
+    },
+    "textEmptyCategory": "This category is empty.",
+    "time": "Time",
+    "titleStatusBarSettingsPage": "Choose what to display in the status bar",
+    "tvApplications": "TV Apps",
+    "type": "Type",
+    "typeInTheDateFormat": "Type in the date format",
+    "typeInTheHourFormat": "Type in the hour format",
+    "uninstall": "Uninstall",
+    "wallpaper": "Wallpaper",
+    "wallpaperBlur": "Blur",
+    "wallpaperBlurOff": "Off",
+    "withEllipsisAddTo": "Add to...",
+    "timeBasedWallpaper": "Time based wallpaper",
+    "pickDayWallpaper": "Pick day wallpaper",
+    "pickNightWallpaper": "Pick night wallpaper",
+    "accessibility": "Accessibility",
+    "defaultLauncherIsDefault": "LTvLauncher is the default launcher",
+    "defaultLauncherNotDefault": "LTvLauncher is not the default launcher",
+    "setAsDefaultLauncher": "Set as default launcher",
+    "defaultLauncherDescription": "When set as the default launcher, the Home button will always return to LTvLauncher. The TV will also boot directly into LTvLauncher.",
+    "inputs": "Inputs",
+    "inputSources": "Input Sources",
+    "backupAndRestore": "Backup & Restore",
+    "exportBackup": "Export Backup",
+    "importBackup": "Import Backup",
+    "exportSuccess": "Backup exported successfully to {path}",
+    "@exportSuccess": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "importSuccess": "Backup imported successfully",
+    "importConfirm": "Are you sure you want to import the backup? This will overwrite your current settings and layout.",
+    "importError": "Failed to import backup: {error}",
+    "@importError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "exportError": "Failed to export backup: {error}",
+    "@exportError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "shareBackup": "Share Backup",
+    "shareBackupDescription": "Share backup with other devices on local network",
+    "stopSharing": "Stop Sharing",
+    "localNetworkSharingActive": "Local network sharing is active!",
+    "localNetworkSharingInstructions": "Connect another device to the same Wi-Fi network and open the following URL in a web browser:",
+    "localNetworkSharingDetails": "Here you can download your TV settings/layout or upload a backup file back to this TV.",
+    "failedToStartServer": "Failed to start sharing server: {error}",
+    "@failedToStartServer": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationBell": "Notification Bell",
+    "autoHideNotificationBell": "Auto-hide Notification Bell",
+    "continueWatching": "Continue Watching",
+    "showContinueWatchingOnHome": "Show Continue Watching on Home",
+    "permissionDeniedContinueWatching": "Permission required to show Continue Watching",
+    "interface": "Interface",
+    "system": "System",
+    "accentColor": "Accent Color",
+    "miscellaneous": "Miscellaneous",
+    "brightnessScheduler": "Brightness Scheduler",
+    "screensaverSettings": "Screensaver Settings",
+    "screensaverClockStyle": "Screensaver Clock Style",
+    "screensaverAnimation": "Screensaver Animation",
+    "screensaverAnimationBounce": "DVD Bounce",
+    "screensaverAnimationBounceSubtitle": "Classic floating DVD logo bounce with wall color shifts",
+    "screensaverAnimationFade": "Minimal Fade",
+    "screensaverAnimationFadeSubtitle": "Smooth fade out and in at new positions",
+    "screensaverAnimationScatter": "Character Scatter",
+    "screensaverAnimationScatterSubtitle": "Playful bouncing characters",
+    "dataUsagePeriod": "Data Usage Period",
+    "notificationAccess": "Notification Access",
+    "notificationAccessPrompt": "Notification access needs to be enabled in system settings. Open settings now?",
+    "granted": "Granted",
+    "permissionRequired": "Permission Required",
+    "systemWidePopupAlert": "System-wide Popup Alert",
+    "overlayPermissionRequired": "Overlay Permission Required",
+    "enabled": "Enabled",
+    "notEnabled": "Not set",
+    "disabled": "Disabled",
+    "showAppNamesBelowIcons": "Show App Names Below Icons",
+    "dataUsage": "Data Usage",
+    "networkIndicator": "Network",
+    "homeButtonFix": "Home Button Fix (Google TV)",
+    "startOnBoot": "Start on boot (Google TV / Fire TV)",
+    "appLanguage": "Language",
+    "systemDefault": "System Default",
+    "english": "English",
+    "spanish": "Spanish",
+    "ukrainian": "Ukrainian",
+    "chinese": "Chinese",
+    "french": "French",
+    "german": "German",
+    "japanese": "Japanese",
+    "portuguese": "Portuguese",
+    "russian": "Russian",
+    "italian": "Italian",
+    "hindi": "Hindi",
+    "korean": "Korean",
+    "arabic": "Arabic",
+    "turkish": "Turkish",
+    "slovenian": "Slovenian",
+    "hebrew": "Hebrew",
+    "hidePersistentNotifications": "Hide Persistent Notifications",
+    "hidePersistentNotificationsDesc": "Hide ongoing background service and system notifications",
+    "blockedNotificationApps": "Blocked Apps",
+    "blockAppNotifications": "Block Notifications",
+    "unblockAppNotifications": "Unblock Notifications",
+    "noBlockedApps": "No blocked apps",
+    "persistentNotification": "Persistent",
+    "unblockAll": "Unblock All",
+    "weather": "Weather",
+    "showWeatherWarnings": "Show Weather & Rain Warnings",
+    "temperatureUnit": "Temperature Unit",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "breezyWeatherSetupHint": "Install Breezy Weather and enable 'Local data sharing' / 'Gadgetbridge' in its settings to see weather and rain warnings.",
+    "displayAndScreensaver": "Display & Screensaver",
+    "notifications": "Notifications",
+    "continueWatchingDescription": "Show recently watched movies and TV shows from supported apps on your home screen",
+    "continueWatchingPermissionDesc": "Special permission is required to read watch history from TV apps. You can grant it using the button below or via ADB:",
+    "requestPermission": "Request Permission",
+    "dismiss": "Dismiss",
+    "openApp": "Open",
+    "notificationOptions": "Notification Options",
+    "noBlockedAppsDesc": "All applications are currently allowed to show notifications",
+    "notificationsAllowed": "Notifications Allowed",
+    "notificationsBlocked": "Notifications Blocked",
+    "dpadDismissHint": "Left: Dismiss • OK: Options",
+    "autoAddNewApps": "Add newly installed apps to launcher",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "accessibilityPermission": "Accessibility Permission",
+    "addToCategory": "Add to Category",
+    "allHiddenProgramsRestored": "All hidden programs restored",
+    "appsWithContinueWatching": "Apps with Continue Watching",
+    "cardSize": "Card Size",
+    "clearCustomBanner": "Clear Custom Banner",
+    "customName": "Custom Name",
+    "customNameEllipsis": "Custom...",
+    "selectName": "Select a name",
+    "sectionFavorites": "Favorites",
+    "sectionMoviesShows": "Movies & Shows",
+    "sectionMusic": "Music",
+    "sectionGames": "Games",
+    "sectionEntertainment": "Entertainment",
+    "sectionLiveTv": "Live TV",
+    "sectionSports": "Sports",
+    "sectionNews": "News",
+    "sectionTools": "Tools",
+    "episodeVideoDetails": "Episode & Video Details",
+    "failedToClearBanner": "Failed to clear banner: {error}",
+    "@failedToClearBanner": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "failedToSetBanner": "Failed to set banner: {error}",
+    "@failedToSetBanner": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "hideNearlyFinished": "Hide Nearly Finished",
+    "lastUsed": "Last Used",
+    "maximumItems": "Maximum Items",
+    "notificationAccessAdb": "Notification Access (ADB Required)",
+    "openAppInfo": "Open App Info",
+    "overlayPermission": "Overlay Permission",
+    "playResume": "Play / Resume",
+    "playbackPercentage": "Playback Percentage",
+    "playbackProgressBar": "Playback Progress Bar",
+    "setCustomBanner": "Set Custom Banner",
+    "watchNextAccessAdb": "Watch Next Access (ADB Required)",
+    "clearAll": "Clear All",
+    "exportFailed": "Export Failed",
+    "exportSuccessTitle": "Export Success",
+    "importLabel": "Import",
+    "importFailed": "Import Failed",
+    "importSuccessTitle": "Import Success",
+    "shareFailed": "Share Failed",
+    "noBackupFilesFound": "No backup files found.",
+    "failedToShareBackup": "Failed to share backup: {error}",
+    "@failedToShareBackup": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "supportAndDonate": "Support & Donate",
+    "addToFavorites": "Add to Fav",
+    "removeFromFavorites": "Remove from Fav",
+    "autoUpdateWallpaper": "Auto-update wallpaper",
+    "wallpaperUpdateInterval": "Update interval",
+    "intervalMinute": "1 minute",
+    "intervalNever": "Never",
+    "intervalMinutes": "{count} minutes",
+    "@intervalMinutes": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "reorderSectionsHint": "Press ◄ / ► then use ▲ / ▼ to reorder. Sections above the divider are pinned and cannot move; below it they cannot cross the divider",
+    "notificationAccessInstructions": "Android TV does not provide a system settings screen for \"Notification Access\" (listening to notifications from other apps).\n\nNote: Enabling \"Show notifications\" in TV App Settings only controls outgoing notifications from this app, not Notification Access.\n\nTo grant Notification Access, connect your TV via ADB and run:",
+    "overlayPermissionInstructions": "On this device, the Overlay Permission settings screen could not be opened automatically.\n\nTo enable overlay popups, grant permission manually via ADB from a computer connected to the TV:",
+    "wallpaperSource": "Wallpaper source",
+    "wallpaperSourceUrl": "URL",
+    "wallpaperSourceFolder": "Local folder",
+    "wallpaperUrl": "Wallpaper URL",
+    "wallpaperFolderPath": "Folder path",
+    "wallpaperFolderImages": "{count} images",
+    "@wallpaperFolderImages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "wallpaperFolderInvalid": "Folder not found or contains no images",
+    "browseFolders": "Browse folders",
+    "selectThisFolder": "Use this folder",
+    "parentFolder": "Parent folder",
+    "wallpaperChannelHome": "Wallpaper (home page)",
+    "wallpaperChannelApps": "Background (apps page)",
+    "wallpaperChannelScreensaver": "Screensaver",
+    "wallpaperSourceBuiltin": "Built-in",
+    "wallpaperSourceNone": "None (tone only)",
+    "manualSelectImage": "Pick an image",
+    "nextImage": "Next image",
+    "autoUpdateBackground": "Auto-switch background",
+    "backgroundUpdateInterval": "Switch interval",
+    "screensaverUpdateInterval": "Image switch interval",
+    "imageUpdateFailed": "No image applied (check the source)",
+    "imageApplied": "Image updated",
+    "screensaverNote": "The screensaver always rotates images automatically.",
+    "wallpaperUrlEditingHint": "OK to edit, BACK to finish",
+    "wallpaperUrlHint": "http://... or https://...",
+    "wallpaperHomeSection": "Home",
+    "wallpaperAppsSection": "Apps page",
+    "installTitle": "Install app",
+    "installStorageAccessRequired": "Storage access permission is required to browse files",
+    "installGrantAccess": "Grant access",
+    "installLocal": "Install from storage",
+    "installLocalDesc": "Browse APK files on this device",
+    "installPush": "LAN push",
+    "installPushDesc": "Upload an APK from a computer browser",
+    "unknownSourcesWarning": "Unknown sources off",
+    "openSettingsAction": "Open settings",
+    "parentDirectory": "Parent directory",
+    "emptyDirectory": "No APK files in this directory",
+    "apkInfoSection": "App info",
+    "apkLabel": "Name",
+    "iconLabel": "Icon",
+    "packageNameLabel": "Package name",
+    "versionLabel": "Version",
+    "versionNumberLabel": "Version number",
+    "versionNameLabel": "Version name",
+    "versionCodeLabel": "Version code",
+    "sizeLabel": "Size",
+    "sdkLabel": "SDK (target/min)",
+    "noPermissions": "No permissions declared",
+    "installAction": "Install",
+    "cancelAction": "Cancel",
+    "installingTitle": "Installing…",
+    "installWaitConfirm": "Waiting for system confirmation…",
+    "installSuccessTitle": "Installation complete",
+    "installFailedTitle": "Installation failed",
+    "installHandoffTitle": "Handed off to system installer",
+    "installHandoffMessage": "Please finish the installation in the system installer screen.",
+    "installHandoffFailed": "System installer is unavailable.",
+    "failureBlocked": "Blocked by system policy",
+    "failureAborted": "Installation cancelled",
+    "failureConflict": "Signature or version conflict — uninstall the old version first",
+    "failureIncompatible": "App incompatible with this device",
+    "failureInvalid": "Invalid or corrupted APK",
+    "failureStorage": "Not enough storage space",
+    "failureGeneric": "Unknown error",
+    "pushUrlTitle": "Open this address in your computer's browser",
+    "pushWaiting": "Waiting for upload — keep this page open",
+    "pushReceiving": "Receiving",
+    "pushFailedTitle": "Server failed to start",
+    "pushHintSameLan": "Your computer must be on the same network as the box",
+    "readApkFailed": "Failed to read APK info",
+    "installTimeout": "Timed out waiting for result — check the system dialog on TV",
+    "doneAction": "Done",
+    "permissionsLabel": "Permissions ({count})",
+    "@permissionsLabel": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "installSuccessBody": "Installed: {packageName}",
+    "@installSuccessBody": {
+        "placeholders": {
+            "packageName": {
+                "type": "String"
+            }
+        }
+    },
+    "systemApps": "System Apps",
+    "systemAppsDesc": "Server recommended",
+    "downloadFailedHttp": "Download failed (HTTP {code})",
+    "@downloadFailedHttp": {
+        "placeholders": {
+            "code": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadFailed": "Download failed: {error}",
+    "@downloadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadingProgress": "Downloading {name}  {received}{total}",
+    "@downloadingProgress": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "received": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "loadFailed": "Load failed: {error}",
+    "@loadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "retry": "Retry",
+    "lanPush": "LAN Push",
+    "restoreBackup": "Restore Backup",
+    "restoreOverwriteWarning": "Current settings will be overwritten",
+    "restoreFailed": "Restore failed: {error}",
+    "@restoreFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreAction": "Restore",
+    "saveConfig": "Save Config",
+    "configBackupManager": "Config Backup Manager",
+    "uploadApkOrBackup": "Upload APK or backup",
+    "storagePermissionRequired": "Storage Permission Required",
+    "storagePermissionDesc": "Saving backups to Internal Storage/Download requires storage read/write permission.\n\nOnce granted, backups survive app uninstall.",
+    "exportToPrivateDir": "Export to private dir",
+    "grantAccess": "Grant",
+    "privateDirWarning": "{path}\n\nNote: this is the app's private directory; backups are deleted when the app is uninstalled.",
+    "@privateDirWarning": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "loadBackupFailed": "Failed to load backups: {error}",
+    "@loadBackupFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "noBackupFiles": "No backup files",
+    "phoneDownloadUrl": "Download on phone: {url}/backups (same WiFi as the box)",
+    "@phoneDownloadUrl": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "phoneDownloadFailed": "Phone download server failed (port busy). Retry via Install → Push.",
+    "phoneDownloadStarting": "Phone download server starting…",
+    "storageAccessWarning": "Missing \"All files access\" permission; cannot read backups in internal storage",
+    "confirmRestore": "Restore \"{name}\"?\nCurrent settings will be overwritten.",
+    "@confirmRestore": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "restoreSuccess": "Restore successful",
+    "restoreSuccessBody": "Settings restored from backup.",
+    "confirmDelete": "Delete \"{name}\"?\nThis cannot be undone.",
+    "@confirmDelete": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteAction": "Delete",
+    "deleteBackupTitle": "Delete Backup",
+    "exportAction": "Export",
+    "deleteFailed": "Delete failed",
+    "deleteFailedBody": "Cannot delete this file. Check storage permission.",
+    "internalStorage": "Internal Storage",
+    "failedToLoadBackups": "Failed to load backups: {error}",
+    "@failedToLoadBackups": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "saveConfiguration": "Save Configuration",
+    "storagePermissionExplanation": "Exporting backups to Internal Storage/Download requires \"All files access\".\n\nOnce granted, backups will survive app uninstall.",
+    "goAuthorize": "Grant Access",
+    "cornerRadiusLabel": "Shape",
+    "colorLabel": "Color",
+    "backgroundColorLabel": "Background Pattern",
+    "retryLabel": "Retry",
+    "defaultLabel": "Default",
+    "wallpaperSourceCustom": "Custom",
+    "appliedLabel": "Applied",
+    "applyFailedLabel": "Apply failed",
+    "applyLabel": "Apply",
+    "currentLabel": "Current",
+    "wallpaperPreviewHint": "Tap \"Next\" to preview a new wallpaper",
+    "previewLoadedApplyHint": "Preview loaded, tap Apply to use",
+    "fetchFailedWallpaperUnchanged": "Fetch failed, wallpaper unchanged",
+    "wallpaperCategoryMultiSelect": "Wallpaper Categories (multi-select)",
+    "loadingCategoriesLabel": "Loading categories…",
+    "failedToLoadCategories": "Failed to load categories, check your network",
+    "failedToLoadCategoriesWithError": "Failed to load categories ({error}), check your network",
+    "@failedToLoadCategoriesWithError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "invalidUrlHint": "Invalid URL: must be a full address starting with http:// or https://",
+    "screensaverTimeoutLabel": "Screensaver Timeout",
+    "offLabel": "Off",
+    "minutesCount": "{minutes} min",
+    "@minutesCount": {
+        "placeholders": {
+            "minutes": {
+                "type": "String"
+            }
+        }
+    },
+    "themeNameModern": "Default",
+    "themeNamePremium": "Premium",
+    "themeNameGlow": "Glow",
+    "themeNameSquircle": "Squircle",
+    "themeNameClassic": "Classic",
+    "themeNameMinimal": "Minimal",
+    "themeNameCapsule": "Capsule",
+    "todayWeatherLabel": "Today's Weather",
+    "todayCondition": "Today: {condition}",
+    "@todayCondition": {
+        "placeholders": {
+            "condition": {
+                "type": "String"
+            }
+        }
+    },
+    "noDataLabel": "No data",
+    "airQualityLabel": "Air Quality",
+    "refreshWeatherLabel": "Refresh Weather",
+    "cityDialogTitle": "City",
+    "cityInputHint": "e.g. Beijing",
+    "weekdayCondition": "{weekday} {condition}",
+    "@weekdayCondition": {
+        "placeholders": {
+            "weekday": {
+                "type": "String"
+            },
+            "condition": {
+                "type": "String"
+            }
+        }
+    },
+    "lunarDateLabel": "Lunar {month}-{day}",
+    "@lunarDateLabel": {
+        "placeholders": {
+            "month": {
+                "type": "String"
+            },
+            "day": {
+                "type": "String"
+            }
+        }
+    },
+    "wuxingChongshaLabel": "Elements: {nayin}   Clash: {chong}{sha}",
+    "@wuxingChongshaLabel": {
+        "placeholders": {
+            "nayin": {
+                "type": "String"
+            },
+            "chong": {
+                "type": "String"
+            },
+            "sha": {
+                "type": "String"
+            }
+        }
+    },
+    "yiLabel": "Good",
+    "jiLabel": "Avoid",
+    "yearMonthFormat": "{year}/{month}",
+    "@yearMonthFormat": {
+        "placeholders": {
+            "year": {
+                "type": "String"
+            },
+            "month": {
+                "type": "String"
+            }
+        }
+    },
+    "calendarWeekday1": "M",
+    "calendarWeekday2": "T",
+    "calendarWeekday3": "W",
+    "calendarWeekday4": "T",
+    "calendarWeekday5": "F",
+    "calendarWeekday6": "S",
+    "calendarWeekday7": "S",
+    "weatherClear": "Clear",
+    "weatherPartlyCloudy": "Partly Cloudy",
+    "weatherOvercast": "Overcast",
+    "weatherFog": "Fog",
+    "weatherDrizzle": "Drizzle",
+    "weatherFreezingDrizzle": "Freezing Drizzle",
+    "weatherLightRain": "Light Rain",
+    "weatherRain": "Rain",
+    "weatherHeavyRain": "Heavy Rain",
+    "weatherFreezingRain": "Freezing Rain",
+    "weatherLightSnow": "Light Snow",
+    "weatherSnow": "Snow",
+    "weatherHeavySnow": "Heavy Snow",
+    "weatherRainShowers": "Rain Showers",
+    "weatherHeavyRainShowers": "Heavy Rain Showers",
+    "weatherSnowShowers": "Snow Showers",
+    "weatherThunderstorm": "Thunderstorm",
+    "weatherThunderstormHail": "Thunderstorm with Hail",
+    "weatherDefault": "Cloudy",
+    "aqiGood": "Good",
+    "aqiModerate": "Moderate",
+    "aqiUnhealthyForSensitive": "Unhealthy for Sensitive Groups",
+    "aqiUnhealthy": "Unhealthy",
+    "aqiVeryUnhealthy": "Very Unhealthy",
+    "aqiHazardous": "Hazardous",
+    "weekdayShort1": "Mon",
+    "weekdayShort2": "Tue",
+    "weekdayShort3": "Wed",
+    "weekdayShort4": "Thu",
+    "weekdayShort5": "Fri",
+    "weekdayShort6": "Sat",
+    "weekdayShort7": "Sun",
+    "dateMonthDayFormat": "{month}/{day}",
+    "@dateMonthDayFormat": {
+        "placeholders": {
+            "month": {
+                "type": "String"
+            },
+            "day": {
+                "type": "String"
+            }
+        }
+    },
+    "weekdayLong1": "Monday",
+    "weekdayLong2": "Tuesday",
+    "weekdayLong3": "Wednesday",
+    "weekdayLong4": "Thursday",
+    "weekdayLong5": "Friday",
+    "weekdayLong6": "Saturday",
+    "weekdayLong7": "Sunday",
+    "screensaverDateFormat": "{weekday}  {month}/{day}",
+    "@screensaverDateFormat": {
+        "placeholders": {
+            "weekday": {
+                "type": "String"
+            },
+            "month": {
+                "type": "String"
+            },
+            "day": {
+                "type": "String"
+            }
+        }
+    },
+    "clockStyleMinimalTitle": "Minimal",
+    "clockStyleMinimalSubtitle": "Thin, elegant font (Default)",
+    "clockStyleBoldTitle": "Bold",
+    "clockStyleBoldSubtitle": "Thick, highly visible font",
+    "clockStyleRetroTitle": "Retro",
+    "clockStyleRetroSubtitle": "Monospaced, retro terminal style",
+    "clockStyleElegantTitle": "Elegant",
+    "clockStyleElegantSubtitle": "Classic serif typeface",
+    "clockStyleNeonTitle": "Neon",
+    "clockStyleNeonSubtitle": "Ultra-thin, glowing style",
+    "clockStylePixelTitle": "Pixel",
+    "clockStylePixelSubtitle": "Bold monospaced, arcade feel",
+    "clockStyleDigitalTitle": "Digital",
+    "clockStyleDigitalSubtitle": "Clean monospaced display",
+    "developedByLabel": "Developed by LeanBitLab",
+    "aboutAppDescription": "A fast, private, and customizable open-source launcher designed for Android TV, Google TV, and Fire TV. 100% ad-free and tracker-free.",
+    "communityLinksLabel": "Community & Links",
+    "websiteLabel": "Website",
+    "githubRepositoryLabel": "GitHub Repository",
+    "closeLabel": "Close",
+    "donateDialogTitle": "Support LTvLauncher",
+    "donateScanHint": "Scan with your phone camera to donate:",
+    "openInBrowserLabel": "Open in Browser",
+    "grantUsagePermissionLabel": "Grant Usage Permission",
+    "dataUsageDailyLabel": "Daily: ",
+    "dataUsageWeeklyLabel": "Weekly: ",
+    "dataUsageMonthlyLabel": "Monthly: ",
+    "serverRecommendedLabel": "Server Recommended",
+    "downloadProgressLabel": "Downloading {name}  {progress}",
+    "@downloadProgressLabel": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "progress": {
+                "type": "String"
+            }
+        }
+    },
+    "cityCurrent": "City: {city}",
+    "@cityCurrent": {
+        "placeholders": {
+            "city": {
+                "type": "String"
+            }
+        }
+    },
+    "about66tvTitle": "About 66TV",
+    "about66tvDescription": "66TV is a fork of the LTvLauncher open-source project with the following enhancements:\n1. Home screen concept\n2. Enhanced wallpaper features\n3. App installation\n4. Native system settings integration\n5. Hot recommendations",
+    "urlProbeChecking": "Checking…",
+    "urlProbeOk": "✅ URL returns an image",
+    "urlProbeFail": "❌ URL unreachable or not an image",
+    "doubanHotMovies": "Hot Movies",
+    "doubanHotTvShows": "Hot TV Shows",
+    "doubanNoRating": "N/A",
+    "doubanTvBoxNotFound": "TVBox not found, cannot search",
+    "doubanDirector": "Director",
+    "doubanWriters": "Writers",
+    "doubanCast": "Cast",
+    "doubanGenre": "Genre",
+    "doubanRegion": "Country/Region",
+    "doubanLanguage": "Language",
+    "doubanRelease": "Release Date",
+    "doubanDuration": "Runtime",
+    "doubanEpisodesInfo": "Episodes",
+    "doubanAka": "Also Known As",
+    "doubanOriginalTitle": "Original Title",
+    "doubanImdb": "IMDb",
+    "doubanRating": "Douban Rating",
+    "doubanRatingCountSuffix": " ratings",
+    "doubanStarUnit": "star",
+    "doubanNoDistribution": "No rating distribution",
+    "doubanBetterThan": "Better than {percent}% of {type}",
+    "@doubanBetterThan": {
+        "placeholders": {
+            "percent": {
+                "type": "String"
+            },
+            "type": {
+                "type": "String"
+            }
+        }
+    },
+    "doubanIntroTitle": "Synopsis",
+    "@doubanIntroTitle": {
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "doubanNoIntro": "No synopsis available",
+    "doubanNoPoster": "No poster",
+  "doubanWatch": "Watch",
+  "doubanBack": "Back",
+    "doubanHint": "OK: search in TVBox  |  Long press / menu: details",
+    "doubanClose": "Close"
+}

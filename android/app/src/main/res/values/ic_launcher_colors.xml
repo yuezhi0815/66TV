@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dedicated name: the host project already defines its own
+         ic_launcher_background (Flutter template). Never collide with it. -->
+    <color name="ic_launcher_background_66tv">#FF193662</color>
+</resources>
