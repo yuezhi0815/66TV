@@ -842,8 +842,12 @@ class _WallpaperFaderState extends State<_WallpaperFader>
   ImageProvider? _base;
   ImageProvider? _overlay;
 
-  /// Bumped every time the base image changes, so the base [Image] element is
-  /// recreated and reloads the (already re-decoded) wallpaper from the cache.
+  /// 淡入完成后：新图先以不透明形式垫在底层重载期间，避免 FileImage
+  /// 同路径缓存导致底层回跳旧图（旧→新→旧→新闪烁的根因）。
+  ImageProvider? _settling;
+
+  /// Bumped when the base image changes, so the base [Image] element is
+  /// recreated and reloads the wallpaper file fresh (old decode evicted).
   int _baseEpoch = 0;
 
   @override
@@ -851,18 +855,29 @@ class _WallpaperFaderState extends State<_WallpaperFader>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      // 稍拉长并用 easeInOut：两端减速，视觉上更柔，不突兀
+      duration: const Duration(milliseconds: 1200),
     )..addStatusListener((status) {
         if (status == AnimationStatus.completed && mounted) {
           setState(() {
             // 淡入完成后主动驱逐上一张壁纸的解码缓存：单张替换型壁纸，
             // 旧图永远不会再看第二眼，留在 LRU 里纯属白占内存
             // （实测每分钟换一张时滞留 ~0.38GB，2026-11-25 db 盒）。
+            // 关键：壁纸永远写到同一个文件路径，FileImage 相等性只比路径，
+            // 同一个 provider key 下缓存的是旧图解码结果。完成后必须
+            // ① 驱逐旧解码缓存 ② 重建 base Image 元素重新解码文件。
+            // 但重建后首帧是异步的，若同时撤掉 overlay 会闪回旧图——
+            // 所以把新图以 _settling（不透明）垫在上面，等 base 的
+            // frameBuilder 报告新帧就绪后再撤，全程无空帧。
             final oldBase = _base;
-            _base = _overlay;
-            _baseEpoch++;
-            _overlay = null;
-            if (oldBase != null && oldBase != _base) {
+            setState(() {
+              _settling = _overlay;
+              _base = _overlay;
+              _baseEpoch++;
+              _overlay = null;
+            });
+            if (oldBase != null) {
+              // 在下一帧 build 前执行：先驱逐，重建的元素才不会命中旧缓存
               scheduleMicrotask(() => oldBase.evict());
             }
           });
@@ -881,6 +896,7 @@ class _WallpaperFaderState extends State<_WallpaperFader>
         setState(() {
           _base = null;
           _overlay = null;
+          _settling = null;
         });
       } else {
         setState(() => _overlay = widget.image);
@@ -897,7 +913,9 @@ class _WallpaperFaderState extends State<_WallpaperFader>
 
   @override
   Widget build(BuildContext context) {
-    if (_overlay == null && _base == null) return widget.fallback;
+    if (_overlay == null && _base == null && _settling == null) {
+      return widget.fallback;
+    }
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -908,12 +926,30 @@ class _WallpaperFaderState extends State<_WallpaperFader>
             fit: BoxFit.cover,
             gaplessPlayback: true,
             errorBuilder: (_, __, ___) => widget.fallback,
+            // base 的新帧解出来了才能撤掉 _settling（两张是同一张新图，
+            // 撤的瞬间视觉无变化）。
+            frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+              if (frame != null && _settling != null) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!mounted) return;
+                  setState(() => _settling = null);
+                });
+              }
+              return child;
+            },
           )
         else
           widget.fallback,
+        if (_settling != null)
+          Image(
+            image: _settling!,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+          ),
         if (_overlay != null)
           FadeTransition(
-            opacity: _controller,
+            opacity: CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
             // 新图加载失败：透明占位，过渡完成后回退保持旧图。
             child: Image(
               image: _overlay!,

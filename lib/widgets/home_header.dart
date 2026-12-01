@@ -115,19 +115,7 @@ class HomeHeaderState extends State<HomeHeader> {
                             _HomeClock(timeFormat: timeFormat),
                             const SizedBox(height: 6),
                             _DateLunarLine(dateFormat: dateFormat),
-                            // 2026-11-26 用户要求：构建版本标识（如 1126-1943），放在日期行下方。
-                            // 构建时通过 --dart-define=BUILD_TAG=1126-1943 注入；为空则不显示。
-                            if (_buildTag.isNotEmpty) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                _buildTag,
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.45),
-                                  fontSize: 13,
-                                  letterSpacing: 1,
-                                ),
-                              ),
-                            ],
+                            // 2026-12-01 用户要求：不再显示构建号（状态栏左上角已有，重复）。
                           ],
                         ),
                       ),
