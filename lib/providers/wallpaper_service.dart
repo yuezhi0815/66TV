@@ -122,6 +122,14 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
       _remoteAppsBackground ??
       _background ??
       const AssetImage(defaultWallpaperAsset);
+
+  /// DEBUG（2026-12-02 排查应用页换图不生效）：当前背景来源标识。
+  String get appsBackgroundSource =>
+      _remoteAppsBackground != null
+          ? "legacy_remote(${_remoteAppsBackgroundUrl ?? "?"})"
+          : _background != null
+              ? "apps_channel"
+              : "default_asset";
   String? get remoteAppsBackgroundUrl => _remoteAppsBackgroundUrl;
   int get version => _version;
   int get backgroundVersion => _backgroundVersion;
@@ -268,10 +276,8 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
         _settingsService.backgroundUpdateIntervalMinutes;
     _lastBackgroundSourceType = _settingsService.backgroundSourceType;
     _initialized = true;
-    debugPrint("LTV-WP init: source=${_settingsService.wallpaperSourceType} "
-        "auto=${_settingsService.autoUpdateWallpaper} "
-        "interval=${_settingsService.wallpaperUpdateIntervalMinutes}min "
-        "cats=${_settingsService.wallpaperCategories}");
+    debugPrint("LTV-WP init: bgSource=${_settingsService.backgroundSourceType} "
+        "appsBg=${_remoteAppsBackground != null ? "LEGACY_REMOTE(${_remoteAppsBackgroundUrl})" : "none"}");
     _rescheduleAutoUpdateTimer();
     _rescheduleBackgroundTimer();
     // Initial fill: whenever a channel has a real source, make sure an image
@@ -448,9 +454,12 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     }
     _previewBytes.remove(channel);
     _persistAppliedRef(channel, item.url);
+    // 用户主动换图：清掉可能拦在后面的旧式「背景色」远程背景。
+    await clearLegacyAppsBackgroundIfNeeded();
     notifyListeners();
     debugPrint(
-        "WallpaperService preview: $channel item=${item.url} applied directly");
+        "WallpaperService preview: $channel item=${item.url} applied directly "
+        "bgSource=${_remoteAppsBackground != null ? "LEGACY_REMOTE blocks!" : "apps_channel"} bgVersion=$_backgroundVersion");
     return true;
   }
 
@@ -509,6 +518,9 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
       return false;
     }
     debugPrint("WallpaperService preview: $channel applied to live wallpaper");
+    if (channel == channelApps) {
+      await clearLegacyAppsBackgroundIfNeeded();
+    }
     notifyListeners();
     return true;
   }
@@ -743,6 +755,10 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
       if (bytes.isEmpty) return false;
       await _applyChannelBytes(channel, bytes);
       _persistAppliedRef(channel, path);
+      // 用户主动换图：清掉可能拦在后面的旧式「背景色」远程背景。
+      if (channel == channelApps) {
+        await clearLegacyAppsBackgroundIfNeeded();
+      }
       notifyListeners();
       debugPrint("WallpaperService preview: $channel folder=$path applied directly");
       return true;
@@ -1006,6 +1022,16 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     } catch (_) {}
     _backgroundVersion++;
     notifyListeners();
+  }
+
+  /// 用户主动换应用页背景（点网格/设数据源）时，清掉旧版「背景色」
+  /// 远程背景，否则它永远优先于 apps 通道，换图已生效却不显示。
+  Future<void> clearLegacyAppsBackgroundIfNeeded() async {
+    if (_remoteAppsBackground == null && _remoteAppsBackgroundUrl == null) {
+      return;
+    }
+    await _clearLegacyRemoteAppsBackground();
+    debugPrint("LTV-WP: legacy remote apps bg cleared (user changed apps bg)");
   }
 
   /// 设置/清除第二页远程背景（主题页「背景色」选择，url 为空=恢复默认）。
