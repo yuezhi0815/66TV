@@ -876,10 +876,10 @@ class _WallpaperFaderState extends State<_WallpaperFader>
               _baseEpoch++;
               _overlay = null;
             });
-            if (oldBase != null) {
-              // 在下一帧 build 前执行：先驱逐，重建的元素才不会命中旧缓存
-              scheduleMicrotask(() => oldBase.evict());
-            }
+            // 注意：这里绝不能 evict —— 新旧图 provider 相等（同一文件路径），
+            // evict 会把正在显示的新图解码缓存一并清掉 → 黑屏一闪。
+            // 旧图内存回收由 service 在写入新文件前统一 evict 完成。
+            assert(oldBase == _base);
           });
         }
       });
