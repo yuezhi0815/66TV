@@ -171,6 +171,10 @@ class _DoubanPosterStrip extends StatelessWidget {
                 channel: channel,
                 width: height * 0.7,
                 height: height,
+                // 2026-12-01：热播两行在焦点到行首/行尾后继续按方向键，
+                // 卡片按 app_card 同款 bump 动画晃动提示到头。
+                isFirstInRow: index == 0,
+                isLastInRow: index == items.length - 1,
               ),
             ),
           ),
@@ -185,12 +189,18 @@ class _DoubanMediaCard extends StatefulWidget {
   final FLauncherChannel channel;
   final double width;
   final double height;
+  // 2026-12-01 用户要求：焦点在行两端再按方向键时卡片晃动（bump）提示到头，
+  // 与 app_card 同款交互。行位置由 itemBuilder 传入。
+  final bool isFirstInRow;
+  final bool isLastInRow;
 
   const _DoubanMediaCard({
     required this.media,
     required this.channel,
     this.width = 32.0,
     this.height = 48.0,
+    this.isFirstInRow = false,
+    this.isLastInRow = false,
   });
 
   @override
@@ -212,6 +222,16 @@ class _DoubanMediaCardState extends State<_DoubanMediaCard>
   // 海报字节缓存：future 只建一次，焦点切换不再重载，避免闪烁
   // （与 app_card 的 _appImageLoadFuture 同策略）。
   late final Future<Uint8List> _posterFuture;
+  // 2026-12-01 行端 bump 动画（app_card 同款：向边界方向平移 8px 回弹）。
+  double _bumpDirection = 0;
+  late final AnimationController _bumpController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 200),
+  );
+  late final Animation<double> _bumpAnimation = TweenSequence<double>([
+    TweenSequenceItem(tween: Tween(begin: 0.0, end: 8.0).chain(CurveTween(curve: Curves.easeOut)), weight: 1),
+    TweenSequenceItem(tween: Tween(begin: 8.0, end: 0.0).chain(CurveTween(curve: Curves.easeIn)), weight: 1),
+  ]).animate(_bumpController);
   // 焦点光晕动画（与 app_card 的 _animation 同节奏）。
   late final AnimationController _glowController;
 
@@ -239,6 +259,7 @@ class _DoubanMediaCardState extends State<_DoubanMediaCard>
   @override
   void dispose() {
     _glowController.dispose();
+    _bumpController.dispose();
     _focusNode.dispose();
     super.dispose();
   }
@@ -400,7 +421,13 @@ class _DoubanMediaCardState extends State<_DoubanMediaCard>
     // 不改几何尺寸；本卡片此前的 1.08 缩放虽是绘制层变换，但首卡放大
     // 会向左溢出面板内边距，整行看起来横移。焦点缩放删除，保留呼吸
     // 描边/抬升/点击回缩。
-    return AnimatedScale(
+    return AnimatedBuilder(
+      animation: _bumpAnimation,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(_bumpAnimation.value * _bumpDirection, 0),
+        child: child,
+      ),
+      child: AnimatedScale(
       scale: _clicked ? 0.94 : 1.0,
       duration: const Duration(milliseconds: 150),
       curve: Curves.easeOutCubic,
@@ -409,6 +436,21 @@ class _DoubanMediaCardState extends State<_DoubanMediaCard>
         duration: const Duration(milliseconds: 120),
         child: FocusKeyboardListener(
           onPressed: (key) {
+            // 2026-12-01 行端 bump：行首按左/行尾按右时晃动提示到头
+            // （app_card._onPressed 同款），事件吃掉不放行。
+            if (key == LogicalKeyboardKey.arrowLeft && widget.isFirstInRow) {
+              _bumpDirection = -1.0;
+              if (!_bumpController.isAnimating) {
+                _bumpController.forward(from: 0.0);
+              }
+              return KeyEventResult.handled;
+            } else if (key == LogicalKeyboardKey.arrowRight && widget.isLastInRow) {
+              _bumpDirection = 1.0;
+              if (!_bumpController.isAnimating) {
+                _bumpController.forward(from: 0.0);
+              }
+              return KeyEventResult.handled;
+            }
             if (AppCardKeys.validationKeys.contains(key)) {
               _activate();
               return KeyEventResult.handled;
@@ -557,6 +599,7 @@ class _DoubanMediaCardState extends State<_DoubanMediaCard>
             ),
           ),
         ),
+      ),
       ),
     );
   }
