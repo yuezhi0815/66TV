@@ -23,6 +23,7 @@ import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/providers/wallpaper_service.dart';
 import 'package:flauncher/providers/remote_background_service.dart';
 import 'package:flauncher/widgets/settings/focusable_settings_tile.dart';
+import 'package:flauncher/custom_traversal_policy.dart';
 import 'package:flauncher/widgets/settings/wallpaper_source_widgets.dart';
 import 'package:flauncher/widgets/settings/gradient_panel_page.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,13 @@ class WallpaperPanelPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    return Column(
+    // 面板自带 RowByRow 遍历组（2026-12-02 用户反馈「壁纸类别无法聚焦」）:
+    // 此前面板内无 FocusTraversalGroup，nearestScope 落到 flauncher 全局组，
+    // 主屏卡片等节点参与候选，DPAD 下移时跳过类别网格。包一层后本面板
+    // 内所有节点（含类别 grid 的 Focus）统一按 RowByRow 遍历。
+    return FocusTraversalGroup(
+      policy: RowByRowTraversalPolicy(),
+      child: Column(
       children: [
         Text(localizations.wallpaper,
             style: Theme.of(context).textTheme.titleLarge),
@@ -64,6 +71,7 @@ class WallpaperPanelPage extends StatelessWidget {
           ),
         ),
       ],
+      ),
     );
   }
 }
