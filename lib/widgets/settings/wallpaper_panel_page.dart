@@ -55,9 +55,6 @@ class WallpaperPanelPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 「模糊处理」置顶（2026-11-23 用户要求），下方分隔线与设置区分。
-                const _BlurSection(),
-                const Divider(color: Colors.white24, thickness: 1, height: 1),
                 _HomeChannelSection(),
                 // 区域间分隔线（2026-11-21 用户要求）。
                 Divider(color: Colors.white24, thickness: 1, height: 1),
@@ -590,6 +587,9 @@ class _HomeChannelSection extends StatelessWidget {
             final source = settings.wallpaperSourceType;
             return Column(
               children: [
+                // 「模糊处理」只作用于首页背景（2026-12-02 用户要求）：
+                // 移入主页设置区、数据源下方；与【应用页设置】完全独立。
+                const _BlurSection(),
                 SourceDropdown(
                   label: localizations.wallpaperSource,
                   value: source,
