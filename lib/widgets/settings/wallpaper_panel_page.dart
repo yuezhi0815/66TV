@@ -174,11 +174,11 @@ class _AppsChannelSection extends StatelessWidget {
                   value: source,
                   // 2026-11-21 用户要求：应用页数据源只留 系统自带/本地文件夹。
                   includeUrl: false,
-                  onChanged: (v) async {
-                    await settings.setBackgroundSourceType(v);
-                    await fetchNowWithSnack(
-                        context, WallpaperService.channelApps);
-                  },
+                  // 2026-12-02 修复②：切图源不再自动取图写通道。旧行为
+                  // （fetchNowWithSnack）会把文件写成池图/夹图，而「当前使用」
+                  // 角标仍指着旧点选 → 再次分叉；亦违反 11-21「点选即生效」。
+                  // 文件缺失由 init 填充兜底，网格点选即写。
+                  onChanged: settings.setBackgroundSourceType,
                 ),
                 if (source == WALLPAPER_SOURCE_FOLDER)
                   FolderPickerTile(

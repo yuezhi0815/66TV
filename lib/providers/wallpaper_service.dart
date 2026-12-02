@@ -273,6 +273,21 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     _updateTimerState();
     await _loadRemoteAppsBackground();
 
+    // 2026-12-02 修复①（应用页重启后背景变缺省图，用户 12-02 反馈）：
+    // 应用页渲染 appsBackground = legacy ?? _background ?? 缺省图，而
+    // `_background` 自 2026-11-12(1eb9b1ef) 通道机制诞生起就只在同会话
+    // 点选时被赋值——reloadBackground() 仅旧相册选取路径调用，冷启动
+    // 从不恢复 → 每次重启应用页都落到内置缺省图。启动即按文件恢复。
+    if (await _appsFile.exists()) {
+      _background = FileImage(_appsFile);
+    }
+    // 2026-12-02 修复③（「当前使用」角标与实际图历史分叉）：角标读 sp 的
+    // channel_applied_ref_apps（仅点选写），而通道文件曾被旧版 init 填充、
+    // 切源自动取图（修复②已去掉）覆盖且不同步角标。启动按持久化点选记录
+    // 自愈：本地夹图直接重放（幂等本地 IO），源文件已删则清角标；
+    // URL 记录不重复下载（避免每次冷启动联网），仅文件丢失时清角标。
+    await _healAppsAppliedRef();
+
     _lastAutoUpdateEnabled = _settingsService.autoUpdateWallpaper;
     _lastAutoUpdateIntervalMinutes =
         _settingsService.wallpaperUpdateIntervalMinutes;
@@ -298,6 +313,39 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
         !_appsFile.existsSync()) {
       unawaited(fetchChannel(channelApps));
     }
+  }
+
+  /// 启动自愈：applied_ref（用户点选记录）与 channel_apps 文件历史分叉时
+  /// 按记录重放，详见 _init 修复③注释。只处理 apps 通道（角标所在）。
+  Future<void> _healAppsAppliedRef() async {
+    try {
+      final prefs = await _prefsAsync;
+      final key = _kAppliedRefPrefix + channelApps;
+      final ref = prefs.getString(key);
+      if (ref == null || ref.isEmpty) return;
+      if (ref.startsWith('/')) {
+        // 本地文件夹点选记录：源文件还在 → 重放回通道（幂等）；
+        // 源文件已删 → 清角标，通道现有图保留显示。
+        final f = File(ref);
+        if (await f.exists()) {
+          final bytes = await f.readAsBytes();
+          if (bytes.isNotEmpty) {
+            await _applyChannelBytes(channelApps, bytes);
+            if (_remoteAppsBackground != null) {
+              await clearLegacyAppsBackgroundIfNeeded();
+            }
+          }
+        } else {
+          await prefs.remove(key);
+          _appliedRefs.remove(channelApps);
+        }
+      } else if (!_appsFile.existsSync()) {
+        // 远程 URL 点选记录：通道文件已不在（被清/丢），离线无法恢复，
+        // 清角标避免「✅ 指着的图根本不存在」。
+        await prefs.remove(key);
+        _appliedRefs.remove(channelApps);
+      }
+    } catch (_) {}
   }
 
   /// File backing [channel].
@@ -411,7 +459,13 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
 
   /// 按通道图源取下一张图的字节（不应用）。各图源的轮转下标在此推进，
   /// 与旧行为一致（下标在下载前自增，失败也会推进）。
-  Future<Uint8List?> _nextBytesForChannel(String channel) async {
+  /// [fallbackToDefault] 仅预览（换一张）传 true：下载失败回退内置缺省图，
+  /// 不让预览空转（2026-11-21 用户要求）。自动轮转/初始填充/切源取图传
+  /// 缺省 false：失败返回 null → 调用方不写文件，保留上一张好图
+  /// （2026-12-02 修复④：旧行为失败也用缺省图覆盖，图池 403 时会把主页
+  /// 好图每分钟冲成缺省图）。
+  Future<Uint8List?> _nextBytesForChannel(String channel,
+      {bool fallbackToDefault = false}) async {
     switch (_channelSourceType(channel)) {
       case WALLPAPER_SOURCE_FOLDER:
         return _nextFolderBytes(channel);
@@ -420,11 +474,13 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
         // 主题页「背景色」（apps 通道）= 同一接口的「背景色」单一类别图池；
         // 其它通道（屏保等）保留旧的打包素材轮转。
         if (channel == channelHome) {
-          return _nextRemoteCategoryBytes(channel);
+          return _nextRemoteCategoryBytes(channel,
+              fallbackToDefault: fallbackToDefault);
         }
         if (channel == channelApps) {
           return _nextRemoteCategoryBytes(channel,
-              categories: const [RemoteBackgroundService.targetCategory]);
+              categories: const [RemoteBackgroundService.targetCategory],
+              fallbackToDefault: fallbackToDefault);
         }
         return _nextBundledBytes(channel);
       case WALLPAPER_SOURCE_URL:
@@ -441,7 +497,7 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
   /// 「换一张=预览 → 生效=应用」两步流。
   Future<bool> fetchChannelPreview(String channel) async {
     if (!_initialized) return false;
-    final bytes = await _nextBytesForChannel(channel);
+    final bytes = await _nextBytesForChannel(channel, fallbackToDefault: true);
     if (bytes == null) return false;
     _previewBytes[channel] = bytes;
     notifyListeners();
@@ -604,7 +660,7 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
   /// 下标在下载前推进（失败也会推进）。自动切换经 [_nextBytesForChannel]。
   /// [categories] 缺省用壁纸页勾选类别；apps 通道传固定「背景色」类别。
   Future<Uint8List?> _nextRemoteCategoryBytes(String channel,
-      {List<String>? categories}) async {
+      {List<String>? categories, bool fallbackToDefault = false}) async {
     try {
       final selected = categories ?? _settingsService.wallpaperCategories;
       final names = _remoteBackground.categoryNames;
@@ -630,11 +686,17 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
       final bytes = await _downloadBytes(pool[index].url);
       debugPrint(
           "WallpaperService builtin: downloaded ${bytes?.length ?? -1} bytes");
-      // 2026-11-21 用户要求：远程下载失败 → 回退 app 内置缺省图，
-      // 不让预览/应用空转。
-      return bytes ?? await _defaultAssetBytes();
+      if (bytes != null) return bytes;
+      // 2026-11-21 用户要求：预览（换一张）下载失败 → 回退 app 内置缺省图，
+      // 不让预览空转；2026-12-02 修复④：自动轮转/初始填充/切源失败不再回退
+      // 缺省图，返回 null 保留上一张好图。
+      if (fallbackToDefault) return await _defaultAssetBytes();
+      debugPrint(
+          "WallpaperService builtin: download failed, keep current image");
+      return null;
     } catch (_) {
-      return _defaultAssetBytes();
+      if (fallbackToDefault) return await _defaultAssetBytes();
+      return null;
     }
   }
 
