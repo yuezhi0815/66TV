@@ -40,13 +40,23 @@ class RemoteBackgroundItem {
 
   static RemoteBackgroundItem? fromJson(Object? o) {
     if (o is! Map) return null;
-    final url = o["u"]?.toString() ?? "";
+    final url = poolUrl(o["u"]?.toString() ?? "");
     if (url.isEmpty) return null;
     return RemoteBackgroundItem(
       thumbnailUrl: o["t"]?.toString() ?? url,
       url: url,
       name: o["n"]?.toString() ?? "",
     );
+  }
+
+  /// 图池地址规整（2026-12-02）：服务器清单把 315 张图指向私有仓 shelltv/66TV
+  /// （raw 全 403），回退到公开的 shelltv/ShellTV（master 分支，路径一致）。
+  static String poolUrl(String url) {
+    if (url.isEmpty) return url;
+    const old66 = "gitee.com/shelltv/66TV/raw/main";
+    const newShell = "gitee.com/shelltv/ShellTV/raw/master";
+    if (url.contains(old66)) return url.replaceFirst(old66, newShell);
+    return url;
   }
 }
 
@@ -201,7 +211,7 @@ class RemoteBackgroundService extends ChangeNotifier {
             final items = <RemoteBackgroundItem>[];
             for (final f in files) {
               if (f is! Map) continue;
-              final url = f["url"]?.toString() ?? "";
+              final url = RemoteBackgroundItem.poolUrl(f["url"]?.toString() ?? "");
               if (url.isEmpty) continue;
               final thumbRaw = f["thumbnail"]?.toString() ?? "";
               final thumb = thumbRaw.isEmpty
