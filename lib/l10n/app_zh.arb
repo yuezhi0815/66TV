@@ -104,7 +104,7 @@
     "hideHighlightOutlineOnHomescreen": "在主屏幕隐藏高亮边框",
     "appSelectorTransitionAnimation": "应用选择器转场动画",
     "sort": "排序",
-    "systemSettings": "系统设置",
+    "systemSettings": "更多设置",
     "developerOptions": "开发者选项",
     "textAboutDialog": "LTvLauncher 是一款基于 FLauncher 定制的开源 Android TV 桌面启动器。\n\n由 LeanBitLab 开发。\n源代码可在 {repoUrl} 获取。",
     "@textAboutDialog": {

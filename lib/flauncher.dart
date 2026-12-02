@@ -580,6 +580,7 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
           builder: (_, wallpaperService, __) => _pageBackground(
             image: wallpaperService.appsBackground,
             version: wallpaperService.backgroundVersion,
+            allowBlur: false,
           ),
         ),
         Padding(
@@ -749,7 +750,8 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
   /// over the gradient tone fallback, plus a darkening gradient so the app
   /// bar and cards stay readable. Used per page in two-page mode and as the
   /// single global layer otherwise.
-  Widget _pageBackground({required ImageProvider? image, required int version}) {
+  /// 2026-12-02 用户要求：模糊处理只对首页生效，应用页背景不模糊。
+  Widget _pageBackground({required ImageProvider? image, required int version, bool allowBlur = true}) {
     // 服务端原图可能是 4K/6K，直接解码要 1-3 秒且超过图片缓存上限导致
     // 每次翻页重复解码（首页⇄App页切换滞后的主因）。按 1920 宽解码：
     // 内存 9.8MB/张，解码毫秒级，缓存常驻。ResizeImage 在解码端做
@@ -764,7 +766,9 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
             : ResizeImage(image, width: WallpaperService.kBackgroundDecodeWidth));
     // 壁纸毛玻璃（壁纸设置页「模糊处理」0-5 级，0 = 不处理）。只模糊图片
     // 层，上方压暗渐变保持锐利以保证文字可读。
-    final int blurLevel = context.select<SettingsService, int>((s) => s.wallpaperBlurLevel);
+    final int blurLevel = allowBlur
+        ? context.select<SettingsService, int>((s) => s.wallpaperBlurLevel)
+        : 0;
     final double blurSigma = blurLevel * 4.0;
     final Widget wallpaperFader = _WallpaperFader(
           image: decoded,

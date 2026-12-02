@@ -246,7 +246,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sort => 'Sort';
 
   @override
-  String get systemSettings => 'System settings';
+  String get systemSettings => 'More settings';
 
   @override
   String get developerOptions => 'Developer options';

@@ -246,7 +246,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sort => '排序';
 
   @override
-  String get systemSettings => '系统设置';
+  String get systemSettings => '更多设置';
 
   @override
   String get developerOptions => '开发者选项';

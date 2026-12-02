@@ -104,7 +104,7 @@
     "hideHighlightOutlineOnHomescreen": "Hide highlight outline on homescreen",
     "appSelectorTransitionAnimation": "App selector transition animation",
     "sort": "Sort",
-    "systemSettings": "System settings",
+    "systemSettings": "More settings",
     "developerOptions": "Developer options",
     "textAboutDialog": "LTvLauncher is a customized open-source launcher for Android TV, based on FLauncher.\n\nDeveloped by LeanBitLab.\nSource code available at {repoUrl}.",
     "@textAboutDialog": {

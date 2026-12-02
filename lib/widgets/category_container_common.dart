@@ -1,4 +1,4 @@
-import 'package:flauncher/widgets/settings/launcher_sections_panel_page.dart';
+import 'package:flauncher/widgets/settings/applications_panel_page.dart';
 import 'package:flauncher/widgets/settings/settings_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
@@ -56,9 +56,10 @@ Widget categoryContainerEmptyState(BuildContext context, {bool autofocus = false
               ),
               child: InkWell(
                 focusColor: Colors.transparent,
+                // 2026-12-02 用户要求：点击进入 设置 → 应用。
                 onTap: () => showDialog(
                   context: context,
-                  builder: (_) => SettingsPanel(initialRoute: LauncherSectionsPanelPage.routeName),
+                  builder: (_) => SettingsPanel(initialRoute: ApplicationsPanelPage.routeName),
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(8),

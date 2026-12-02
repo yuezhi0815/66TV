@@ -588,7 +588,7 @@ abstract class AppLocalizations {
   /// No description provided for @systemSettings.
   ///
   /// In en, this message translates to:
-  /// **'System settings'**
+  /// **'More settings'**
   String get systemSettings;
 
   /// No description provided for @developerOptions.
