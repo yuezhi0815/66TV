@@ -38,11 +38,24 @@ Widget categoryContainerEmptyState(BuildContext context, {bool autofocus = false
           alignment: Alignment.centerLeft,
           child: AspectRatio(
             aspectRatio: 16 / 9,
-            child: Card(
+            child: Focus(
+              autofocus: autofocus,
+              child: Builder(
+                builder: (context) {
+                  final focused = Focus.of(context).hasFocus;
+                  return Card(
               clipBehavior: Clip.antiAlias,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+                side: focused
+                    ? BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                        width: 2,
+                      )
+                    : BorderSide.none,
+              ),
               child: InkWell(
-                autofocus: autofocus,
+                focusColor: Colors.transparent,
                 onTap: () => showDialog(
                   context: context,
                   builder: (_) => SettingsPanel(initialRoute: LauncherSectionsPanelPage.routeName),
@@ -56,6 +69,9 @@ Widget categoryContainerEmptyState(BuildContext context, {bool autofocus = false
                     ),
                   ),
                 ),
+              ),
+                  );
+                },
               ),
             ),
           ),
