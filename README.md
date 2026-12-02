@@ -1,46 +1,47 @@
-# LTvLauncher
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner_light.svg">
-  <img alt="LTvLauncher Banner" src=".github/assets/banner_light.svg">
-</picture>
+# 66TV
 
 <div align="center">
 
-[![Latest Release](https://img.shields.io/github/v/release/leanbitlab-org/LtvLauncher?style=flat-square&color=4f46e5&label=Release)](https://github.com/leanbitlab-org/LtvLauncher/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/leanbitlab-org/LtvLauncher/total?style=flat-square&color=059669&label=Downloads)](https://github.com/leanbitlab-org/LtvLauncher/releases)
-[![Stars](https://img.shields.io/github/stars/leanbitlab-org/LtvLauncher?style=flat-square&color=dc2626&label=Stars)](https://github.com/leanbitlab-org/LtvLauncher/stargazers)
-[![License: GPL v3](https://img.shields.io/badge/License-GPL_v3-blue.svg?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0)
-[![Sponsor](https://img.shields.io/badge/Sponsor-LeanBitLab-db2777?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/LeanBitLab)
-[![Donate on Open Collective](https://img.shields.io/badge/Donate-Open_Collective-1f6feb?style=flat-square&logo=opencollective&logoColor=white)](https://opencollective.com/leanbitlab-org)
+**一款免费、无广告、注重隐私的 Android TV 桌面（Launcher）**
 
-**A fast, private, and customizable open-source launcher for Android TV.**  
-*Forked from [FLauncher](https://github.com/osrosal/flauncher) (originally by [etienn01](https://gitlab.com/flauncher/flauncher)).*
+基于 [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher) 深度定制，专注于影视观看场景的电视桌面体验。
 
-[Screenshots](#-screenshots) • [Download APKs](#-download) • [Features](#-features) • [Setup Guide](#-setup-guide) • [Community](#-community--contributing) • [Other Projects](https://github.com/LeanBitLab#-android-projects)
+[Screenshots](#-截图) • [特色功能](#-66tv-的特色) • [使用指南](#-使用指南)
 
 </div>
 
 ---
 
-## 🚀 Overview
+## 🧬 66TV 与 LTvLauncher 的关系
 
-**LTvLauncher** is an open-source, private, and ad-free launcher designed specifically for Android TV, Google TV, and Fire TV devices. Built with Flutter, it delivers a responsive, remote-friendly interface focused on simplicity, speed, and deep customization.
+三者的继承关系如下：
 
-With native D-pad navigation, recency-sorted Continue Watching rows, customizable categories, dynamic weather & status bar widgets, TV input source switching, system-wide notification overlays, and OLED screensavers, LTvLauncher gives you total control over your TV home screen without intrusive ads or algorithmic noise.
+```
+FLauncher（原版，etienn01）
+    └── LTvLauncher（LeanBitLab 维护的增强分支）
+            └── 66TV（本项目：面向影视观看场景的定制版）
+```
+
+- **FLauncher** 是最早的开源 Android TV 桌面，提供了基础的电视桌面能力。
+- **LTvLauncher** 在 FLauncher 基础上大幅增强：继续观看聚合、状态栏与天气集成、全局通知浮层、主题引擎、OLED 屏保、输入源切换等。
+- **66TV** 是在 LTvLauncher 之上的二次定制分支（applicationId 为 `com.leanbitlab.ltvL.v66`），继承了 LTvLauncher 的全部能力，并在此基础上针对"用电视看片"的场景做了大量增量改造，例如：
+  - **壁纸系统**：首页壁纸轮转（可接入远程图片池），并可在系统屏保期间保持轮转以驱动屏保换图；
+  - **应用/收藏页优化**：空收藏卡片一键直达设置、应用页去模糊背景、壁纸面板 DPAD 焦点行列式遍历修复等大量遥控器可用性优化；
+  - **独立渠道**：以 66TV 名称独立发布，与上游 LTvLauncher 的发版节奏解耦。
+
+因此可以简单理解为：**66TV = LTvLauncher（= FLauncher 增强版）+ 影视观看场景定制**。感谢上游 [LeanBitLab](https://github.com/leanbitlab-org) 与 [FLauncher](https://github.com/osrosal/flauncher) 的开源工作。
 
 ---
 
-## 📸 Screenshots
+## 📸 截图
 
 <table>
   <tr>
-    <td align="center"><b>Home Screen</b></td>
-    <td align="center"><b>Settings Overview</b></td>
-    <td align="center"><b>Category & Layout</b></td>
-    <td align="center"><b>Accessibility & Remap</b></td>
-    <td align="center"><b>OLED Screensaver</b></td>
+    <td align="center"><b>主界面</b></td>
+    <td align="center"><b>设置总览</b></td>
+    <td align="center"><b>分类与布局</b></td>
+    <td align="center"><b>无障碍与按键</b></td>
+    <td align="center"><b>OLED 屏保</b></td>
   </tr>
   <tr>
     <td><img src="docs/images/screenshot_1.png" width="180" alt="Home Screen"/></td>
@@ -53,178 +54,99 @@ With native D-pad navigation, recency-sorted Continue Watching rows, customizabl
 
 ---
 
-## ✨ Features
+## ✨ 66TV 的特色
 
-### 🎬 Continue Watching & Channels
-- **Smart Recency Sorting**: Automatically aggregates and sorts Watch Next program cards by their latest playback timestamp, ensuring your most recently watched shows and movies always appear first.
-- **Theme-Adaptive Cards**: Media cards automatically adapt to the active visual style, including glowing focus indicators, border outlines, and corner radiuses.
-- **Clean Settings Configuration**: Toggle the Continue Watching channel directly from Settings without cluttering the home screen with persistent permission warnings.
+### 继承自上游的全部能力
 
-### 🌤️ Status Bar & Weather Integration
-- **Breezy Weather Integration**: Seamless support for local weather forecasts via Breezy Weather and Open-Meteo.
-- **Smart Unit Conversion**: Automatic Kelvin-to-Celsius/Fahrenheit auto-detection and conversion to prevent temperature anomalies.
-- **Weather Indicators**: Configurable precipitation/rain warning icons and customizable refresh intervals.
-- **Live Data Consumption Tracker**: Monitor daily network bandwidth (WiFi, Ethernet, or Mobile) directly from the status bar.
-- **Quick WiFi Shortcut**: Network status icon doubles as a 1-click shortcut to system WiFi settings.
-- **Stable Focus Traversal**: Precise remote focus alignment preventing focus jumps when navigating the status bar.
+- **🎬 继续观看与频道**：自动聚合各应用的播放记录，按最近观看时间排序；媒体卡片跟随主题样式。
+- **🌤️ 状态栏与天气**：集成 Breezy Weather / Open-Meteo 本地天气，自动单位换算，状态栏实时网速监控，网络图标一键跳转系统 WiFi 设置。
+- **🔔 全局通知浮层**：在任何运行中的应用上实时接收通知提醒，提供遥控器友好的通知抽屉与屏蔽应用管理。
+- **🎨 主题与自定义**：Modern / Premium / Classic / Capsule 四套卡片主题，主题色自由搭配，日夜壁纸自动切换，侧载应用自定义 banner 图。
+- **📺 输入源与无障碍**：HDMI/AV 输入源快速切换，内置 Home 按键修复服务（Google TV / Fire TV），OLED 防烧屏屏保，按键音反馈。
+- **💾 隐私与数据**：100% 无广告、无埋点、无网络遥测；支持配置备份与恢复；分类自由排序/重命名/隐藏。
 
-### 🔔 System Notifications & TV Keypad Control
-- **Global Floating Overlays**: Receive real-time notification alerts overlaid across any running TV app.
-- **Notification Drawer**: Dedicated remote-friendly panel to view, inspect, and manage system notifications.
-- **Intuitive Blocked Apps Manager**: Clean TV remote D-pad controls (Up/Down navigation, Left/Right quick removal, and Clear All) to block unwanted notifications.
+### 66TV 的增量定制
 
-### 🎨 Themes, Customization & Banners
-- **4 Distinct Visual Themes**: Choose between **Modern / Default**, **Premium**, **Classic**, and **Capsule** card styles.
-- **Accent Color Engine**: Personalize the launcher with multiple vibrant color swatches and presets.
-- **Dynamic Wallpapers**: Time-based automatic switching between day and night backgrounds, or a true pitch-black background for OLED displays.
-- **Custom Banner Support**: Assign custom banner images to sideloaded and unthemed Android TV apps.
-- **High-Visibility Focus Indicators**: Double-border focus indicator ensuring sharp cursor visibility on any background, complete with edge bump resistance.
-
-### 📺 TV Inputs & Accessibility
-- **Hardware Input Source Selector**: Quickly switch between HDMI 1, HDMI 2, AV, and component inputs directly from the launcher.
-- **Built-in Home Button Fix**: Seamless accessibility remapper service for Google TV and Fire TV devices that override default launchers.
-- **Burn-in Protection Screensaver**: Minimal OLED screensaver with 30-second clock position shifting.
-- **Audio Feedback**: Remote key navigation sound feedback.
-
-### 💾 Privacy & Data Management
-- **100% Ad-Free & Private**: No analytics, no ads, no trackers, zero network telemetry.
-- **Multiple Backups & Restore Dialog**: Export configuration backups with timestamps and restore them via a D-pad friendly picker.
-- **Category Customization**: Reorder, rename, hide, and organize apps in grid or row layouts with remote arrow keys.
+- **🖼️ 壁纸轮转系统**：首页壁纸支持定时轮转，可加载远程图片池；系统屏保期间保持轮转，让屏保画面持续焕新。
+- **🎮 遥控器优先**：壁纸面板、应用网格等界面全面按 DPAD 焦点遍历优化，焦点不跳、不漏、不卡边。
+- **📁 应用与收藏体验**：空收藏卡片点击直达「设置 → 应用」；应用页取消背景模糊，视觉更干净；系统设置入口更名为「更多设置」。
+- **🔧 持续的本地化修复**：中英文文案同步维护，发版节奏独立于上游。
 
 ---
 
-## 📥 Download
+## 📥 使用指南
 
-<table border="0">
-  <tr>
-    <td align="center" valign="middle">
-      <a href="https://github.com/leanbitlab-org/LtvLauncher/releases/latest">
-        <img alt="Get it on GitHub" src=".github/assets/get_it_on_github.png" height="75">
-      </a>
-    </td>
-    <td align="center" valign="middle">
-      <a href="https://apt.izzysoft.de/fdroid/index/apk/com.leanbitlab.ltvL">
-        <img alt="Get it on IzzyOnDroid" src=".github/assets/IzzyOnDroid.png" height="75">
-      </a>
-    </td>
-    <td align="center" valign="middle">
-      <a href="https://go.aftvnews.com">
-        <img alt="Downloader Code: 7259827" src=".github/assets/get_it_on_downloader.png" height="75">
-      </a>
-    </td>
-    <td align="center" valign="middle">
-      <a href="https://github.com/leanbitlab-org/LtvLauncher/releases">
-        <img alt="Pre-release" src=".github/badges/prerelease.png" height="75">
-      </a>
-    </td>
-  </tr>
-</table>
+### 安装
 
-### Architecture Matrix
+66TV 与 LTvLauncher 一样基于 Flutter 构建，提供 universal / arm64-v8a / armeabi-v7a 三种包：
 
-| File | Target Devices | Architecture |
+| 文件 | 适用设备 | 架构 |
 |:---|:---|:---|
-| **`LTvLauncher-universal-release.apk`** | **Recommended** for any Android TV or Fire TV device | Universal |
-| **`LTvLauncher-arm64-v8a-release.apk`** | Chromecast with Google TV (4K/HD), Nvidia Shield TV, newer smart TVs | 64-bit ARM (`arm64-v8a`) |
-| **`LTvLauncher-armeabi-v7a-release.apk`** | Fire TV Stick (Lite, 4K, 4K Max), older smart TVs, budget boxes | 32-bit ARM (`armeabi-v7a`) |
+| `universal-release.apk` | 任意 Android TV / Fire TV 设备（推荐） | Universal |
+| `arm64-v8a-release.apk` | Chromecast with Google TV、Nvidia Shield、新款智能电视 | 64 位 ARM |
+| `armeabi-v7a-release.apk` | Fire TV Stick（Lite/4K/4K Max）、老款电视与盒子 | 32 位 ARM |
 
-> [!TIP]
-> **Fast Installation via the Downloader App (Fire TV & Android TV)**:
-> 1. Open the **Downloader** app by AFTVnews on your TV (available on Amazon Appstore & Google Play Store).
-> 2. Enter quick code **`7259827`** in the URL / search box.
-> 3. Downloader will automatically download and prompt you to install the latest LTvLauncher release.
+请到 [Releases](../../releases) 页面下载最新版本。
 
----
+### 设为默认桌面
 
-## 🛠️ Setup Guide
+#### 方法一：系统设置（推荐）
 
-### Method 1: Via Built-in Settings (Recommended for Android TV)
-This is the easiest and native way:
-1. Open **Settings -> Accessibility -> Set as default launcher**.
-2. Select **LTvLauncher** from the system home app picker or default apps list.
+1. 打开 **设置 → 无障碍（辅助功能）**；
+2. 选择「设为默认桌面 / 主屏幕应用」，将桌面切换为 **66TV**。
 
 > [!NOTE]
-> On **Google TV**, the stock launcher (`com.google.android.apps.tv.launcherx`) registers its HOME intent with priority 2, which overrides third-party launcher selections. If your device returns to Google TV when pressing Home, use **Method 2**.
+> **Google TV** 设备的原生桌面（`com.google.android.apps.tv.launcherx`）以优先级 2 注册了 HOME intent，会覆盖第三方桌面选择。如果按 Home 键仍回到原桌面，请使用方法二。
 
-### Method 2: Home Button Fix (Google TV & Fire TV)
-If your device blocks changing the default launcher, use LTvLauncher's built-in Home Button Fix:
-1. Open **Settings -> Accessibility**.
-2. Select **Home Button Fix (Google TV)**.
-3. Turn on the accessibility service for **LTvLauncher** in your system settings.
+#### 方法二：Home 键修复（Google TV / Fire TV）
 
-Once enabled, LTvLauncher automatically intercepts Home button presses and brings you straight to your custom home screen.
+1. 打开 66TV 的 **设置 → 无障碍**；
+2. 选择 **Home 键修复（Google TV）**；
+3. 在系统无障碍服务列表中开启 66TV 的服务。
 
-### Method 3: Remap the Home button via Key Mapper
-If you prefer key remapping:
-1. Install [Key Mapper](https://github.com/keymapperorg/KeyMapper).
-2. Create a trigger for your remote's **Home** button.
-3. Bind the action to launch **LTvLauncher**.
+启用后，Home 键按下时会自动拦截并回到 66TV 主界面。
 
-### Method 4: Disable the default launcher via ADB
+#### 方法三：按键重映射（Key Mapper）
+
+1. 安装 [Key Mapper](https://github.com/keymapperorg/KeyMapper)；
+2. 为遥控器的 **Home 键** 创建触发条件；
+3. 将动作绑定到「启动 66TV」。
+
+#### 方法四：ADB 禁用原生桌面（进阶）
 
 > [!WARNING]
-> Disabling system packages carries risks. Proceed with caution and ensure you have ADB debugging enabled on your TV.
-
-Connect your computer to your TV via ADB (`adb connect <tv-ip-address>`) and run:
+> 禁用系统组件存在风险，操作前请确保电视已开启 ADB 调试。
 
 ```shell
-# Disable the default Google TV launcher
-$ adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx
+adb connect <tv-ip-address>
 
-# Disable setup fallback to prevent auto-reenabling
-$ adb shell pm disable-user --user 0 com.google.android.tungsten.setupwraith
+# 禁用 Google TV 原生桌面
+adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx
+# 防止设置向导自动重新启用
+adb shell pm disable-user --user 0 com.google.android.tungsten.setupwraith
 ```
 
-To re-enable the default launcher at any time:
+如需恢复：
+
 ```shell
-$ adb shell pm enable com.google.android.apps.tv.launcherx
-$ adb shell pm enable com.google.android.tungsten.setupwraith
+adb shell pm enable com.google.android.apps.tv.launcherx
+adb shell pm enable com.google.android.tungsten.setupwraith
 ```
 
----
+### 日常使用建议
 
-## 📱 More Android Projects by LeanBitLab
-
-Discover our complete suite of privacy-first, open-source Android applications and utilities:  
-👉 **[Explore All LeanBitLab Android Projects](https://github.com/LeanBitLab#-android-projects)**
-
----
-
-## 🤝 Community & Contributing
-
-- **Bug Reports & Feature Requests**: [Open a GitHub Issue](https://github.com/leanbitlab-org/LtvLauncher/issues)
-- **Discussions & Feedback**: [GitHub Discussions](https://github.com/leanbitlab-org/LtvLauncher/discussions)
-- **Official Telegram Channel**: [@LeanBitLab](https://t.me/leanbitlab)
+- **壁纸**：在「设置 → 壁纸」中选择本地图片或配置远程图片池，开启轮转后首页与屏保都会自动换图。
+- **分类整理**：长按/进入设置中的「应用」分类，可重命名、隐藏、排序，按网格或横排布局展示。
+- **备份**：重要配置（分类、壁纸、主题等）建议定期在设置中导出备份。
 
 ---
 
-## 💖 Support the Project
+## 🙏 致谢
 
-Building and maintaining a lightweight, ad-free Android TV launcher requires hardware testing across various TV chipsets, display profiles, and continuous development.
+- [FLauncher](https://github.com/osrosal/flauncher) — 原始项目
+- [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher) — 直接上游
+- [Flutter](https://flutter.dev) / [Drift](https://drift.simonbinder.eu/) 等优秀的开源生态
 
-If LTvLauncher improves your daily TV experience, please consider supporting our work!
+## 📄 License
 
-<div align="left">
-  <a href="https://github.com/sponsors/LeanBitLab">
-    <img src="https://img.shields.io/static/v1?label=Sponsor%20on%20GitHub&message=%E2%9D%A4&logo=GitHub&color=%23db2777" height="38" alt="Sponsor LeanBitLab on GitHub"/>
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://opencollective.com/leanbitlab-org">
-    <img src="https://img.shields.io/static/v1?label=Donate%20on&message=Open%20Collective&logo=opencollective&logoColor=white&color=%231f6feb" height="38" alt="Donate to LeanBitLab on Open Collective"/>
-  </a>
-</div>
-
----
-
-## 📜 Credits & Acknowledgments
-
-- **[FLauncher](https://gitlab.com/flauncher/flauncher)** by [etienn01](https://github.com/etienn01) — The original TV launcher project.
-- **[FLauncher (Fork)](https://github.com/osrosal/flauncher)** by [osrosal](https://github.com/osrosal) — The foundation for this fork.
-- All [contributors](https://github.com/leanbitlab-org/LtvLauncher/graphs/contributors) and open-source supporters!
-
----
-
-## ⚖️ License
-
-LTvLauncher is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.  
-See the [LICENSE](LICENSE) file for details.
+本项目沿用上游的 [GPL v3](LICENSE) 开源协议。
