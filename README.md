@@ -1,8 +1,8 @@
-# 66TV
-
 <div align="center">
 
-**一款免费、无广告、注重隐私的 Android TV 桌面（Launcher）**
+![66TV](docs/images/banner.png)
+
+一款免费、无广告、注重隐私的 Android TV 桌面（Launcher）
 
 基于 [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher) 深度定制，专注于影视观看场景的电视桌面体验。
 
