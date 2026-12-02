@@ -245,6 +245,26 @@ class _AppsPreviewGrid extends StatelessWidget {
           item: items[i],
           selected: items[i].url == selectedUrl,
           onPick: () async {
+            debugPrint(
+                "LTV-WP apps tile pick: url=${items[i].url} idx=$i");
+            // 即时反馈：下载大图可能耗时数秒，先提示应用中，完成后再弹
+            // 成功/失败，消除提示滞后感（2026-12-02 用户反馈）。
+            ScaffoldMessenger.of(context).showSnackBar(
+              imageSnackBar(
+                content: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    SizedBox(width: 8),
+                    Text("应用中..."),
+                  ],
+                ),
+              ),
+            );
             final ok = await context
                 .read<WallpaperService>()
                 .applyRemoteItem(WallpaperService.channelApps, items[i]);
@@ -312,10 +332,11 @@ class _AppsPreviewTile extends StatelessWidget {
                 duration: const Duration(milliseconds: 120),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
+                  // 2026-12-02: selected uses check badge only, no border,
+                  // so it cannot be mistaken for a second focus ring.
                   border: Border.all(
-                    color:
-                        selected ? amber : (focused ? primary : Colors.white24),
-                    width: (selected || focused) ? 2 : 1,
+                    color: focused ? primary : Colors.white24,
+                    width: focused ? 2 : 1,
                   ),
                 ),
                 child: ClipRRect(
@@ -478,10 +499,11 @@ class _AppsFolderTile extends StatelessWidget {
                 duration: const Duration(milliseconds: 120),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
+                  // 2026-12-02: selected uses check badge only, no border,
+                  // so it cannot be mistaken for a second focus ring.
                   border: Border.all(
-                    color:
-                        selected ? amber : (focused ? primary : Colors.white24),
-                    width: (selected || focused) ? 2 : 1,
+                    color: focused ? primary : Colors.white24,
+                    width: focused ? 2 : 1,
                   ),
                 ),
                 child: ClipRRect(

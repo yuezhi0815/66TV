@@ -94,6 +94,7 @@ class _SettingsPanelState extends State<SettingsPanel> {
                 key: _navigatorKey,
                 initialRoute: widget.initialRoute ?? SettingsPanelPage.routeName,
                 onGenerateRoute: (settings) {
+                  debugPrint("LTV-WP route: ${settings.name}");
                   switch (settings.name) {
                     case SettingsPanelPage.routeName:
                       return _FastPageRoute(builder: (_) => SettingsPanelPage());
