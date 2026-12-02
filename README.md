@@ -38,16 +38,16 @@ FLauncher（原版，etienn01）
 <table>
   <tr>
     <td align="center"><b>主界面</b></td>
-    <td align="center"><b>设置总览</b></td>
-    <td align="center"><b>分类与布局</b></td>
-    <td align="center"><b>无障碍与按键</b></td>
+    <td align="center"><b>影视详情</b></td>
+    <td align="center"><b>应用分类</b></td>
+    <td align="center"><b>应用安装</b></td>
     <td align="center"><b>OLED 屏保</b></td>
   </tr>
   <tr>
     <td><img src="docs/images/screenshot_1.png" width="180" alt="Home Screen"/></td>
-    <td><img src="docs/images/screenshot_2.png" width="180" alt="Settings Overview"/></td>
-    <td><img src="docs/images/screenshot_3.png" width="180" alt="Category & Layout"/></td>
-    <td><img src="docs/images/screenshot_4.png" width="180" alt="Accessibility & Remap"/></td>
+    <td><img src="docs/images/screenshot_2.png" width="180" alt="Movie Detail"/></td>
+    <td><img src="docs/images/screenshot_3.png" width="180" alt="App Categories"/></td>
+    <td><img src="docs/images/screenshot_4.png" width="180" alt="Install App"/></td>
     <td><img src="docs/images/screensaver.gif" width="180" alt="OLED Screensaver"/></td>
   </tr>
 </table>
