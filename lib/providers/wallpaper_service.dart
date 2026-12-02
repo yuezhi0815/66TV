@@ -222,11 +222,16 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
           _updateTimersSuspended = true;
           _timer?.cancel();
           _timer = null;
-          _autoUpdateTimer?.cancel();
-          _autoUpdateTimer = null;
+          // 2026-12-02：保留首页壁纸轮转定时器。屏保图是首页壁纸的副本，
+          // 若连它一起 cancel，进入系统屏保（66TV DreamService）后就没有
+          // 任何东西更新 channel_screensaver，图片会永远卡在进屏保那一刻。
+          // 后台期间 _applyChannelBytes 只写文件、不做 evict/warm（GPU 纹理
+          // 操作），因此不会复现 2026-11-26 睡屏时的内存泄漏。
+          // _autoUpdateTimer?.cancel();  ← 故意不取消
+          // _autoUpdateTimer = null;
           _backgroundAutoUpdateTimer?.cancel();
           _backgroundAutoUpdateTimer = null;
-          debugPrint("LTV-WP lifecycle $state: update timers suspended");
+          debugPrint("LTV-WP lifecycle $state: update timers suspended (home retained)");
         }
         break;
       case AppLifecycleState.resumed:
@@ -781,6 +786,21 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     final capped = await _capImageToFullHd(bytes);
     final file = _channelFile(channel);
     await file.writeAsBytes(capped);
+
+    // 2026-12-02：App 处于后台（系统屏保/睡屏 → hidden/paused）时 Flutter
+    // 不渲染，此时若继续 evict+warm，图片纹理会塞进 GPU 缓存却永远无法释放
+    // （2026-11-26 事故根因）。后台只做纯 IO：首页壁纸写好文件后同步一份到
+    // channel_screensaver，native ClockScreensaverService 轮询该文件 mtime
+    // 换图。这样屏保期间仍能按主页设置自动换图，又不碰 GPU 缓存。
+    if (_updateTimersSuspended) {
+      if (channel == channelHome) {
+        try {
+          await _screensaverFile.writeAsBytes(capped);
+        } catch (_) {}
+      }
+      return;
+    }
+
     // 先 evict 旧图，再 warm 新图（顺序反了会把刚预热的缓存清掉）。
     // 关键：首页背景走 ResizeImage(FileImage, 1920)，只 evict FileImage
     // 不够——ResizeImage 的缓存 key 不同，不清则继续显示旧图。
