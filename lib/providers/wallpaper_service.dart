@@ -446,7 +446,11 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
   Future<bool> applyRemoteItem(
       String channel, RemoteBackgroundItem item) async {
     final bytes = await _downloadBytes(item.url);
-    if (bytes == null) return false;
+    if (bytes == null) {
+      debugPrint(
+          "WallpaperService applyRemoteItem: $channel download FAILED url=${item.url}");
+      return false;
+    }
     try {
       await _applyChannelBytes(channel, bytes);
     } catch (_) {

@@ -403,6 +403,7 @@ class _AppsFolderGrid extends StatelessWidget {
               path: paths[i],
               selected: paths[i] == applied,
               onPick: () async {
+                debugPrint("LTV-WP apps folder tile pick: idx=$i");
                 final ok = await context
                     .read<WallpaperService>()
                     .applyFolderImage(WallpaperService.channelApps, paths[i]);
