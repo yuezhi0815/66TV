@@ -257,7 +257,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get textEmptyCategory => '此类别为空。';
+  String get textEmptyCategory => '收藏为空，点击添加';
 
   @override
   String get time => '时间';

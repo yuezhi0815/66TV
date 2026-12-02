@@ -114,7 +114,7 @@
             }
         }
     },
-    "textEmptyCategory": "此类别为空。",
+    "textEmptyCategory": "收藏为空，点击添加",
     "time": "时间",
     "titleStatusBarSettingsPage": "选择状态栏中显示的内容",
     "tvApplications": "电视应用",
