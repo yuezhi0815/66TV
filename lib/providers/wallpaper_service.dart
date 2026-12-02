@@ -286,7 +286,11 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     if (_settingsService.wallpaperSourceType != WALLPAPER_SOURCE_NONE) {
       unawaited(fetchChannel(channelHome));
     }
-    if (_settingsService.backgroundSourceType != WALLPAPER_SOURCE_NONE) {
+    // 2026-12-02 用户反馈「应用页设置与实际不符」根因：init 无条件轮转取新图
+    // 覆盖用户点选生效的图。改为仅在通道文件缺失时做初始填充；已有图
+    // （含用户点选）保持不动，applied_ref 与实际文件一致。
+    if (_settingsService.backgroundSourceType != WALLPAPER_SOURCE_NONE &&
+        !_appsFile.existsSync()) {
       unawaited(fetchChannel(channelApps));
     }
   }

@@ -112,7 +112,9 @@ class SourceDropdown extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(width: 12),
           Expanded(
-            child: Center(
+            // 2026-12-02 用户要求：下拉框右对齐（面板行内统一靠右）。
+            child: Align(
+              alignment: Alignment.centerRight,
               child: SizedBox(
                 width: kDropdownWidth,
                 child: DropdownButtonFormField<String>(
@@ -195,7 +197,9 @@ class IntervalDropdown extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(width: 12),
           Expanded(
-            child: Center(
+            // 2026-12-02 用户要求：下拉框右对齐（面板行内统一靠右）。
+            child: Align(
+              alignment: Alignment.centerRight,
               child: SizedBox(
                 width: kDropdownWidth,
                 child: DropdownButtonFormField<int>(
