@@ -39,12 +39,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///    native ClockScreensaverService which reads the channel file from the
 ///    app documents directory.
 class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
-  /// 远程壁纸服务（no `index` param: the server rotates wallpapers round-robin）。
-  /// 【已作废 2026-11-13】壁纸「系统自带」改用 /wallpaper/all 分类图池
-  /// （见 RemoteBackgroundService），本地址仅作历史常量保留，不再请求。
-  static const String remoteWallpaperUrl =
-      "http://hellovpn.cn:12345/tvbox/tvbox/wallpaper";
-
   /// Value of the required `id` request header, Base64-encoded before sending.
   static const String remoteWallpaperId = "LtvLauncher";
 
