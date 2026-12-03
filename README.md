@@ -58,14 +58,6 @@ FLauncher（原版，etienn01）
 
 ### 安装
 
-66TV 与 LTvLauncher 一样基于 Flutter 构建，提供 universal / arm64-v8a / armeabi-v7a 三种包：
-
-| 文件 | 适用设备 | 架构 |
-|:---|:---|:---|
-| `universal-release.apk` | 任意 Android TV / Fire TV 设备（推荐） | Universal |
-| `arm64-v8a-release.apk` | Chromecast with Google TV、Nvidia Shield、新款智能电视 | 64 位 ARM |
-| `armeabi-v7a-release.apk` | Fire TV Stick（Lite/4K/4K Max）、老款电视与盒子 | 32 位 ARM |
-
 请到 [Releases](../../releases) 页面下载最新版本。
 
 ### 设为默认桌面
