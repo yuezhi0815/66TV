@@ -401,7 +401,7 @@
             }
         }
     },
-    "systemApps": "系统自带应用",
+    "systemApps": "常备应用",
     "systemAppsDesc": "服务器推荐",
     "downloadFailedHttp": "下载失败 HTTP {code}",
     "@downloadFailedHttp": {

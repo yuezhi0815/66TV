@@ -508,7 +508,7 @@ class _PushPageState extends State<PushPage> {
 // apk_install_card.dart 的 showApkInstallDialog（rootNavigator 全屏卡片，
 // 内含 loading/confirm/installing/done 四态，安装流程与旧三页一致）。
 
-// ============ 系统自带应用（服务器推荐列表，2026-11-18 用户要求） ============
+// ============ 常备应用（服务器推荐列表，2026-11-18 用户要求） ============
 // 数据接口：GET {origin}/apks/all，Header id=base64(deviceId)。
 // 列表项点按 → 下载到临时目录 → 走统一确认页安装流程。
 

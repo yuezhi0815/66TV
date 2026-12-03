@@ -1014,7 +1014,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get systemApps => '系统自带应用';
+  String get systemApps => '常备应用';
 
   @override
   String get systemAppsDesc => '服务器推荐';
