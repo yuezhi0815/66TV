@@ -12,6 +12,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MODE="${1:-release}"
+# 交互 shell 外（cron/精简 PATH）可能找不到 flutter，兜底加上 SDK 路径。
+command -v flutter >/dev/null 2>&1 || export PATH="$PATH:/opt/flutter/bin"
 case "$MODE" in
   release|debug) ;;
   *) echo "用法: $0 [release|debug]" >&2; exit 2 ;;
