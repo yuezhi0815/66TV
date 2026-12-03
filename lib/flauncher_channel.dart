@@ -248,6 +248,14 @@ class FLauncherChannel {
   Future<Map<dynamic, dynamic>?> fetchShelltvLatestRelease() async =>
       await _methodChannel.invokeMethod('fetchShelltvDownloadUrl');
 
+  /// 2026-12-03 用户要求：启动后自检升级——从 gitee releases（shelltv/66TV）
+  /// 取本应用最新发行版的版本/概要与 APK 下载地址；失败返回 null。
+  /// 返回 Map：versionCode(int，tag 数字段)、versionName(String，发行名)、
+  /// tag(String，原始标签，版本比对与展示用)、notes(String，发行概要)、
+  /// url(String)。
+  Future<Map<dynamic, dynamic>?> fetchOwnLatestRelease() async =>
+      await _methodChannel.invokeMethod('fetchOwnLatestRelease');
+
   // 2026-11-15 本机浏览前置门：targetSdk35 下 FUSE 按存储权限过滤外置卷
   // 文件可见性（没授权时只能看到目录看不到文件，Mbox 实测）。
   Future<bool> canReadExternalStorage() async =>

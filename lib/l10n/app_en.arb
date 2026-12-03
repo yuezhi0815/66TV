@@ -831,5 +831,15 @@
   "doubanWatch": "Watch",
   "doubanBack": "Back",
     "doubanHint": "OK: search in TVBox  |  Long press / menu: details",
-    "doubanClose": "Close"
+    "doubanClose": "Close",
+    "appUpdateTitle": "New version available",
+    "appUpdateCurrentLabel": "Current version",
+    "appUpdateNewLabel": "New version",
+    "appUpdateNotesLabel": "What's new",
+    "appUpdateNow": "Upgrade now",
+    "appUpdateLater": "Later",
+    "appUpdateDownloading": "Downloading update…",
+    "appUpdateDownloadFailed": "Download failed. Check your network and retry.",
+    "appUpdateNeedPermission": "Upgrade requires the \"install unknown apps\" permission.",
+    "appUpdateWaitingPermission": "Waiting for permission…"
 }

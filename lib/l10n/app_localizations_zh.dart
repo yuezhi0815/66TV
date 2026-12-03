@@ -1636,4 +1636,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get doubanClose => '关闭';
+
+  @override
+  String get appUpdateTitle => '发现新版本';
+
+  @override
+  String get appUpdateCurrentLabel => '当前版本';
+
+  @override
+  String get appUpdateNewLabel => '新版本';
+
+  @override
+  String get appUpdateNotesLabel => '更新内容';
+
+  @override
+  String get appUpdateNow => '立即升级';
+
+  @override
+  String get appUpdateLater => '以后再说';
+
+  @override
+  String get appUpdateDownloading => '正在下载新版本…';
+
+  @override
+  String get appUpdateDownloadFailed => '下载失败，请检查网络后重试';
+
+  @override
+  String get appUpdateNeedPermission => '升级需要先允许「安装未知应用」权限';
+
+  @override
+  String get appUpdateWaitingPermission => '正在等待授权…';
 }

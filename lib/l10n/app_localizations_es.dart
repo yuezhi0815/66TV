@@ -1636,4 +1636,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get doubanClose => 'Close';
+
+  @override
+  String get appUpdateTitle => 'New version available';
+
+  @override
+  String get appUpdateCurrentLabel => 'Current version';
+
+  @override
+  String get appUpdateNewLabel => 'New version';
+
+  @override
+  String get appUpdateNotesLabel => 'What\'s new';
+
+  @override
+  String get appUpdateNow => 'Upgrade now';
+
+  @override
+  String get appUpdateLater => 'Later';
+
+  @override
+  String get appUpdateDownloading => 'Downloading update…';
+
+  @override
+  String get appUpdateDownloadFailed => 'Download failed. Check your network and retry.';
+
+  @override
+  String get appUpdateNeedPermission => 'Upgrade requires the \"install unknown apps\" permission.';
+
+  @override
+  String get appUpdateWaitingPermission => 'Waiting for permission…';
 }

@@ -3224,6 +3224,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get doubanClose;
+
+  /// No description provided for @appUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get appUpdateTitle;
+
+  /// No description provided for @appUpdateCurrentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current version'**
+  String get appUpdateCurrentLabel;
+
+  /// No description provided for @appUpdateNewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New version'**
+  String get appUpdateNewLabel;
+
+  /// No description provided for @appUpdateNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get appUpdateNotesLabel;
+
+  /// No description provided for @appUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade now'**
+  String get appUpdateNow;
+
+  /// No description provided for @appUpdateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get appUpdateLater;
+
+  /// No description provided for @appUpdateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update…'**
+  String get appUpdateDownloading;
+
+  /// No description provided for @appUpdateDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check your network and retry.'**
+  String get appUpdateDownloadFailed;
+
+  /// No description provided for @appUpdateNeedPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade requires the \"install unknown apps\" permission.'**
+  String get appUpdateNeedPermission;
+
+  /// No description provided for @appUpdateWaitingPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for permission…'**
+  String get appUpdateWaitingPermission;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

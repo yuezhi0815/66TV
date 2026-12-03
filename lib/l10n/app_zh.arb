@@ -796,5 +796,15 @@
   "doubanWatch": "观看",
   "doubanBack": "返回",
     "doubanHint": "OK：在 TVBox 搜索  |  长按/菜单：详情",
-    "doubanClose": "关闭"
+    "doubanClose": "关闭",
+    "appUpdateTitle": "发现新版本",
+    "appUpdateCurrentLabel": "当前版本",
+    "appUpdateNewLabel": "新版本",
+    "appUpdateNotesLabel": "更新内容",
+    "appUpdateNow": "立即升级",
+    "appUpdateLater": "以后再说",
+    "appUpdateDownloading": "正在下载新版本…",
+    "appUpdateDownloadFailed": "下载失败，请检查网络后重试",
+    "appUpdateNeedPermission": "升级需要先允许「安装未知应用」权限",
+    "appUpdateWaitingPermission": "正在等待授权…"
 }

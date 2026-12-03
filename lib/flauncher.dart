@@ -37,6 +37,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/widgets/douban_hot_rows.dart';
+import 'package:flauncher/widgets/app_update_dialog.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flauncher/widgets/continue_watching_row.dart';
 import 'package:flauncher/widgets/install/apk_install_card.dart';
 import 'package:flauncher/providers/watch_next_service.dart';
@@ -173,6 +175,48 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
     // 2026-11-24 系统级安装入口：ApkInstallActivity 复制到缓存的待装 apk。
     // 启动即消费一次（覆盖冷启动路径：外部 intent → 复制完成 → 拉起 MainActivity）。
     WidgetsBinding.instance.addPostFrameCallback((_) => _consumePendingApkInstalls());
+    // 2026-12-03 用户要求：启动后自检 66TV 升级（gitee releases 最新发行版）。
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkAppUpdate());
+  }
+
+  // 2026-12-03 用户要求：每次启动后检查 gitee releases（shelltv/66TV）的
+  // 最新发行版，比当前版本新则弹升级提示（含版本概要），同意即下载并走
+  // 统一安装卡片。版本比对用 tag（如 "9"）对 versionName（如 "1.0"）拆
+  // 数字段比。每次进程只查一次；任何失败静默略过，不影响启动。
+  static bool _appUpdateChecked = false;
+
+  Future<void> _checkAppUpdate() async {
+    if (_appUpdateChecked) return;
+    try {
+      // 先让首页渲染出来再弹，不抢启动首帧。
+      await Future<void>.delayed(const Duration(seconds: 2));
+      if (!mounted) return;
+      _appUpdateChecked = true;
+      final channel = FLauncherChannel();
+      final release = await channel.fetchOwnLatestRelease();
+      if (!mounted || release == null) return;
+      final url = release['url']?.toString() ?? '';
+      if (url.isEmpty) return;
+      final tag = release['tag']?.toString() ?? '';
+      final remote = parseVersionParts(tag);
+      final info = await PackageInfo.fromPlatform();
+      if (!mounted || remote == null) return;
+      final local = parseVersionParts(info.version);
+      if (local == null || !isVersionNewer(remote, local)) return;
+      debugPrint('[app-update] newer release: tag=$tag local=${info.version}');
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => AppUpdateDialog(
+          channel: channel,
+          currentVersion: info.version,
+          releaseName: release['versionName']?.toString() ?? '',
+          releaseTag: tag,
+          notes: release['notes']?.toString() ?? '',
+          url: url,
+        ),
+      );
+    } catch (_) {}
   }
 
   /// 外部点 .apk 选 66TV 打开时，原生 ApkInstallActivity 把 content:// 复制到

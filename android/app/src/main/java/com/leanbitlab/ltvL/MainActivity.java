@@ -196,6 +196,9 @@ public class MainActivity extends FlutterActivity {
                 case "isShelltvInstalled" -> result.success(isShelltvInstalled());
                 case "getShelltvVersionCode" -> result.success(getShelltvVersionCode());
                 case "fetchShelltvDownloadUrl" -> fetchShelltvDownloadUrl(result);
+                // 2026-12-03 用户要求：启动后自检 66TV 升级（gitee releases
+                // shelltv/66TV，取最新发行版版本号/概要与 APK 下载地址）。
+                case "fetchOwnLatestRelease" -> fetchOwnLatestRelease(result);
                 case "launchTvBoxHistory" -> result.success(launchTvBoxHistory());
                 // 2026-11-24 用户要求：状态栏【直播】入口，与点播同款冷/热路径。
                 case "launchTvBoxLive" -> result.success(launchTvBoxLive());
@@ -1058,6 +1061,82 @@ public class MainActivity extends FlutterActivity {
                 result.success(out);
             } catch (Exception e) {
                 Log.e("LTvLauncher", "shelltv gitee release fail", e);
+                result.success(null);
+            }
+        }).start();
+    }
+
+    // 2026-12-03 用户要求：66TV 启动后自检升级——从 gitee releases（shelltv/66TV）
+    // 取最新发行版的版本/概要与 APK 下载地址：
+    // GET https://gitee.com/api/v5/repos/shelltv/66TV/releases/latest
+    // （公开仓 API 无需认证；盒外实测返回 tag_name=9 / name=66tv_09.apk /
+    // body=发行概要 / assets[].browser_download_url）。versionCode 取 tag_name
+    // 数字段；tag 原样带回给 Flutter 做版本比对与展示；versionName 取发行
+    // name（空则回退 tag）；notes 取 body（弹窗要展示版本概要）；下载地址
+    // 优先名字含 "release" 的 .apk（排除源码 zip/tar.gz），兜底任一 .apk。
+    // 返回 {versionCode, versionName, tag, notes, url}；失败/缺字段返回 null。
+    private void fetchOwnLatestRelease(MethodChannel.Result result) {
+        new Thread(() -> {
+            try {
+                OkHttpClient client = new OkHttpClient.Builder()
+                        .connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+                        .readTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+                        .build();
+                Request request = new Request.Builder()
+                        .url("https://gitee.com/api/v5/repos/shelltv/66TV/releases/latest")
+                        .build();
+                Log.i("LTvLauncher", "own gitee release req url=" + request.url());
+                Response response = client.newCall(request).execute();
+                String body = response.body() != null ? response.body().string() : "";
+                if (!response.isSuccessful()) {
+                    Log.e("LTvLauncher", "own gitee release HTTP " + response.code()
+                            + " body=" + body.substring(0, Math.min(body.length(), 300)));
+                    result.success(null);
+                    return;
+                }
+                JSONObject jo = new JSONObject(body);
+                String url = null;
+                JSONArray assets = jo.optJSONArray("assets");
+                if (assets != null) {
+                    // 第一轮：名字含 "release" 的 .apk；第二轮兜底：任一 .apk。
+                    for (int pass = 0; pass < 2 && (url == null || url.isEmpty()); pass++) {
+                        for (int i = 0; i < assets.length(); i++) {
+                            JSONObject a = assets.getJSONObject(i);
+                            String name = a.optString("name", "");
+                            if (!name.toLowerCase().endsWith(".apk")) continue;
+                            if (pass == 0 && !name.toLowerCase().contains("release")) continue;
+                            String u = a.optString("browser_download_url", "");
+                            if (!u.isEmpty()) { url = u; break; }
+                        }
+                    }
+                }
+                if (url == null || url.isEmpty()) {
+                    Log.e("LTvLauncher", "own gitee release ok but no apk, body="
+                            + body.substring(0, Math.min(body.length(), 300)));
+                    result.success(null);
+                    return;
+                }
+                int latestCode = 0;
+                String tag = jo.optString("tag_name", "");
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("\\d+").matcher(tag);
+                if (m.find()) {
+                    try { latestCode = Integer.parseInt(m.group()); }
+                    catch (NumberFormatException ignored) { }
+                }
+                String name = jo.optString("name", "");
+                if (name.isEmpty()) name = tag;
+                Map<String, Object> out = new HashMap<>();
+                out.put("versionCode", latestCode);
+                out.put("versionName", name);
+                out.put("tag", tag);
+                out.put("notes", jo.optString("body", ""));
+                out.put("url", url);
+                Log.i("LTvLauncher", "own gitee release latest=" + latestCode
+                        + " name=" + name + " url=" + url);
+                result.success(out);
+            } catch (Exception e) {
+                Log.e("LTvLauncher", "own gitee release fail", e);
                 result.success(null);
             }
         }).start();
