@@ -83,6 +83,7 @@ Future<void> main() async {
   FlutterError.onError = (FlutterErrorDetails details) {
     FlutterError.presentError(details);
     debugPrint('FLauncher Error Boundary: ${details.exception}');
+    debugPrint('FLauncher Error Stack: ${details.stack}');
   };
 
   PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {

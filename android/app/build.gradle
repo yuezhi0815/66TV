@@ -80,7 +80,17 @@ android {
     }
 
     signingConfigs {
-        debug {}
+        // 2026-12-03 用户要求：debug 与 release 同包名（去掉 .debug 后缀），
+        // 并用同一 leo keystore 签名——测试包可直接覆盖安装 release 版、
+        // 数据保留；签名不一致会 INSTALL_FAILED_UPDATE_INCOMPATIBLE。
+        debug {
+            if (hasKeystore) {
+                storeFile file(keystoreFilePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD") ?: localProperties['storePassword']
+                keyAlias System.getenv("KEY_ALIAS") ?: localProperties['keyAlias']
+                keyPassword System.getenv("KEY_PASSWORD") ?: localProperties['keyPassword']
+            }
+        }
         release {
             if (hasKeystore) {
                 storeFile file(keystoreFilePath)
@@ -93,7 +103,6 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix '.debug'
             signingConfig signingConfigs.debug
             ndk {
                 abiFilters 'armeabi-v7a', 'arm64-v8a'

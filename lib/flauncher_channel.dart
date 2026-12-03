@@ -240,9 +240,12 @@ class FLauncherChannel {
   Future<int> getShelltvVersionCode() async =>
       (await _methodChannel.invokeMethod<int>('getShelltvVersionCode')) ?? -1;
 
-  /// 从 shelltv 官方 changelog 接口取最新版 APK 下载地址；失败返回 null。
-  /// 请求方式参照 shelltv HelloInterface.getChangelog（2026-11-23）。
-  Future<String?> fetchShelltvDownloadUrl() async =>
+  /// 从 gitee releases（shelltv/ShellTV）取 shelltv 最新版本与 APK 下载
+  /// 地址；失败返回 null。返回 Map：versionCode(int)、versionName(String)、
+  /// url(String)。
+  /// 2026-12-03 用户要求：弃用原 hellovpn changelog 接口
+  /// （hellovpn.cn:12345，参照 shelltv HelloInterface.getChangelog 的实现）。
+  Future<Map<dynamic, dynamic>?> fetchShelltvLatestRelease() async =>
       await _methodChannel.invokeMethod('fetchShelltvDownloadUrl');
 
   // 2026-11-15 本机浏览前置门：targetSdk35 下 FUSE 按存储权限过滤外置卷

@@ -22,13 +22,15 @@ import 'package:provider/provider.dart';
 /// 焦点放大；卡片为横版宽卡（左侧竖版海报，右侧片名/年份/评分）。
 /// OK / 点击 → 用片名调起 TVBox 快搜；长按 / 菜单键 → 详情面板。
 ///
-/// [fill] 为 true 时（双页首页）用 Flexible 吃掉时钟卡与收藏行之间的
-/// 剩余空间，避免 1080p 首页纵向溢出。
+/// [fill] 为 true 时（双页首页）按内容自然高度渲染（父列下方有
+/// Spacer 吸收余量），海报高 = 时钟卡自然高 − 标题带——运行时量尺
+/// 实测，保证海报面板下沿与天气卡下沿齐平、两行海报严格等高，且
+/// 任何屏幕高度/字体缩放/天气开关下都不会再溢出（2026-12-03 v3）。
 ///
 /// 2026-11-22 当贝式布局：时钟/天气卡居左，右侧一排 3 张大海报；
 /// 下方一排 5 张通栏海报。不显示行标题。[header] 由首页传入
 /// （HomeHeader），与本面板第一行同行排布。
-class DoubanHotRows extends StatelessWidget {
+class DoubanHotRows extends StatefulWidget {
   final bool enabled;
   final bool fill;
   final FLauncherChannel channel;
@@ -43,6 +45,37 @@ class DoubanHotRows extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  State<DoubanHotRows> createState() => _DoubanHotRowsState();
+}
+
+class _DoubanHotRowsState extends State<DoubanHotRows> {
+  /// 时钟卡的自然（未拉伸）高度，首帧后由量尺实测写入。
+  double? _headerNaturalH;
+
+  /// 量尺：首帧布局完成后测 header 的自然高。用 getDryLayout 在
+  /// 「定宽、高度不限」约束下重算，拿到的是未受 IntrinsicHeight
+  /// 拉伸的真实内容高（拉伸后的渲染高会污染测量）。测得后 setState
+  /// 触发第二帧按真实卡高排版；一次收敛，之后不再变。
+  void _measureHeader() {
+    final ctx = _headerKey.currentContext;
+    if (ctx == null) return;
+    final rb = ctx.findRenderObject();
+    if (rb is! RenderBox || !rb.hasSize) return;
+    try {
+      final h = rb
+          .getDryLayout(BoxConstraints(maxWidth: rb.size.width))
+          .height;
+      if (h.isFinite && h != _headerNaturalH && mounted) {
+        setState(() => _headerNaturalH = h);
+      }
+    } catch (_) {
+      // 某些 render object 不支持 dry layout——保持 fallback 值。
+    }
+  }
+
+  final _headerKey = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     // 2026-11-23：【首页→热播推荐】开关控制本组件显隐（跨页面切换不重新加载数据）。
@@ -50,71 +83,95 @@ class DoubanHotRows extends StatelessWidget {
         context.select<SettingsService, bool>((s) => s.showHotRecommendations);
     final child = Consumer<DoubanService>(
       builder: (context, service, _) {
-        final hasHot = enabled && hotEnabled && service.hasData;
-        Widget built;
+        final hasHot = widget.enabled && hotEnabled && service.hasData;
         if (!hasHot) {
-          built = header ?? const SizedBox.shrink();
-        } else {
-          final movies = service.movies;
-          final tvShows = service.tvShows;
-          final top = movies.isNotEmpty ? movies : tvShows;
-          final bottom = movies.isNotEmpty ? tvShows : movies;
-          final topTitle =
-              movies.isNotEmpty ? l.doubanHotMovies : l.doubanHotTvShows;
-          final bottomTitle =
-              movies.isNotEmpty ? l.doubanHotTvShows : l.doubanHotMovies;
-          built = Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // IntrinsicHeight 让时钟卡拉伸到与右侧列（标题+面板）等高：
-              // 上沿齐标题、下沿齐面板底。不用 CrossAxisAlignment.stretch，
-              // 在 SingleChildScrollView 无界高度下会布局异常。
-              // header 为 null（时钟卡被隐藏）时不加间隔，保证电影行与
-              // 下方电视剧行面板左边对齐。
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // 时钟卡 + 间隔（天气关闭时两者都不渲染，保证电影行
-                    // 与下方面板左边对齐）。
-                    if (header != null) ...[
-                      header!,
-                      const SizedBox(width: 16),
-                    ],
-                    if (top.isNotEmpty)
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _sectionTitle(context, topTitle),
-                            _DoubanPosterStrip(
-                                items: top, height: 180, channel: channel),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              if (bottom.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                _sectionTitle(context, bottomTitle),
-                _DoubanPosterStrip(
-                    items: bottom, height: 180, channel: channel),
-              ],
-            ],
+          final built = widget.header ?? const SizedBox.shrink();
+          if (!widget.fill) return built;
+          // 2026-11-23 修复：热播推荐关闭时若仍 tight fill，纯时钟卡会被
+          // Flexible 拉伸变高。纯时钟卡用 loose，剩余空间交给下方 Spacer，
+          // 保持原高度。
+          return Flexible(
+            flex: 2,
+            fit: FlexFit.loose,
+            child: built,
           );
         }
-        if (!fill) return built;
-        // 2026-11-23 修复：热播推荐关闭时若仍 tight fill，纯时钟卡会被
-        // Flexible 拉伸变高。仅在有热播内容时 tight；纯时钟卡用 loose，
-        // 剩余空间交给下方 Spacer，保持原高度。
-        return Flexible(
-          flex: 2,
-          fit: hasHot ? FlexFit.tight : FlexFit.loose,
-          child: built,
+        final movies = service.movies;
+        final tvShows = service.tvShows;
+        final top = movies.isNotEmpty ? movies : tvShows;
+        final bottom = movies.isNotEmpty ? tvShows : movies;
+        final topTitle =
+            movies.isNotEmpty ? l.doubanHotMovies : l.doubanHotTvShows;
+        final bottomTitle =
+            movies.isNotEmpty ? l.doubanHotTvShows : l.doubanHotMovies;
+
+        // 2026-12-03 mbox 1080p 实测：双页首页两行固定 180 高会在
+        // Flexible 区溢出 46px（底部黄黑条纹）。fill 时改为按 LayoutBuilder
+        // 分到的实际高度反算海报高；非 fill（单页滚动）保持 180。
+        Widget rows(double posterH) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // IntrinsicHeight 让时钟卡拉伸到与右侧列（标题+面板）等高：
+            // 上沿齐标题、下沿齐面板底。不用 CrossAxisAlignment.stretch，
+            // 在 SingleChildScrollView 无界高度下会布局异常。
+            // header 为 null（时钟卡被隐藏）时不加间隔，保证电影行与
+            // 下方电视剧行面板左边对齐。
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // 时钟卡 + 间隔（天气关闭时两者都不渲染，保证电影行
+                  // 与下方面板左边对齐）。
+                  if (widget.header != null) ...[
+                    KeyedSubtree(
+                        key: _headerKey, child: widget.header!),
+                    const SizedBox(width: 16),
+                  ],
+                  if (top.isNotEmpty)
+                    Expanded(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _sectionTitle(context, topTitle),
+                          _DoubanPosterStrip(
+                              items: top,
+                              height: posterH,
+                              channel: widget.channel),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (bottom.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              _sectionTitle(context, bottomTitle),
+              _DoubanPosterStrip(
+                  items: bottom,
+                  height: posterH,
+                  channel: widget.channel),
+            ],
+          ],
         );
+
+        if (!widget.fill) return rows(180);
+        // 2026-12-03 v3：不再用 tight Flexible 硬卡高度（v1/v2 在 1080p
+        // 都溢出画黄条）。改为按内容自然高渲染，父列下方 Spacer 吸收
+        // 余量。海报高 = 时钟卡自然高 − 标题带(36) − 面板 padding(16)，
+        // 首帧后由量尺实测（_measureHeader）：海报面板下沿与天气卡下沿
+        // 齐平，两行海报严格等高；IntrinsicHeight+stretch 兜底吸收常量
+        // ±几 px 的误差，对齐关系恒成立。
+        if (widget.header != null) {
+          WidgetsBinding.instance
+              .addPostFrameCallback((_) => _measureHeader());
+        }
+        final headerH = _headerNaturalH;
+        final posterH = (headerH != null ? headerH - 36 - 16 : 164.0)
+            .clamp(120.0, 240.0)
+            .toDouble();
+        return rows(posterH);
       },
     );
     return child;

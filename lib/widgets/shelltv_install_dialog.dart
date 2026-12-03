@@ -3,8 +3,9 @@
  * 海报点击确认时检测 shelltv：
  *   1) channel.getShelltvVersionCode 取版本号（未安装 -1）；
  *   2) 未安装或版本 < kShelltvMinVersionCode 弹此框（versionTooOld 区分文案）；
- *   3) channel.fetchShelltvDownloadUrl 取官方最新版地址
- *      （参照 shelltv HelloInterface.getChangelog，原生实现）；
+ *   3) channel.fetchShelltvLatestRelease 从 gitee releases（shelltv/ShellTV）
+ *      取最新版本与下载地址（2026-12-03 用户要求，原 hellovpn changelog
+ *      接口弃用），用户确认后直接下载该最新版；
  *   4) HttpClient 下载 APK（进度条）；
  *   5) 下载完成 → 统一安装卡片（apk_install_card.dart，2026-11-24 用户要求
  *      「shelltv 的安装界面也转到这里」）：应用信息/安装进度/结果全部由
@@ -218,9 +219,15 @@ class _ShelltvInstallDialogState extends State<ShelltvInstallDialog> {
       return;
     }
     setState(() => _stage = _Stage.fetchingUrl);
-    final String? url = await widget.channel.fetchShelltvDownloadUrl();
+    // 2026-12-03 用户要求：改从 gitee releases（shelltv/ShellTV）取最新版本
+    // 与下载地址（原 hellovpn changelog 接口弃用）。流程：入口已按
+    // kShelltvMinVersionCode 判版本过低才进此弹窗，用户同意后直接取
+    // gitee 最新版下载，不再二次比对版本——否则入口门槛与远端最新不
+    // 一致时会把用户卡在「提示过低 → 又说已是最新」的死路。
+    final release = await widget.channel.fetchShelltvLatestRelease();
     if (!mounted) return;
-    if (url == null || url.isEmpty) {
+    final url = release?["url"]?.toString() ?? "";
+    if (url.isEmpty) {
       setState(() => _stage = _Stage.failedUrl);
       return;
     }

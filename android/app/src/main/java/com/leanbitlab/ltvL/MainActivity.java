@@ -81,6 +81,7 @@ import android.app.usage.NetworkStatsManager;
 import android.app.AppOpsManager;
 import android.os.RemoteException;
 import android.util.Base64;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import io.flutter.embedding.android.FlutterActivity;
@@ -989,76 +990,74 @@ public class MainActivity extends FlutterActivity {
         return tryStartActivity(direct);
     }
 
-    // 2026-11-23 用户要求:未安装时从 shelltv 官方 changelog 接口取最新版下载地址。
-    // 请求方式参照 shelltv HelloInterface.getChangelog：
-    // GET http://hellovpn.cn:12345/tvbox/tvbox/changelog
-    // 头 id=URL安全Base64(MANUFACTURER-MODEL-androidId)（无padding）、version、versionCode。
-    // 响应 JSON 的 "package" 字段即最新 APK 下载地址（缺省回退 packagePrompt）。
-    // 网络操作放子线程，结果经 MethodChannel.Result 异步回 Flutter。
-    // 2026-11-23 用户指正：HttpURLConnection 同请求头盒上实测 HTTP 500，
-    // shelltv 同盒同接口正常——差异只在客户端栈（OkHttp vs HttpURLConnection
-    // 的默认头/协议协商）。改用 OkHttp 与 shelltv HelloInterface.getChangelog
-    // 完全同栈，非 200 时回显响应体前几字节便于定位服务器侧问题。
+    // 2026-12-03 用户要求:弃用 hellovpn changelog 接口（hellovpn.cn:12345），
+    // 改从 gitee releases 取 shelltv 最新版本与 APK 下载地址：
+    // GET https://gitee.com/api/v5/repos/shelltv/ShellTV/releases/latest
+    // （公开仓 API 无需认证；盒外实测返回 tag_name=21 / name=shelltv_v2.1 /
+    // assets[].browser_download_url）。versionCode 取 tag_name 的数字段，
+    // versionName 取 name；下载地址优先选名字以 "_shell.apk" 结尾且不含
+    // "prompt" 的 asset（shell flavor 正式包，历史命名
+    // ShellTV_release_X.Y_shell.apk），兜底任一 _shell.apk。
+    // 返回 {versionCode, versionName, url} 给 Flutter；失败/缺字段返回 null，
+    // 由弹窗走失败重试 UI。网络操作放子线程，结果经 MethodChannel.Result 异步回 Flutter。
     private void fetchShelltvDownloadUrl(MethodChannel.Result result) {
         new Thread(() -> {
             try {
-                String androidId = Settings.Secure.getString(
-                        getContentResolver(), Settings.Secure.ANDROID_ID);
-                String deviceId = Build.MANUFACTURER.toUpperCase() + "-"
-                        + Build.MODEL + "-" + androidId;
-                String id = Base64.encodeToString(deviceId.getBytes(),
-                        Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
-                // 2026-11-23 用户指正：version 头必须与 shelltv 包真实版本一致——
-                // 盒上实测 version=2.1 → 服务器 500，version=2.1_shell → 200。
-                // 已装时取包管理器真实 versionName/versionCode，未装时按 shell flavor
-                // 缺省值（与 shelltv build.gradle versionNameSuffix "_shell" 一致）。
-                String versionName = "2.1_shell";
-                long versionCode = 21;
-                try {
-                    PackageInfo pi = getPackageManager().getPackageInfo(
-                            "cn.hellovpn.tvbox.shell", 0);
-                    if (pi.versionName != null) versionName = pi.versionName;
-                    if (Build.VERSION.SDK_INT >= 28) {
-                        versionCode = pi.getLongVersionCode();
-                    } else {
-                        versionCode = pi.versionCode;
-                    }
-                } catch (PackageManager.NameNotFoundException ignored) {
-                    // shelltv 未装，用缺省值。
-                }
-                Request request = new Request.Builder()
-                        .url("http://hellovpn.cn:12345/tvbox/tvbox/changelog")
-                        .header("id", id)
-                        .header("version", versionName)
-                        .header("versionCode", String.valueOf(versionCode))
+                OkHttpClient client = new OkHttpClient.Builder()
+                        .connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
+                        .readTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .build();
-                Log.i("LTvLauncher", "shelltv changelog req url=" + request.url()
-                        + " id=" + id + " headers=" + request.headers());
-                Response response = new OkHttpClient().newCall(request).execute();
+                Request request = new Request.Builder()
+                        .url("https://gitee.com/api/v5/repos/shelltv/ShellTV/releases/latest")
+                        .build();
+                Log.i("LTvLauncher", "shelltv gitee release req url=" + request.url());
+                Response response = client.newCall(request).execute();
                 String body = response.body() != null ? response.body().string() : "";
                 if (!response.isSuccessful()) {
-                    Log.e("LTvLauncher", "shelltv changelog HTTP " + response.code()
-                            + " rspHeaders=" + response.headers()
+                    Log.e("LTvLauncher", "shelltv gitee release HTTP " + response.code()
                             + " body=" + body.substring(0, Math.min(body.length(), 300)));
                     result.success(null);
                     return;
                 }
                 JSONObject jo = new JSONObject(body);
-                String pkg = jo.optString("package", "");
-                if (pkg.isEmpty()) pkg = jo.optString("packagePrompt", "");
-                if (pkg.isEmpty()) {
-                    Log.e("LTvLauncher", "shelltv changelog ok but no package field, body="
+                String url = null;
+                JSONArray assets = jo.optJSONArray("assets");
+                if (assets != null) {
+                    // 第一轮：shell 正式包（排除 prompt）；第二轮兜底：任一 _shell.apk。
+                    for (int pass = 0; pass < 2 && (url == null || url.isEmpty()); pass++) {
+                        for (int i = 0; i < assets.length(); i++) {
+                            JSONObject a = assets.getJSONObject(i);
+                            String name = a.optString("name", "");
+                            if (!name.endsWith("_shell.apk")) continue;
+                            if (pass == 0 && name.contains("prompt")) continue;
+                            String u = a.optString("browser_download_url", "");
+                            if (!u.isEmpty()) { url = u; break; }
+                        }
+                    }
+                }
+                if (url == null || url.isEmpty()) {
+                    Log.e("LTvLauncher", "shelltv gitee release ok but no shell apk, body="
                             + body.substring(0, Math.min(body.length(), 300)));
                     result.success(null);
                     return;
                 }
-                if (!pkg.startsWith("http")) {
-                    // 相对路径补前缀（与 projectUrl 一致）。
-                    pkg = "http://hellovpn.cn:12345" + (pkg.startsWith("/") ? pkg : "/tvbox" + pkg);
+                int latestCode = 0;
+                String tag = jo.optString("tag_name", "");
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("\\d+").matcher(tag);
+                if (m.find()) {
+                    try { latestCode = Integer.parseInt(m.group()); }
+                    catch (NumberFormatException ignored) { }
                 }
-                result.success(pkg);
+                Map<String, Object> out = new HashMap<>();
+                out.put("versionCode", latestCode);
+                out.put("versionName", jo.optString("name", ""));
+                out.put("url", url);
+                Log.i("LTvLauncher", "shelltv gitee release latest=" + latestCode
+                        + " url=" + url);
+                result.success(out);
             } catch (Exception e) {
-                Log.e("LTvLauncher", "shelltv changelog fail", e);
+                Log.e("LTvLauncher", "shelltv gitee release fail", e);
                 result.success(null);
             }
         }).start();
