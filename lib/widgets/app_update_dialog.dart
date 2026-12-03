@@ -72,6 +72,43 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
   // 引导进系统设置、轮询等待授权期间为 true（body 显示等待提示）。
   bool _waitingGrant = false;
 
+  // 2026-12-03 mbox 实测（用户截图）：开机弹升级时 autofocus 被主页 grid
+  // 夺走，弹窗成 orphan（焦点落在背后 SmartTube 卡片上）。照
+  // apk_install_card.dart 的解法：显式 FocusNode + postFrame 两次
+  // requestFocus 抢回 key focus。
+  late final FocusNode _actionFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    _actionFocus = FocusNode(debugLabel: 'app-update-btn');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _grabFocus();
+      Future.delayed(const Duration(milliseconds: 400), _grabFocus);
+    });
+  }
+
+  @override
+  void dispose() {
+    _actionFocus.dispose();
+    super.dispose();
+  }
+
+  /// 把 key focus 钉在本阶段默认按钮上（TV ROM 上 dialog autofocus 不够稳）。
+  void _grabFocus() {
+    if (!mounted || _stage == _Stage.downloading) return;
+    _actionFocus.requestFocus();
+  }
+
+  /// 切 stage 后重新抢焦点（noPermission/failed 的默认按钮换了实例）。
+  void _toStage(_Stage s) {
+    setState(() => _stage = s);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _grabFocus();
+      Future.delayed(const Duration(milliseconds: 400), _grabFocus);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -167,6 +204,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
           AppPillButton(
             label: l10n.appUpdateLater,
             autofocus: true,
+            focusNode: _actionFocus,
             onPressed: () => Navigator.of(context).pop(),
           ),
           AppPillButton(
@@ -179,6 +217,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
           AppPillButton(
             label: l10n.cancel,
             autofocus: true,
+            focusNode: _actionFocus,
             onPressed: () => Navigator.of(context).pop(),
           ),
           AppPillButton(
@@ -191,6 +230,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
           AppPillButton(
             label: l10n.cancel,
             autofocus: true,
+            focusNode: _actionFocus,
             onPressed: () => Navigator.of(context).pop(),
           ),
           AppPillButton(
@@ -206,7 +246,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
     final granted = await context.read<InstallService>().canInstallPackages();
     if (!mounted) return;
     if (!granted) {
-      setState(() => _stage = _Stage.noPermission);
+      _toStage(_Stage.noPermission);
       return;
     }
     final File? apk = await _downloadApk(widget.url, (received, total) {
@@ -218,7 +258,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
     });
     if (!mounted) return;
     if (apk == null) {
-      setState(() => _stage = _Stage.failed);
+      _toStage(_Stage.failed);
       return;
     }
     // 统一安装卡片：先关本引导弹窗，再弹卡片（rootNavigator 全屏弹层）。
