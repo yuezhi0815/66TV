@@ -128,7 +128,10 @@ android {
     splits {
         abi {
             // https://stackoverflow.com/a/39950584/21037183
-            enable gradle.startParameter.taskNames.any { it.contains("assembleRelease") } && System.getenv("UNIVERSAL_ONLY") != "true"
+            // 2026-12-03 用户定稿：只出一个 arm32+arm64 通用包，不再按 ABI 分包。
+            // 需要分包历史配置时把 enable 改回：
+            //   gradle.startParameter.taskNames.any { it.contains("assembleRelease") }
+            enable false
             reset()
             include "armeabi-v7a", "arm64-v8a"
             universalApk true

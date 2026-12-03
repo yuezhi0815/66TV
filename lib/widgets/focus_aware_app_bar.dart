@@ -41,8 +41,9 @@ const int kIndexNetwork = 4;
 const int kIndexWeather = 6;
 
 /// 2026-11-19 用户规则：状态栏左上角显示**构建时间**，便于双方对齐「你跑的是哪版」。
-/// 构建命令必须带 --dart-define=BUILD_TAG=$(date +%m%d-%H%M)，否则显示 dev。
-const String kBuildTag = String.fromEnvironment('BUILD_TAG', defaultValue: 'dev');
+// 构建命令带 --dart-define=BUILD_TAG=$(date +%m%d-%H%M) 时显示时间戳；
+// 不带（正式出包 ./scripts/build_apk.sh release nots）时为空、状态栏不显示。
+const String kBuildTag = String.fromEnvironment('BUILD_TAG', defaultValue: '');
 
 class FocusAwareAppBar extends StatefulWidget implements PreferredSizeWidget {
   /// True while any status-bar icon has focus. Drives the semi-transparent
@@ -224,11 +225,13 @@ class FocusAwareAppBarState extends State<FocusAwareAppBar> {
                 scrolledUnderElevation: 0,
                 backgroundColor: Colors.transparent,
                 // 版本对齐号（2026-11-19 用户规则）：状态栏左上角显示构建时间，
-                // 大字号加粗（用户明确：不怕丑，要看得清）。
-                title: Text(
-                  kBuildTag,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white70),
-                ),
+                // 大字号加粗（用户明确：不怕丑，要看得清）。正式包（无 BUILD_TAG）不显示。
+                title: kBuildTag.isEmpty
+                    ? const SizedBox.shrink()
+                    : Text(
+                        kBuildTag,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white70),
+                      ),
                 // 状态栏图标集中在右上角。
                 actions: [
                   _iconRow(context, showCaptions: focused),

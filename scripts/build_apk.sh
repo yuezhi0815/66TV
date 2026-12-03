@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 66TV APK 打包脚本
-# 用法: scripts/build_apk.sh [release|debug]   （默认 release，按用户约定 mbox 一律 release）
+# 用法: scripts/build_apk.sh [release|debug] [nots]   （默认 release；nots=无时间戳正式包）
 #
 # 产物命名约定（用户 2026-12-03 定）:
-#   66TV_<versionCode>_<release|debug>.apk
-#   有 ABI 分包时带后缀，如 66TV_10_release_arm64-v8a.apk
+#   66TV_<versionCode>_<release|debug>.apk（只出一个 arm32+arm64 通用包，不分 ABI）
+# 时间戳：默认注入 BUILD_TAG（状态栏左上角显示）；带 nots 则不注入、状态栏不显示。
 #
 # 签名环境变量：优先从环境读取，否则 source 同目录 keystore.env（gitignore，
 # 勿入库）。flutter 构建会把产物复制成 app-*.apk，构建完在此统一改名。
@@ -31,7 +31,14 @@ export FLAUNCHER_KEYSTORE_PASSWORD="${FLAUNCHER_KEYSTORE_PASSWORD:-$KEYSTORE_PAS
 export FLAUNCHER_SIGNING_KEY_PASSWORD="${FLAUNCHER_SIGNING_KEY_PASSWORD:-$KEY_PASSWORD}"
 export FLAUNCHER_SIGNING_KEY_ALIAS="${FLAUNCHER_SIGNING_KEY_ALIAS:-$KEY_ALIAS}"
 
-flutter build apk "--$MODE" --dart-define=BUILD_TAG="$(date +%m%d-%H%M)"
+NOTS="${2:-}"
+
+DART_DEFINES=()
+# 默认注入构建时间戳（状态栏左上角显示）；nots = 正式出包，不带时间戳。
+if [ "$NOTS" != "nots" ]; then
+  DART_DEFINES+=("--dart-define=BUILD_TAG=$(date +%m%d-%H%M)")
+fi
+flutter build apk "--$MODE" "${DART_DEFINES[@]}"
 
 CODE=$(grep -E '^\s*versionCode\s+[0-9]+' android/app/build.gradle | grep -oE '[0-9]+' | head -1)
 OUT="build/app/outputs/flutter-apk"
