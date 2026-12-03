@@ -167,8 +167,10 @@ class TV66AboutDialog extends StatelessWidget {
   /// 从 gitee releases（shelltv/66TV）检查最新版本，比当前新则弹升级对话框。
   Future<void> _checkUpdate(BuildContext context) async {
     try {
+      debugPrint('[about66] checkUpdate: start');
       final channel = FLauncherChannel();
       final release = await channel.fetchOwnLatestRelease();
+      debugPrint('[about66] checkUpdate: release=$release');
       if (!context.mounted || release == null) return;
       final url = release['url']?.toString() ?? '';
       if (url.isEmpty) return;
@@ -204,6 +206,8 @@ class TV66AboutDialog extends StatelessWidget {
           url: url,
         ),
       );
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[about66] checkUpdate error: $e');
+    }
   }
 }

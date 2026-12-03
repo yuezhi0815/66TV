@@ -2967,6 +2967,12 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get closeLabel;
 
+  /// No description provided for @checkUpdateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get checkUpdateLabel;
+
   /// No description provided for @donateDialogTitle.
   ///
   /// In en, this message translates to:

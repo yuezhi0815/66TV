@@ -1501,6 +1501,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get closeLabel => '关闭';
 
   @override
+  String get checkUpdateLabel => '检查更新';
+
+  @override
   String get donateDialogTitle => '支持 LTvLauncher';
 
   @override

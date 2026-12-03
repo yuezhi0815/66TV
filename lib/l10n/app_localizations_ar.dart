@@ -1501,6 +1501,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get closeLabel => 'Close';
 
   @override
+  String get checkUpdateLabel => 'Check for Updates';
+
+  @override
   String get donateDialogTitle => 'Support LTvLauncher';
 
   @override
