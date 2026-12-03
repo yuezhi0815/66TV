@@ -76,27 +76,38 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
   // 夺走，弹窗成 orphan（焦点落在背后 SmartTube 卡片上）。照
   // apk_install_card.dart 的解法：显式 FocusNode + postFrame 两次
   // requestFocus 抢回 key focus。
+  // 16:35 用户复测开机场景仍 orphan：grid 数据异步加载完（晚于两连抢）
+  // 会再次偷焦——加 500ms 周期守卫 + 包住弹窗的 FocusScope 判断焦点
+  // 是否还在弹窗内（用户在按钮间移动时不打扰，被偷到弹窗外才抢回）。
   late final FocusNode _actionFocus;
+  late final FocusScopeNode _scopeNode;
+  Timer? _focusGuard;
 
   @override
   void initState() {
     super.initState();
     _actionFocus = FocusNode(debugLabel: 'app-update-btn');
+    _scopeNode = FocusScopeNode(debugLabel: 'app-update-dialog');
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _grabFocus();
       Future.delayed(const Duration(milliseconds: 400), _grabFocus);
     });
+    _focusGuard = Timer.periodic(const Duration(milliseconds: 500), (_) => _grabFocus());
   }
 
   @override
   void dispose() {
+    _focusGuard?.cancel();
+    _scopeNode.dispose();
     _actionFocus.dispose();
     super.dispose();
   }
 
-  /// 把 key focus 钉在本阶段默认按钮上（TV ROM 上 dialog autofocus 不够稳）。
+  /// 焦点被偷到弹窗外时抢回本阶段默认按钮（TV ROM 上 dialog autofocus 不稳，
+  /// 开机时主页 grid 加载完会偷焦）。用户在弹窗内移动焦点时不打扰。
   void _grabFocus() {
     if (!mounted || _stage == _Stage.downloading) return;
+    if (_scopeNode.hasFocus) return;
     _actionFocus.requestFocus();
   }
 
@@ -112,10 +123,14 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return AppConfirmDialog(
-      title: l10n.appUpdateTitle,
-      body: _body(l10n),
-      actions: _actions(l10n),
+    // FocusScope：周期守卫靠它判断焦点是否还在弹窗内。
+    return FocusScope(
+      node: _scopeNode,
+      child: AppConfirmDialog(
+        title: l10n.appUpdateTitle,
+        body: _body(l10n),
+        actions: _actions(l10n),
+      ),
     );
   }
 
