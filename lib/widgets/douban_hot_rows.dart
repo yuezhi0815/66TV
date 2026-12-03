@@ -168,7 +168,10 @@ class _DoubanHotRowsState extends State<DoubanHotRows> {
               .addPostFrameCallback((_) => _measureHeader());
         }
         final headerH = _headerNaturalH;
-        final posterH = (headerH != null ? headerH - 36 - 16 : 164.0)
+        // 首帧兜底取 180（与非 fill 一致，也接近 1080p 实测终态
+        // headerH≈232 → 232-52=180），避免首帧 164 → 量尺后跳变造成的
+        // 「海报行上移/回弹」观感。
+        final posterH = (headerH != null ? headerH - 36 - 16 : 180.0)
             .clamp(120.0, 240.0)
             .toDouble();
         return rows(posterH);
