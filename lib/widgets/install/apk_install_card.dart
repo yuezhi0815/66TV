@@ -211,6 +211,11 @@ class _ApkInstallCardState extends State<ApkInstallCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // 2026-12-03 用户要求：安装中/加载中阶段界面居中、紧凑——
+    // 标题与内容都居中，去掉底部孤立分隔线 + 空白占位（此前下半部分
+    // 空荡荡、重心偏上，看着「不正」）。确认/完成阶段保持原左对齐版式。
+    final bool compact =
+        _phase == _InstallPhase.installing || _phase == _InstallPhase.loading;
     return Dialog(
       backgroundColor: Colors.transparent,
       child: ClipRRect(
@@ -222,7 +227,9 @@ class _ApkInstallCardState extends State<ApkInstallCard> {
             constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height * 0.86,
             ),
-            padding: const EdgeInsets.fromLTRB(32, 28, 32, 22),
+            padding: compact
+                ? const EdgeInsets.symmetric(horizontal: 32, vertical: 34)
+                : const EdgeInsets.fromLTRB(32, 28, 32, 22),
             decoration: BoxDecoration(
               color: const Color(0xFF181A22).withOpacity(0.36),
               border: Border.all(color: Colors.white.withOpacity(0.15)),
@@ -236,9 +243,12 @@ class _ApkInstallCardState extends State<ApkInstallCard> {
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  compact ? CrossAxisAlignment.center : CrossAxisAlignment.start,
               children: [
                 Text(l10n.installTitle,
+                    textAlign:
+                        compact ? TextAlign.center : TextAlign.start,
                     style: const TextStyle(
                         color: Colors.white, fontSize: 20, height: 1.5)),
                 Flexible(
@@ -247,9 +257,11 @@ class _ApkInstallCardState extends State<ApkInstallCard> {
                     child: _body(l10n),
                   ),
                 ),
-                const Divider(height: 1, color: Colors.white12),
-                const SizedBox(height: 14),
-                _buttons(l10n),
+                if (!compact) ...[
+                  const Divider(height: 1, color: Colors.white12),
+                  const SizedBox(height: 14),
+                  _buttons(l10n),
+                ],
               ],
             ),
           ),
@@ -268,18 +280,22 @@ class _ApkInstallCardState extends State<ApkInstallCard> {
       case _InstallPhase.confirm:
         return _confirmBody(l10n);
       case _InstallPhase.installing:
+        // 2026-12-03 居中紧凑版式：收紧上下留白，视觉重心居中。
         return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 30),
+            const SizedBox(height: 24),
             const CircularProgressIndicator(),
-            const SizedBox(height: 18),
+            const SizedBox(height: 20),
             Text(l10n.installingTitle,
+                textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white, fontSize: 16)),
             const SizedBox(height: 8),
             Text(l10n.installWaitConfirm,
                 style: const TextStyle(color: Colors.white54, fontSize: 12),
                 textAlign: TextAlign.center),
-            const SizedBox(height: 30),
+            const SizedBox(height: 24),
           ],
         );
       case _InstallPhase.done:
