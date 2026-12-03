@@ -351,15 +351,32 @@ class _AppsPreviewTile extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.network(
-                        item.thumbnailUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          color: Colors.white.withOpacity(0.04),
-                          child: const Icon(Icons.broken_image_outlined,
-                              color: Colors.white38),
+                      // 2026-12-03 缩略图：优先用本地缓存小图（「背景色」类别
+                      // APK 端后台生成），未命中回退网络全图。
+                      if (item.thumbnailFile != null)
+                        Image.file(
+                          File(item.thumbnailFile!),
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Image.network(
+                            item.thumbnailUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Container(
+                              color: Colors.white.withOpacity(0.04),
+                              child: const Icon(Icons.broken_image_outlined,
+                                  color: Colors.white38),
+                            ),
+                          ),
+                        )
+                      else
+                        Image.network(
+                          item.thumbnailUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Container(
+                            color: Colors.white.withOpacity(0.04),
+                            child: const Icon(Icons.broken_image_outlined,
+                                color: Colors.white38),
+                          ),
                         ),
-                      ),
                       if (selected)
                         Positioned(
                           top: 4,
