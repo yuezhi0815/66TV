@@ -993,13 +993,12 @@ public class MainActivity extends FlutterActivity {
         return tryStartActivity(direct);
     }
 
-    // 2026-12-03 从 66TV 仓库内静态 shelltv_version.json 取 ShellTV 最新版本
-    // 与 APK 下载地址（gitee raw 静态文件，不经 API v5）——与 66TV 自检升级
-    // 同款方案，彻底摆脱匿名 API 60次/小时/IP 限流（此前实测 403 导致
-    // 热播播放提示「获取下载地址失败」）。无需 token。
-    // GET https://gitee.com/shelltv/66TV/raw/main/shelltv_version.json
-    // version.json 字段：versionName / versionCode / url。
-    // 发版时更新 shelltv_version.json 的 versionCode/url 即可。
+    // 2026-12-03 从 66TV 仓库内静态 version.json 的 shelltv 子对象取
+    // ShellTV 最新版本与 APK 下载地址（gitee raw 静态文件，不经 API v5）——
+    // 与 66TV 自检升级共用一个 json，彻底摆脱匿名 API 60次/小时/IP 限流
+    // （此前实测 403 导致热播播放提示「获取下载地址失败」）。无需 token。
+    // GET https://gitee.com/shelltv/66TV/raw/main/version.json → $.shelltv
+    // 发版时更新 version.json 的 shelltv.versionCode/url 即可。
     // 返回 {versionCode, versionName, url} 给 Flutter；失败/缺字段返回 null，
     // 由弹窗走失败重试 UI。网络操作放子线程，结果经 MethodChannel.Result 异步回 Flutter。
     private void fetchShelltvDownloadUrl(MethodChannel.Result result) {
@@ -1010,7 +1009,7 @@ public class MainActivity extends FlutterActivity {
                         .readTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .build();
                 Request request = new Request.Builder()
-                        .url("https://gitee.com/shelltv/66TV/raw/main/shelltv_version.json")
+                        .url("https://gitee.com/shelltv/66TV/raw/main/version.json")
                         .build();
                 Log.i("LTvLauncher", "shelltv version.json req url=" + request.url());
                 Response response = client.newCall(request).execute();
@@ -1022,8 +1021,11 @@ public class MainActivity extends FlutterActivity {
                     return;
                 }
                 JSONObject jo = new JSONObject(body);
-                String url = jo.optString("url", "");
-                int latestCode = jo.optInt("versionCode", 0);
+                // version.json 分两部分：$.shelltv；兼容旧的单层 shelltv_version.json。
+                JSONObject o = jo.optJSONObject("shelltv");
+                if (o == null) o = jo;
+                String url = o.optString("url", "");
+                int latestCode = o.optInt("versionCode", 0);
                 if (url.isEmpty() || latestCode <= 0) {
                     Log.e("LTvLauncher", "shelltv version.json missing url/versionCode, body="
                             + body.substring(0, Math.min(body.length(), 300)));
@@ -1032,7 +1034,7 @@ public class MainActivity extends FlutterActivity {
                 }
                 Map<String, Object> out = new HashMap<>();
                 out.put("versionCode", latestCode);
-                out.put("versionName", jo.optString("versionName", ""));
+                out.put("versionName", o.optString("versionName", ""));
                 out.put("url", url);
                 Log.i("LTvLauncher", "shelltv version.json latest=" + latestCode
                         + " url=" + url);
@@ -1072,20 +1074,24 @@ public class MainActivity extends FlutterActivity {
                     return;
                 }
                 JSONObject jo = new JSONObject(body);
-                String url = jo.optString("url", "");
-                int latestCode = jo.optInt("versionCode", 0);
+                // 2026-12-03 用户要求：version.json 合并为两部分（66tv / shelltv），
+                // 各自从对应子对象读取。兼容旧的单层结构（直接含 url/versionCode）。
+                JSONObject o = jo.optJSONObject("66tv");
+                if (o == null) o = jo; // 兼容旧格式
+                String url = o.optString("url", "");
+                int latestCode = o.optInt("versionCode", 0);
                 if (url.isEmpty() || latestCode <= 0) {
                     Log.e("LTvLauncher", "own version.json missing url/versionCode, body="
                             + body.substring(0, Math.min(body.length(), 300)));
                     result.success(null);
                     return;
                 }
-                String name = jo.optString("versionName", "");
+                String name = o.optString("versionName", "");
                 if (name.isEmpty()) name = String.valueOf(latestCode);
                 Map<String, Object> out = new HashMap<>();
                 out.put("versionCode", latestCode);
                 out.put("versionName", name);
-                out.put("notes", jo.optString("notes", ""));
+                out.put("notes", o.optString("notes", ""));
                 out.put("url", url);
                 Log.i("LTvLauncher", "own update check versionCode=" + latestCode
                         + " name=" + name + " url=" + url);

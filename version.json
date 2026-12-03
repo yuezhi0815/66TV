@@ -1,6 +1,13 @@
 {
-  "versionName": "v1.0",
-  "versionCode": 10,
-  "notes": "- 初始版本\n- shelltv 整合\n- 热播推荐",
-  "url": "https://gitee.com/shelltv/66TV/releases/download/10/66TV_10_release.apk"
+  "66tv": {
+    "versionName": "v1.0",
+    "versionCode": 10,
+    "notes": "- 初始版本\n- shelltv 整合\n- 热播推荐",
+    "url": "https://gitee.com/shelltv/66TV/releases/download/10/66TV_10_release.apk"
+  },
+  "shelltv": {
+    "versionName": "shelltv_v2.1",
+    "versionCode": 21,
+    "url": "https://gitee.com/shelltv/ShellTV/releases/download/21/ShellTV_release_2.1_shell.apk"
+  }
 }
