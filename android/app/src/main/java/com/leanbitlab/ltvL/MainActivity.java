@@ -993,13 +993,13 @@ public class MainActivity extends FlutterActivity {
         return tryStartActivity(direct);
     }
 
-    // 从 gitee releases 取 shelltv 最新版本与 APK 下载地址：
-    // GET https://gitee.com/api/v5/repos/shelltv/ShellTV/releases/latest
-    // （公开仓 API 无需认证；盒外实测返回 tag_name=21 / name=shelltv_v2.1 /
-    // assets[].browser_download_url）。versionCode 取 tag_name 的数字段，
-    // versionName 取 name；下载地址优先选名字以 "_shell.apk" 结尾且不含
-    // "prompt" 的 asset（shell flavor 正式包，历史命名
-    // ShellTV_release_X.Y_shell.apk），兜底任一 _shell.apk。
+    // 2026-12-03 从 66TV 仓库内静态 shelltv_version.json 取 ShellTV 最新版本
+    // 与 APK 下载地址（gitee raw 静态文件，不经 API v5）——与 66TV 自检升级
+    // 同款方案，彻底摆脱匿名 API 60次/小时/IP 限流（此前实测 403 导致
+    // 热播播放提示「获取下载地址失败」）。无需 token。
+    // GET https://gitee.com/shelltv/66TV/raw/main/shelltv_version.json
+    // version.json 字段：versionName / versionCode / url。
+    // 发版时更新 shelltv_version.json 的 versionCode/url 即可。
     // 返回 {versionCode, versionName, url} 给 Flutter；失败/缺字段返回 null，
     // 由弹窗走失败重试 UI。网络操作放子线程，结果经 MethodChannel.Result 异步回 Flutter。
     private void fetchShelltvDownloadUrl(MethodChannel.Result result) {
@@ -1010,56 +1010,35 @@ public class MainActivity extends FlutterActivity {
                         .readTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .build();
                 Request request = new Request.Builder()
-                        .url("https://gitee.com/api/v5/repos/shelltv/ShellTV/releases/latest")
+                        .url("https://gitee.com/shelltv/66TV/raw/main/shelltv_version.json")
                         .build();
-                Log.i("LTvLauncher", "shelltv gitee release req url=" + request.url());
+                Log.i("LTvLauncher", "shelltv version.json req url=" + request.url());
                 Response response = client.newCall(request).execute();
                 String body = response.body() != null ? response.body().string() : "";
                 if (!response.isSuccessful()) {
-                    Log.e("LTvLauncher", "shelltv gitee release HTTP " + response.code()
+                    Log.e("LTvLauncher", "shelltv version.json HTTP " + response.code()
                             + " body=" + body.substring(0, Math.min(body.length(), 300)));
                     result.success(null);
                     return;
                 }
                 JSONObject jo = new JSONObject(body);
-                String url = null;
-                JSONArray assets = jo.optJSONArray("assets");
-                if (assets != null) {
-                    // 第一轮：shell 正式包（排除 prompt）；第二轮兜底：任一 _shell.apk。
-                    for (int pass = 0; pass < 2 && (url == null || url.isEmpty()); pass++) {
-                        for (int i = 0; i < assets.length(); i++) {
-                            JSONObject a = assets.getJSONObject(i);
-                            String name = a.optString("name", "");
-                            if (!name.endsWith("_shell.apk")) continue;
-                            if (pass == 0 && name.contains("prompt")) continue;
-                            String u = a.optString("browser_download_url", "");
-                            if (!u.isEmpty()) { url = u; break; }
-                        }
-                    }
-                }
-                if (url == null || url.isEmpty()) {
-                    Log.e("LTvLauncher", "shelltv gitee release ok but no shell apk, body="
+                String url = jo.optString("url", "");
+                int latestCode = jo.optInt("versionCode", 0);
+                if (url.isEmpty() || latestCode <= 0) {
+                    Log.e("LTvLauncher", "shelltv version.json missing url/versionCode, body="
                             + body.substring(0, Math.min(body.length(), 300)));
                     result.success(null);
                     return;
                 }
-                int latestCode = 0;
-                String tag = jo.optString("tag_name", "");
-                java.util.regex.Matcher m = java.util.regex.Pattern
-                        .compile("\\d+").matcher(tag);
-                if (m.find()) {
-                    try { latestCode = Integer.parseInt(m.group()); }
-                    catch (NumberFormatException ignored) { }
-                }
                 Map<String, Object> out = new HashMap<>();
                 out.put("versionCode", latestCode);
-                out.put("versionName", jo.optString("name", ""));
+                out.put("versionName", jo.optString("versionName", ""));
                 out.put("url", url);
-                Log.i("LTvLauncher", "shelltv gitee release latest=" + latestCode
+                Log.i("LTvLauncher", "shelltv version.json latest=" + latestCode
                         + " url=" + url);
                 result.success(out);
             } catch (Exception e) {
-                Log.e("LTvLauncher", "shelltv gitee release fail", e);
+                Log.e("LTvLauncher", "shelltv version.json fail", e);
                 result.success(null);
             }
         }).start();
