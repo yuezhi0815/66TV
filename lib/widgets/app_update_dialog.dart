@@ -130,14 +130,27 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
             ),
             if (notes.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(
-                l10n.appUpdateNotesLabel,
-                style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+              // 2026-12-03 用户要求：更新内容标题 + 正文居中，正文过长省略。
+              Center(
+                child: Text(
+                  l10n.appUpdateNotesLabel,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold),
+                ),
               ),
               const SizedBox(height: 4),
-              Text(
-                notes,
-                style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  notes,
+                  textAlign: TextAlign.center,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: Colors.white70, fontSize: 13, height: 1.5),
+                ),
               ),
             ],
           ],
