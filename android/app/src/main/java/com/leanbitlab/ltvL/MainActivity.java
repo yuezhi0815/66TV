@@ -1081,8 +1081,11 @@ public class MainActivity extends FlutterActivity {
                         .connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .readTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
                         .build();
+                // 2026-12-03 gitee 匿名 API 限流 60次/小时/IP，盒子 NAT 出口
+                // 易触顶 → 带 access_token（git-credentials 里的 shelltv token）
+                // 提升到 5000次/小时。token 仅 public repo 读权限，泄露风险可控。
                 Request request = new Request.Builder()
-                        .url("https://gitee.com/api/v5/repos/shelltv/66TV/releases/latest")
+                        .url("https://gitee.com/api/v5/repos/shelltv/66TV/releases/latest?access_token=87e963287d496ce56761b69000e57beb")
                         .build();
                 Log.i("LTvLauncher", "own gitee release req url=" + request.url());
                 Response response = client.newCall(request).execute();
