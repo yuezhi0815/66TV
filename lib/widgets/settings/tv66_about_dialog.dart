@@ -23,6 +23,7 @@ import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flauncher/services/app_update_service.dart';
 import 'package:flauncher/widgets/app_prompts.dart';
 import 'package:flauncher/widgets/app_update_dialog.dart';
+import 'package:flauncher/widgets/settings/wallpaper_source_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -183,21 +184,33 @@ class TV66AboutDialog extends StatelessWidget {
       final result = await AppUpdateService.check();
       debugPrint('[about66] checkUpdate: result=${result?.release}');
       if (result == null) {
-        // 2026-12-03 用户要求：检查失败也用底部 Toast（复用壁纸提示样式）。
-        messenger.showSnackBar(
-          AppToast.build('检查更新失败，请稍后重试',
-              icon: Icons.error_outline),
-        );
+        // 2026-12-03 用户要求：复用壁纸提示条（imageSnackBar，贴底全宽），
+        // 不用 AppToast 小气泡。
+        messenger.showSnackBar(imageSnackBar(
+          content: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline, color: Colors.redAccent),
+              SizedBox(width: 8),
+              Text('检查更新失败，请稍后重试'),
+            ],
+          ),
+        ));
         return;
       }
       final release = result.release;
       final info = result.localInfo;
       if (!result.hasUpdate) {
-        // 2026-12-03 用户要求：无更新用底部 Toast（复用壁纸提示样式），
-        // 3 秒自动消失，不再用普通 SnackBar。
-        messenger.showSnackBar(
-          AppToast.build('已是最新版本', icon: Icons.check_circle_outline),
-        );
+        messenger.showSnackBar(imageSnackBar(
+          content: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.check_circle_outline, color: Colors.lightGreenAccent),
+              SizedBox(width: 8),
+              Text('已是最新版本'),
+            ],
+          ),
+        ));
         return;
       }
       // navigator.context 一直存活（Navigator 是祖先，不随本 dialog 销毁），
@@ -215,9 +228,16 @@ class TV66AboutDialog extends StatelessWidget {
       );
     } catch (e) {
       debugPrint('[about66] checkUpdate error: $e');
-      messenger.showSnackBar(
-        AppToast.build('检查更新失败，请稍后重试', icon: Icons.error_outline),
-      );
+      messenger.showSnackBar(imageSnackBar(
+        content: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.error_outline, color: Colors.redAccent),
+            SizedBox(width: 8),
+            Text('检查更新失败，请稍后重试'),
+          ],
+        ),
+      ));
     }
   }
 }
