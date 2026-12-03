@@ -72,8 +72,12 @@ android {
         compileSdk 35
         minSdk 21
         targetSdk 35
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+        // 2026-12-03 定版：versionName 显示为 "1.0"、versionCode 10。
+        // pubspec 里必须写合法 semver（1.0.0+10），flutter 工具会把它原样
+        // 写进 localProperties，直接引用会得到 "1.0.0"；这里按用户要求
+        // 固定为 1.0，后续升版改这两行即可。
+        versionCode 10
+        versionName "1.0"
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
         }
