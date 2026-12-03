@@ -24,10 +24,11 @@ FLauncher（原版，etienn01）
 
 - **FLauncher** 是最早的开源 Android TV 桌面，提供了基础的电视桌面能力。
 - **LTvLauncher** 在 FLauncher 基础上大幅增强：继续观看聚合、状态栏与天气集成、全局通知浮层、主题引擎、OLED 屏保、输入源切换等。
-- **66TV** 是在 LTvLauncher 之上的二次定制分支（applicationId 为 `com.leanbitlab.ltvL.v66`），继承了 LTvLauncher 的全部能力，并在此基础上针对"用电视看片"的场景做了大量增量改造，例如：
-  - **壁纸系统**：首页壁纸轮转（可接入远程图片池），并可在系统屏保期间保持轮转以驱动屏保换图；
-  - **应用/收藏页优化**：空收藏卡片一键直达设置、应用页去模糊背景、壁纸面板 DPAD 焦点行列式遍历修复等大量遥控器可用性优化；
-  - **独立渠道**：以 66TV 名称独立发布，与上游 LTvLauncher 的发版节奏解耦。
+- **66TV** 是在 LTvLauncher 之上的二次定制分支，继承了 LTvLauncher 的全部能力的基础上，增加如下功能：
+  - **整合了ShellTV**：整合了ShellTV的视频播放能力；
+  - **增加首页概念**：将桌面分为首页和应用页；
+  - **更完善的壁纸系统**：首页壁纸轮转（可接入远程图片池），并可在系统屏保期间保持轮转以驱动屏保换图；
+  - **应用安装功能**：集成应用安装功能。
 
 因此可以简单理解为：**66TV = LTvLauncher（= FLauncher 增强版）+ 影视观看场景定制**。感谢上游 [LeanBitLab](https://github.com/leanbitlab-org) 与 [FLauncher](https://github.com/osrosal/flauncher) 的开源工作。
 
@@ -41,38 +42,17 @@ FLauncher（原版，etienn01）
     <td align="center"><b>影视详情</b></td>
     <td align="center"><b>应用分类</b></td>
     <td align="center"><b>应用安装</b></td>
-    <td align="center"><b>OLED 屏保</b></td>
   </tr>
   <tr>
     <td><img src="docs/images/screenshot_1.png" width="180" alt="Home Screen"/></td>
     <td><img src="docs/images/screenshot_2.png" width="180" alt="Movie Detail"/></td>
     <td><img src="docs/images/screenshot_3.png" width="180" alt="App Categories"/></td>
     <td><img src="docs/images/screenshot_4.png" width="180" alt="Install App"/></td>
-    <td><img src="docs/images/screensaver.gif" width="180" alt="OLED Screensaver"/></td>
   </tr>
 </table>
 
 ---
 
-## ✨ 66TV 的特色
-
-### 继承自上游的全部能力
-
-- **🎬 继续观看与频道**：自动聚合各应用的播放记录，按最近观看时间排序；媒体卡片跟随主题样式。
-- **🌤️ 状态栏与天气**：集成 Breezy Weather / Open-Meteo 本地天气，自动单位换算，状态栏实时网速监控，网络图标一键跳转系统 WiFi 设置。
-- **🔔 全局通知浮层**：在任何运行中的应用上实时接收通知提醒，提供遥控器友好的通知抽屉与屏蔽应用管理。
-- **🎨 主题与自定义**：Modern / Premium / Classic / Capsule 四套卡片主题，主题色自由搭配，日夜壁纸自动切换，侧载应用自定义 banner 图。
-- **📺 输入源与无障碍**：HDMI/AV 输入源快速切换，内置 Home 按键修复服务（Google TV / Fire TV），OLED 防烧屏屏保，按键音反馈。
-- **💾 隐私与数据**：100% 无广告、无埋点、无网络遥测；支持配置备份与恢复；分类自由排序/重命名/隐藏。
-
-### 66TV 的增量定制
-
-- **🖼️ 壁纸轮转系统**：首页壁纸支持定时轮转，可加载远程图片池；系统屏保期间保持轮转，让屏保画面持续焕新。
-- **🎮 遥控器优先**：壁纸面板、应用网格等界面全面按 DPAD 焦点遍历优化，焦点不跳、不漏、不卡边。
-- **📁 应用与收藏体验**：空收藏卡片点击直达「设置 → 应用」；应用页取消背景模糊，视觉更干净；系统设置入口更名为「更多设置」。
-- **🔧 持续的本地化修复**：中英文文案同步维护，发版节奏独立于上游。
-
----
 
 ## 📥 使用指南
 
