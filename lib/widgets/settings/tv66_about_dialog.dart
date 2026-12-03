@@ -182,13 +182,21 @@ class TV66AboutDialog extends StatelessWidget {
       debugPrint('[about66] checkUpdate: start');
       final result = await AppUpdateService.check();
       debugPrint('[about66] checkUpdate: result=${result?.release}');
-      if (result == null) return;
+      if (result == null) {
+        // 2026-12-03 用户要求：检查失败也用底部 Toast（复用壁纸提示样式）。
+        messenger.showSnackBar(
+          AppToast.build('检查更新失败，请稍后重试',
+              icon: Icons.error_outline),
+        );
+        return;
+      }
       final release = result.release;
       final info = result.localInfo;
       if (!result.hasUpdate) {
-        // 已是最新，提示一下。
+        // 2026-12-03 用户要求：无更新用底部 Toast（复用壁纸提示样式），
+        // 3 秒自动消失，不再用普通 SnackBar。
         messenger.showSnackBar(
-          const SnackBar(content: Text('已是最新版本')),
+          AppToast.build('已是最新版本', icon: Icons.check_circle_outline),
         );
         return;
       }
@@ -207,6 +215,9 @@ class TV66AboutDialog extends StatelessWidget {
       );
     } catch (e) {
       debugPrint('[about66] checkUpdate error: $e');
+      messenger.showSnackBar(
+        AppToast.build('检查更新失败，请稍后重试', icon: Icons.error_outline),
+      );
     }
   }
 }
