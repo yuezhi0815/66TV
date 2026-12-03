@@ -755,6 +755,7 @@
     "websiteLabel": "Website",
     "githubRepositoryLabel": "GitHub Repository",
     "closeLabel": "Close",
+    "checkUpdateLabel": "Check for Updates",
     "donateDialogTitle": "Support LTvLauncher",
     "donateScanHint": "Scan with your phone camera to donate:",
     "openInBrowserLabel": "Open in Browser",

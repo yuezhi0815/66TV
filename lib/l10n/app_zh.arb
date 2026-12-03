@@ -720,6 +720,7 @@
     "websiteLabel": "官方网站",
     "githubRepositoryLabel": "GitHub 仓库",
     "closeLabel": "关闭",
+    "checkUpdateLabel": "检查更新",
     "donateDialogTitle": "支持 LTvLauncher",
     "donateScanHint": "用手机相机扫码捐赠：",
     "openInBrowserLabel": "在浏览器打开",

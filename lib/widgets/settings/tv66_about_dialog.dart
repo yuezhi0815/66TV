@@ -18,10 +18,12 @@
 
 import 'dart:ui';
 
+import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
+import 'package:flauncher/widgets/app_prompts.dart';
+import 'package:flauncher/widgets/app_update_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:flauncher/widgets/app_prompts.dart';
 
 /// 2026-11-19 用户要求:【关于LTvLauncher】下方新增【关于66TV】,
 /// 界面与关于LTvLauncher类似,名称与图标改为66TV,描述为二次开发特色说明。
@@ -67,41 +69,51 @@ class TV66AboutDialog extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // 66TV Icon
-                  // 2026-11-24 用户指正：蓝边过宽——前景图撑满整个容器，
-                  // 去掉 Center+40x40 的额外留白。
-                  Container(
-                    height: 56,
-                    width: 56,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF193662),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Image.asset(
-                      "assets/ic_launcher_foreground_66tv.png",
-                      fit: BoxFit.contain,
-                    ),
+                  // 2026-12-03 用户要求：图标与文字块水平排列，
+                  // 66TV 和 v1.0 (10) 保持上下关系。
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // 66TV Icon
+                      Container(
+                        height: 56,
+                        width: 56,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF193662),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Image.asset(
+                          "assets/ic_launcher_foreground_66tv.png",
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      // 66TV + version
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text(
+                            "66TV",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            "v${packageInfo.version} (${packageInfo.buildNumber})",
+                            style: const TextStyle(
+                              color: Colors.white54,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 10),
-
-                  // Title & Version
-                  const Text(
-                    "66TV",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    "v${packageInfo.version} (${packageInfo.buildNumber})",
-                    style: const TextStyle(
-                      color: Colors.white54,
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
 
                   // Description
                   Container(
@@ -123,11 +135,25 @@ class TV66AboutDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
 
-                  // Close — 统一 AppPillButton
-                  AppPillButton(
-                    label: l10n.closeLabel,
-                    autofocus: true,
-                    onPressed: () => Navigator.of(context).pop(),
+                  // 2026-12-03 用户要求：关闭左边加【检查更新】按钮。
+                  // 点击后关闭当前对话框，走 gitee release 检查逻辑。
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AppPillButton(
+                        label: l10n.checkUpdateLabel,
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                          await _checkUpdate(context);
+                        },
+                      ),
+                      const SizedBox(width: 12),
+                      AppPillButton(
+                        label: l10n.closeLabel,
+                        autofocus: true,
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -136,5 +162,48 @@ class TV66AboutDialog extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// 从 gitee releases（shelltv/66TV）检查最新版本，比当前新则弹升级对话框。
+  Future<void> _checkUpdate(BuildContext context) async {
+    try {
+      final channel = FLauncherChannel();
+      final release = await channel.fetchOwnLatestRelease();
+      if (!context.mounted || release == null) return;
+      final url = release['url']?.toString() ?? '';
+      if (url.isEmpty) return;
+      final tag = release['tag']?.toString() ?? '';
+      final info = await PackageInfo.fromPlatform();
+      if (!context.mounted) return;
+      final tagNum = int.tryParse(tag.trim());
+      final bool newer;
+      if (tagNum != null) {
+        final code = int.tryParse(info.buildNumber);
+        newer = code != null && tagNum > code;
+      } else {
+        final remote = parseVersionParts(tag);
+        final local = parseVersionParts(info.version);
+        newer = remote != null && local != null && isVersionNewer(remote, local);
+      }
+      if (!newer) {
+        // 已是最新，提示一下。
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('已是最新版本')),
+        );
+        return;
+      }
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => AppUpdateDialog(
+          channel: channel,
+          currentVersion: info.version,
+          releaseName: release['versionName']?.toString() ?? '',
+          releaseTag: tag,
+          notes: release['notes']?.toString() ?? '',
+          url: url,
+        ),
+      );
+    } catch (_) {}
   }
 }
