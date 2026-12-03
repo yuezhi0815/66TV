@@ -38,7 +38,7 @@ import 'package:provider/provider.dart';
 import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/widgets/douban_hot_rows.dart';
 import 'package:flauncher/widgets/app_update_dialog.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'package:flauncher/services/app_update_service.dart';
 import 'package:flauncher/widgets/continue_watching_row.dart';
 import 'package:flauncher/widgets/install/apk_install_card.dart';
 import 'package:flauncher/providers/watch_next_service.dart';
@@ -192,31 +192,21 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
       await Future<void>.delayed(const Duration(seconds: 2));
       if (!mounted) return;
       _appUpdateChecked = true;
-      final channel = FLauncherChannel();
-      final release = await channel.fetchOwnLatestRelease();
-      if (!mounted || release == null) return;
-      final url = release['url']?.toString() ?? '';
-      if (url.isEmpty) return;
-      // 版本比对（2026-12-03 定）：version.json 的 versionCode 是整数，
-      // 直接与本地 buildNumber 比，远端新才弹。
-      final remoteCode = release['versionCode'] is int
-          ? release['versionCode'] as int
-          : int.tryParse(release['versionCode']?.toString() ?? '');
-      final info = await PackageInfo.fromPlatform();
-      if (!mounted) return;
-      final int? code = int.tryParse(info.buildNumber);
-      final bool newer = remoteCode != null && code != null && remoteCode > code;
-      if (!newer) return;
+      final result = await AppUpdateService.check();
+      if (!mounted || result == null || !result.hasUpdate) return;
+      final release = result.release;
+      final info = result.localInfo;
+      final remoteCode = release['versionCode'];
       debugPrint('[app-update] newer release: versionCode=$remoteCode local=${info.version}+${info.buildNumber}');
       await showDialog(
         context: context,
         barrierDismissible: false,
         builder: (_) => AppUpdateDialog(
-          channel: channel,
+          channel: FLauncherChannel(),
           currentVersion: info.version,
           releaseName: release['versionName']?.toString() ?? '',
           notes: release['notes']?.toString() ?? '',
-          url: url,
+          url: release['url']?.toString() ?? '',
         ),
       );
     } catch (_) {}

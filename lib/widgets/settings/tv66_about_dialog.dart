@@ -20,6 +20,7 @@ import 'dart:ui';
 
 import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
+import 'package:flauncher/services/app_update_service.dart';
 import 'package:flauncher/widgets/app_prompts.dart';
 import 'package:flauncher/widgets/app_update_dialog.dart';
 import 'package:flutter/material.dart';
@@ -168,20 +169,12 @@ class TV66AboutDialog extends StatelessWidget {
   Future<void> _checkUpdate(BuildContext context) async {
     try {
       debugPrint('[about66] checkUpdate: start');
-      final channel = FLauncherChannel();
-      final release = await channel.fetchOwnLatestRelease();
-      debugPrint('[about66] checkUpdate: release=$release');
-      if (!context.mounted || release == null) return;
-      final url = release['url']?.toString() ?? '';
-      if (url.isEmpty) return;
-      final remoteCode = release['versionCode'] is int
-          ? release['versionCode'] as int
-          : int.tryParse(release['versionCode']?.toString() ?? '');
-      final info = await PackageInfo.fromPlatform();
-      if (!context.mounted) return;
-      final code = int.tryParse(info.buildNumber);
-      final bool newer = remoteCode != null && code != null && remoteCode > code;
-      if (!newer) {
+      final result = await AppUpdateService.check();
+      debugPrint('[about66] checkUpdate: result=${result?.release}');
+      if (!context.mounted || result == null) return;
+      final release = result.release;
+      final info = result.localInfo;
+      if (!result.hasUpdate) {
         // 已是最新，提示一下。
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('已是最新版本')),
@@ -192,11 +185,11 @@ class TV66AboutDialog extends StatelessWidget {
         context: context,
         barrierDismissible: false,
         builder: (_) => AppUpdateDialog(
-          channel: channel,
+          channel: FLauncherChannel(),
           currentVersion: info.version,
           releaseName: release['versionName']?.toString() ?? '',
           notes: release['notes']?.toString() ?? '',
-          url: url,
+          url: release['url']?.toString() ?? '',
         ),
       );
     } catch (e) {
