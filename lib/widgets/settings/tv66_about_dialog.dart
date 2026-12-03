@@ -144,8 +144,14 @@ class TV66AboutDialog extends StatelessWidget {
                       AppPillButton(
                         label: l10n.checkUpdateLabel,
                         onPressed: () async {
-                          Navigator.of(context).pop();
-                          await _checkUpdate(context);
+                          // 2026-12-03 修复：先在 pop 前存下祖先 state（Navigator /
+                          // ScaffoldMessenger 不随本 dialog 销毁），pop 后再用它们
+                          // 弹窗/提示——否则传进去的 context 已 unmounted，
+                          // 检查完什么都不显示（用户反馈「检查更新没提示」）。
+                          final navigator = Navigator.of(context);
+                          final messenger = ScaffoldMessenger.of(context);
+                          navigator.pop();
+                          await _checkUpdate(navigator, messenger);
                         },
                       ),
                       const SizedBox(width: 12),
@@ -165,24 +171,31 @@ class TV66AboutDialog extends StatelessWidget {
     );
   }
 
-  /// 从 gitee releases（shelltv/66TV）检查最新版本，比当前新则弹升级对话框。
-  Future<void> _checkUpdate(BuildContext context) async {
+  /// 从 version.json 检查最新版本，比当前新则弹升级对话框。
+  /// 传 NavigatorState / ScaffoldMessengerState 而非 dialog 的 context——
+  /// 本 dialog 在调用前已 pop，其 context 已 unmounted，用它会静默失败。
+  Future<void> _checkUpdate(
+    NavigatorState navigator,
+    ScaffoldMessengerState messenger,
+  ) async {
     try {
       debugPrint('[about66] checkUpdate: start');
       final result = await AppUpdateService.check();
       debugPrint('[about66] checkUpdate: result=${result?.release}');
-      if (!context.mounted || result == null) return;
+      if (result == null) return;
       final release = result.release;
       final info = result.localInfo;
       if (!result.hasUpdate) {
         // 已是最新，提示一下。
-        ScaffoldMessenger.of(context).showSnackBar(
+        messenger.showSnackBar(
           const SnackBar(content: Text('已是最新版本')),
         );
         return;
       }
+      // navigator.context 一直存活（Navigator 是祖先，不随本 dialog 销毁），
+      // 用它 showDialog 才能正确套 Dialog 样式且不被 unmounted context 吞掉。
       await showDialog(
-        context: context,
+        context: navigator.context,
         barrierDismissible: false,
         builder: (_) => AppUpdateDialog(
           channel: FLauncherChannel(),
