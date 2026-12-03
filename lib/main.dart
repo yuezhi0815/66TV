@@ -40,6 +40,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:flauncher/providers/builtin_pools_service.dart';
 import 'package:flauncher/providers/remote_background_service.dart';
 
 import 'flauncher_app.dart';
@@ -154,10 +155,13 @@ Future<void> main() async {
             }),
         ChangeNotifierProvider(create: (_) => LauncherState()),
         ChangeNotifierProvider(create: (_) => NetworkService(fLauncherChannel)),
-        // lazy: false → 应用启动即后台拉取 /wallpaper/all 全部类别并缓存
-        // （壁纸「系统自带」图池 + 主题页「背景色」共用）。必须在 WallpaperService
-        // 之前创建（WallpaperService 构造依赖它）。
-        ChangeNotifierProvider(lazy: false, create: (_) => RemoteBackgroundService(fLauncherChannel)),
+        // 2026-12-03 壁纸池/应用池下沉到 APK 内置源：BuiltinPoolsService
+        // 启动即后台同步一次、之后每小时一次（gitee 直取，不经前端
+        // 服务器）。RemoteBackgroundService 变成它的适配层（保留旧 API
+        // 签名，调用方零改动）。必须 lazy:false 且先于 WallpaperService。
+        ChangeNotifierProvider(lazy: false, create: (_) => BuiltinPoolsService()),
+        ChangeNotifierProvider(lazy: false, create: (context) => RemoteBackgroundService(
+            fLauncherChannel, Provider.of<BuiltinPoolsService>(context, listen: false))),
         ChangeNotifierProvider(
             create: (context) {
               SettingsService settingsService = Provider.of(context, listen: false);

@@ -6,20 +6,18 @@
  */
 
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flauncher/providers/apps_service.dart';
 import 'package:flauncher/providers/backup_service.dart';
+import 'package:flauncher/providers/builtin_pools_service.dart';
 import 'package:flauncher/providers/install_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/widgets/settings/focusable_settings_tile.dart';
 import 'package:flauncher/widgets/side_panel_dialog.dart';
 import 'package:flauncher/widgets/install/apk_install_card.dart';
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 class InstallPanel extends StatefulWidget {
@@ -508,9 +506,11 @@ class _PushPageState extends State<PushPage> {
 // apk_install_card.dart 的 showApkInstallDialog（rootNavigator 全屏卡片，
 // 内含 loading/confirm/installing/done 四态，安装流程与旧三页一致）。
 
-// ============ 常备应用（服务器推荐列表，2026-11-18 用户要求） ============
-// 数据接口：GET {origin}/apks/all，Header id=base64(deviceId)。
-// 列表项点按 → 下载到临时目录 → 走统一确认页安装流程。
+// ============ 常备应用（内置应用池，2026-12-03 起） ============
+// 数据源：BuiltinPoolsService 同步 shelltv/apks release tag=all 的附件
+// （apk=应用本体、同名 png=应用图标），启动时同步一次、之后每小时一次。
+// 参考前端 leo.tvbox.website.apks.Gitee.java（服务关停后逻辑下沉到 APK）。
+// 列表项点按 → 下载到 filesDir/apks_cache → 走统一确认页安装流程。
 
 class SystemAppsPage extends StatefulWidget {
   static const String routeName = "install_system_apps";
@@ -522,10 +522,6 @@ class SystemAppsPage extends StatefulWidget {
 }
 
 class _SystemAppsPageState extends State<SystemAppsPage> {
-  static const String _apiUrl = "http://hellovpn.cn:12345/tvbox/tvbox/apks/all";
-
-  List<dynamic>? _items;
-  String? _error;
   int? _downloading;
   int _received = 0;
   int _total = 0;
@@ -534,15 +530,13 @@ class _SystemAppsPageState extends State<SystemAppsPage> {
   void initState() {
     super.initState();
     _cleanLeftovers();
-    _load();
   }
 
-  /// 清理上次下载留下的 apk：缓存目录系统只在存储紧张时才回收，不可靠；
-  /// 此目录下的 .apk 全部来自本功能，进入页面即清（确认页/安装进程只
-  /// 依赖本次新下载的文件）。
+  /// 清理上次下载留下的 apk：filesDir/apks_cache 下的 .apk 全部来自本
+  /// 功能，进入页面即清（确认页/安装进程只依赖本次新下载的文件）。
   Future<void> _cleanLeftovers() async {
     try {
-      final dir = await getTemporaryDirectory();
+      final dir = await BuiltinPoolsService.appsCacheDirFuture;
       await for (final f in dir.list()) {
         if (f is File && f.path.toLowerCase().endsWith(".apk")) {
           await f.delete();
@@ -551,50 +545,19 @@ class _SystemAppsPageState extends State<SystemAppsPage> {
     } catch (_) {}
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _error = null;
-      _items = null;
-    });
-    try {
-      final deviceId = await FLauncherChannel().getDeviceId() ?? "ltvlauncher";
-      final encodedId = base64Encode(utf8.encode(deviceId));
-      final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
-      final request = await client.getUrl(Uri.parse(_apiUrl));
-      request.headers.set("id", encodedId);
-      final response =
-          await request.close().timeout(const Duration(seconds: 15));
-      if (response.statusCode != 200) {
-        throw StateError("HTTP ${response.statusCode}");
-      }
-      final body = await response.transform(utf8.decoder).join();
-      client.close();
-      final list = (json.decode(body) as List<dynamic>);
-      // 服务器列表可能含重复项，按文件名去重。
-      final seen = <String>{};
-      final deduped =
-          list.where((e) => seen.add((e["name"] ?? "").toString())).toList();
-      if (mounted) setState(() => _items = deduped);
-    } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
-    }
-  }
-
-  Future<void> _download(int index) async {
-    final item = _items![index];
-    final url = (item["url"] ?? "").toString();
-    final name = (item["name"] ?? "app.apk").toString();
-    if (url.isEmpty) return;
+  Future<void> _download(int index, List<BuiltinAppItem> items) async {
+    final item = items[index];
+    if (item.downloadUrl.isEmpty) return;
     setState(() {
       _downloading = index;
       _received = 0;
       _total = 0;
     });
     try {
-      final dir = await getTemporaryDirectory();
-      final file = File("${dir.path}/$name");
+      final dir = await BuiltinPoolsService.appsCacheDirFuture;
+      final file = File("${dir.path}/${item.name}");
       final client = HttpClient();
-      final request = await client.getUrl(Uri.parse(url));
+      final request = await client.getUrl(Uri.parse(item.downloadUrl));
       final response = await request.close();
       if (response.statusCode != 200) {
         throw StateError("下载失败 HTTP ${response.statusCode}");
@@ -625,6 +588,9 @@ class _SystemAppsPageState extends State<SystemAppsPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final pools = context.watch<BuiltinPoolsService>();
+    final items = pools.apps;
+    final error = pools.error;
 
     return Column(
       children: [
@@ -638,7 +604,7 @@ class _SystemAppsPageState extends State<SystemAppsPage> {
               children: [
                 Text(
                   AppLocalizations.of(context)!.downloadingProgress(
-                    (_items![_downloading!]["appName"] ?? "").toString(),
+                    items[_downloading!].appName,
                     formatBytes(_received),
                     _total > 0 ? " / ${formatBytes(_total)}" : "",
                   ),
@@ -654,40 +620,39 @@ class _SystemAppsPageState extends State<SystemAppsPage> {
           const Divider(),
         ],
         Expanded(
-          child: _items == null && _error == null
+          child: items.isEmpty && error == null
               ? const Center(child: CircularProgressIndicator())
-              : _error != null && _items == null
+              : items.isEmpty
                   ? Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(AppLocalizations.of(context)!.loadFailed(_error ?? ''),
+                          Text(AppLocalizations.of(context)!.loadFailed(error ?? ''),
                               style: theme.textTheme.bodyMedium
                                   ?.copyWith(color: Colors.redAccent)),
                           const SizedBox(height: 16),
-                          FilledButton(autofocus: true, onPressed: _load, child: Text(AppLocalizations.of(context)!.retry)),
+                          FilledButton(
+                              autofocus: true,
+                              onPressed: () => context.read<BuiltinPoolsService>().sync(),
+                              child: Text(AppLocalizations.of(context)!.retry)),
                         ],
                       ),
                     )
                   : ListView(
                       children: [
-                        for (var i = 0; i < _items!.length; i++)
+                        for (var i = 0; i < items.length; i++)
                           FocusableSettingsTile(
                             autofocus: i == 0,
-                            leading: _buildIcon(_items![i]),
+                            leading: _buildIcon(items[i]),
                             title: Text(
-                              (_items![i]["appName"] ?? _items![i]["name"] ?? "").toString(),
+                              items[i].appName,
                               style: theme.textTheme.bodyMedium,
                             ),
                             trailing: _downloading == i
                                 ? null
-                                : Text(
-                                    formatBytes((_items![i]["size"] as num?)?.toInt() ?? 0),
-                                    style: theme.textTheme.bodySmall
-                                        ?.copyWith(color: Colors.white54),
-                                  ),
+                                : const Icon(Icons.download_outlined, size: 20),
                             onPressed:
-                                _downloading != null ? null : () => _download(i),
+                                _downloading != null ? null : () => _download(i, items),
                           ),
                       ],
                     ),
@@ -696,13 +661,12 @@ class _SystemAppsPageState extends State<SystemAppsPage> {
     );
   }
 
-  Widget _buildIcon(dynamic item) {
-    final iconUrl = (item["icon"] ?? "").toString();
-    if (iconUrl.isEmpty) {
+  Widget _buildIcon(BuiltinAppItem item) {
+    if (item.iconUrl.isEmpty) {
       return const Icon(Icons.android, size: 36);
     }
     return Image.network(
-      iconUrl,
+      item.iconUrl,
       width: 36,
       height: 36,
       fit: BoxFit.contain,

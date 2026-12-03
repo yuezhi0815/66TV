@@ -4,8 +4,8 @@ import 'package:flauncher/flauncher_channel.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 import 'package:flauncher/providers/apps_service.dart';
 import 'package:flauncher/providers/backup_service.dart';
+import 'package:flauncher/providers/builtin_pools_service.dart';
 import 'package:flauncher/providers/install_service.dart';
-import 'package:flauncher/providers/remote_background_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/widgets/app_prompts.dart';
 import 'package:flauncher/widgets/install/install_panel.dart';
@@ -246,8 +246,8 @@ class _BackupManagerPageState extends State<BackupManagerPage>
       await backupService.importBackup(entry.file, settingsService);
       settingsService.reload();
       await appsService.refreshState();
-      // 2026-11-18 恢复后重拉壁纸接口缓存（备份不含 remote_bg_all_cache）。
-      unawaited(context.read<RemoteBackgroundService>().fetch());
+      // 2026-11-18 恢复后重拉内置池缓存（备份不含 builtin 池缓存）。
+      unawaited(context.read<BuiltinPoolsService>().sync());
       if (mounted) {
         // 2026-12-03 用户要求：恢复成功改为 Toast 提示（复用壁纸提示的
         // 底部状态栏样式，3 秒自动消失），不再弹确认框。
