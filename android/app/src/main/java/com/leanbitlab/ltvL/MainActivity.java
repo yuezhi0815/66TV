@@ -1070,9 +1070,9 @@ public class MainActivity extends FlutterActivity {
     // 也无需在 APK 内嵌 access_token（此前 token 方案 ea35b8a 已撤销）。
     // GET https://gitee.com/shelltv/66TV/raw/main/version.json
     // OkHttp 默认跟随 302 跳到 raw.giteeusercontent.com 取正文。
-    // version.json 字段：tag / versionName / versionCode / notes / url，
-    // 与旧 releases API 返回结构一致，Dart 侧无需改动。
-    // 发版时更新 version.json 里的 tag/versionCode/url/notes 即可。
+    // version.json 字段：versionName / versionCode / notes / url。
+    // 版本比对用 versionCode（int），不再用 tag。
+    // 发版时更新 version.json 里的 versionCode/url/notes/versionName 即可。
     private void fetchOwnLatestRelease(MethodChannel.Result result) {
         new Thread(() -> {
             try {
@@ -1094,23 +1094,21 @@ public class MainActivity extends FlutterActivity {
                 }
                 JSONObject jo = new JSONObject(body);
                 String url = jo.optString("url", "");
-                String tag = jo.optString("tag", "");
-                if (url.isEmpty() || tag.isEmpty()) {
-                    Log.e("LTvLauncher", "own version.json missing url/tag, body="
+                int latestCode = jo.optInt("versionCode", 0);
+                if (url.isEmpty() || latestCode <= 0) {
+                    Log.e("LTvLauncher", "own version.json missing url/versionCode, body="
                             + body.substring(0, Math.min(body.length(), 300)));
                     result.success(null);
                     return;
                 }
-                int latestCode = jo.optInt("versionCode", 0);
                 String name = jo.optString("versionName", "");
-                if (name.isEmpty()) name = tag;
+                if (name.isEmpty()) name = String.valueOf(latestCode);
                 Map<String, Object> out = new HashMap<>();
                 out.put("versionCode", latestCode);
                 out.put("versionName", name);
-                out.put("tag", tag);
                 out.put("notes", jo.optString("notes", ""));
                 out.put("url", url);
-                Log.i("LTvLauncher", "own update check latest=" + latestCode
+                Log.i("LTvLauncher", "own update check versionCode=" + latestCode
                         + " name=" + name + " url=" + url);
                 result.success(out);
             } catch (Exception e) {

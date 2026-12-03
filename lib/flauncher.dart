@@ -197,26 +197,17 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
       if (!mounted || release == null) return;
       final url = release['url']?.toString() ?? '';
       if (url.isEmpty) return;
-      final tag = release['tag']?.toString() ?? '';
+      // 版本比对（2026-12-03 定）：version.json 的 versionCode 是整数，
+      // 直接与本地 buildNumber 比，远端新才弹。
+      final remoteCode = release['versionCode'] is int
+          ? release['versionCode'] as int
+          : int.tryParse(release['versionCode']?.toString() ?? '');
       final info = await PackageInfo.fromPlatform();
       if (!mounted) return;
-      // 版本比对（2026-12-03 定）：tag 是纯整数时按构建号比 versionCode
-      // （约定：发行版 tag = 目标 versionCode，如 tag 11 对应 code 11）；
-      // 带小数的 tag（如 "1.1"）回退按 versionName 逐项比。
-      // 注意：若发行版 tag 比新装包的 code 还大（测试资产 code 没跟上），
-      // 升级后会再弹一次——属数据不一致，正常发布无此问题。
-      final tagNum = int.tryParse(tag.trim());
-      final bool newer;
-      if (tagNum != null) {
-        final code = int.tryParse(info.buildNumber);
-        newer = code != null && tagNum > code;
-      } else {
-        final remote = parseVersionParts(tag);
-        final local = parseVersionParts(info.version);
-        newer = remote != null && local != null && isVersionNewer(remote, local);
-      }
+      final int? code = int.tryParse(info.buildNumber);
+      final bool newer = remoteCode != null && code != null && remoteCode > code;
       if (!newer) return;
-      debugPrint('[app-update] newer release: tag=$tag local=${info.version}+${info.buildNumber}');
+      debugPrint('[app-update] newer release: versionCode=$remoteCode local=${info.version}+${info.buildNumber}');
       await showDialog(
         context: context,
         barrierDismissible: false,
@@ -224,7 +215,6 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
           channel: channel,
           currentVersion: info.version,
           releaseName: release['versionName']?.toString() ?? '',
-          releaseTag: tag,
           notes: release['notes']?.toString() ?? '',
           url: url,
         ),

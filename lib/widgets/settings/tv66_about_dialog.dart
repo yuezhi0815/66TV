@@ -174,19 +174,13 @@ class TV66AboutDialog extends StatelessWidget {
       if (!context.mounted || release == null) return;
       final url = release['url']?.toString() ?? '';
       if (url.isEmpty) return;
-      final tag = release['tag']?.toString() ?? '';
+      final remoteCode = release['versionCode'] is int
+          ? release['versionCode'] as int
+          : int.tryParse(release['versionCode']?.toString() ?? '');
       final info = await PackageInfo.fromPlatform();
       if (!context.mounted) return;
-      final tagNum = int.tryParse(tag.trim());
-      final bool newer;
-      if (tagNum != null) {
-        final code = int.tryParse(info.buildNumber);
-        newer = code != null && tagNum > code;
-      } else {
-        final remote = parseVersionParts(tag);
-        final local = parseVersionParts(info.version);
-        newer = remote != null && local != null && isVersionNewer(remote, local);
-      }
+      final code = int.tryParse(info.buildNumber);
+      final bool newer = remoteCode != null && code != null && remoteCode > code;
       if (!newer) {
         // 已是最新，提示一下。
         ScaffoldMessenger.of(context).showSnackBar(
@@ -201,7 +195,6 @@ class TV66AboutDialog extends StatelessWidget {
           channel: channel,
           currentVersion: info.version,
           releaseName: release['versionName']?.toString() ?? '',
-          releaseTag: tag,
           notes: release['notes']?.toString() ?? '',
           url: url,
         ),

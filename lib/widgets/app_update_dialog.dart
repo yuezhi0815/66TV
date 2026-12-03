@@ -1,8 +1,8 @@
 /*
  * 66TV 自检升级对话框（2026-12-03 用户要求）。
  * 启动后从 gitee releases（shelltv/66TV）取最新发行版，比当前版本新则弹此框：
- *   1) 版本比对：tag（如 "9"、"1.1"）与本地 versionName（如 "1.0"）拆数字段
- *      逐项比，远端新才弹（测试发行 tag=9 > 本地 1.0）；
+ *   1) 版本比对：version.json 的 versionCode（int）与本地 buildNumber 比，
+ *      远端新才弹；
  *   2) 弹窗展示版本概要（release body，用户明确要求）；
  *   3) 同意升级 → 检查「安装未知应用」权限（未授权引导开启并轮询等待）→
  *      下载 APK（看门狗三层兜底，移植自 shelltv_install_dialog.dart 的
@@ -23,31 +23,12 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
-/// 把 "9" / "1.0" / "v2.1.3" 这类字符串拆成数字段；无法解析返回 null。
-List<int>? parseVersionParts(String s) {
-  final m = RegExp(r'\d+(?:\.\d+)*').firstMatch(s);
-  if (m == null) return null;
-  return m.group(0)!.split('.').map(int.parse).toList();
-}
-
-/// remote 比 local 新才 true（逐项比，短者补 0）。
-bool isVersionNewer(List<int> remote, List<int> local) {
-  final len = remote.length > local.length ? remote.length : local.length;
-  for (var i = 0; i < len; i++) {
-    final r = i < remote.length ? remote[i] : 0;
-    final l = i < local.length ? local[i] : 0;
-    if (r != l) return r > l;
-  }
-  return false;
-}
-
 enum _Stage { confirm, noPermission, downloading, failed }
 
 class AppUpdateDialog extends StatefulWidget {
   final FLauncherChannel channel;
   final String currentVersion;
   final String releaseName;
-  final String releaseTag;
   final String notes;
   final String url;
 
@@ -56,7 +37,6 @@ class AppUpdateDialog extends StatefulWidget {
     required this.channel,
     required this.currentVersion,
     required this.releaseName,
-    required this.releaseTag,
     required this.notes,
     required this.url,
   });
@@ -145,8 +125,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
           children: [
             Text(
               '${l10n.appUpdateCurrentLabel}：v${widget.currentVersion}    '
-              '${l10n.appUpdateNewLabel}：${widget.releaseName}'
-              '${widget.releaseTag.isNotEmpty && widget.releaseTag != widget.releaseName ? '（${widget.releaseTag}）' : ''}',
+              '${l10n.appUpdateNewLabel}：${widget.releaseName}',
               style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
             ),
             if (notes.isNotEmpty) ...[
