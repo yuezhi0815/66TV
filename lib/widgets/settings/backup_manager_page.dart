@@ -249,21 +249,12 @@ class _BackupManagerPageState extends State<BackupManagerPage>
       // 2026-11-18 恢复后重拉壁纸接口缓存（备份不含 remote_bg_all_cache）。
       unawaited(context.read<RemoteBackgroundService>().fetch());
       if (mounted) {
-        showDialog(
-          context: context,
-          // 2026-11-23 用户要求：所有对话框采用统一标准模板（app_prompts.dart）。
-          builder: (dialogContext) => AppConfirmDialog(
-            title: AppLocalizations.of(context)!.restoreSuccess,
-            body: Text(AppLocalizations.of(context)!.restoreSuccessBody),
-            actions: [
-              AppPillButton(
-                label: localizations.ok,
-                primary: true,
-                autofocus: true,
-                onPressed: () => Navigator.of(dialogContext).pop(),
-              ),
-            ],
-          ),
+        // 2026-12-03 用户要求：恢复成功改为 Toast 提示（复用壁纸提示的
+        // 底部状态栏样式，3 秒自动消失），不再弹确认框。
+        AppToast.show(
+          context,
+          text: AppLocalizations.of(context)!.restoreSuccessBody,
+          icon: Icons.check_circle_outline,
         );
       }
     } catch (e) {
