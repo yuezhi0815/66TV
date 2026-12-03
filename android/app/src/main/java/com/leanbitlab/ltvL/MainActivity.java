@@ -993,8 +993,7 @@ public class MainActivity extends FlutterActivity {
         return tryStartActivity(direct);
     }
 
-    // 2026-12-03 用户要求:弃用 hellovpn changelog 接口（hellovpn.cn:12345），
-    // 改从 gitee releases 取 shelltv 最新版本与 APK 下载地址：
+    // 从 gitee releases 取 shelltv 最新版本与 APK 下载地址：
     // GET https://gitee.com/api/v5/repos/shelltv/ShellTV/releases/latest
     // （公开仓 API 无需认证；盒外实测返回 tag_name=21 / name=shelltv_v2.1 /
     // assets[].browser_download_url）。versionCode 取 tag_name 的数字段，
