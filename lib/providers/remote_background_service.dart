@@ -49,15 +49,12 @@ class RemoteBackgroundItem {
     );
   }
 
-  /// 图池地址规整（2026-12-02）：服务器清单把 315 张图指向私有仓 shelltv/66TV
-  /// （raw 全 403），回退到公开的 shelltv/ShellTV（master 分支，路径一致）。
-  static String poolUrl(String url) {
-    if (url.isEmpty) return url;
-    const old66 = "gitee.com/shelltv/66TV/raw/main";
-    const newShell = "gitee.com/shelltv/ShellTV/raw/master";
-    if (url.contains(old66)) return url.replaceFirst(old66, newShell);
-    return url;
-  }
+  /// 图池地址规整（2026-12-02 引入，2026-12-03 停用）：当年服务器清单把
+  /// 315 张图指向私有仓 shelltv/66TV（raw 全 403），回退到公开的
+  /// shelltv/ShellTV（master 分支）。12-03 实证：66TV 仓 raw 已恢复 200
+  /// （权限调整），而 ShellTV 仓并无 wallpaper 目录（404）——重写反而把
+  /// 全部图池指死。故停用作恒等映射，保留函数是为兼容旧缓存调用点。
+  static String poolUrl(String url) => url;
 }
 
 /// 主题页「背景色」数据源：拉取接口中 category == 背景色 的壁纸列表。
