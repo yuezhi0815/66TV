@@ -8,6 +8,7 @@ import 'package:flauncher/providers/builtin_pools_service.dart';
 import 'package:flauncher/providers/install_service.dart';
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flauncher/widgets/app_prompts.dart';
+import 'package:flauncher/widgets/settings/wallpaper_source_widgets.dart';
 import 'package:flauncher/widgets/install/install_panel.dart';
 import 'package:flauncher/widgets/settings/focusable_settings_tile.dart';
 import 'package:flutter/material.dart';
@@ -249,12 +250,20 @@ class _BackupManagerPageState extends State<BackupManagerPage>
       // 2026-11-18 恢复后重拉内置池缓存（备份不含 builtin 池缓存）。
       unawaited(context.read<BuiltinPoolsService>().sync());
       if (mounted) {
-        // 2026-12-03 用户要求：恢复成功改为 Toast 提示（复用壁纸提示的
-        // 底部状态栏样式，3 秒自动消失），不再弹确认框。
-        AppToast.show(
-          context,
-          text: AppLocalizations.of(context)!.restoreSuccessBody,
-          icon: Icons.check_circle_outline,
+        // 2026-12-04 用户要求：与「更换壁纸」的「已更换」提示统一，
+        // 用贴底全宽状态条（imageSnackBar），不用悬浮小气泡 AppToast。
+        ScaffoldMessenger.of(context).showSnackBar(
+          imageSnackBar(
+            content: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.check_circle_outline,
+                    color: Colors.lightGreenAccent),
+                const SizedBox(width: 8),
+                Text(AppLocalizations.of(context)!.restoreSuccessBody),
+              ],
+            ),
+          ),
         );
       }
     } catch (e) {

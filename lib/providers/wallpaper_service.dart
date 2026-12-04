@@ -154,6 +154,17 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
   bool _lastBgAutoUpdateEnabled = false;
   int _lastBgAutoUpdateIntervalMinutes = 30;
   String _lastBackgroundSourceType = WALLPAPER_SOURCE_NONE;
+  /// 2026-12-04：主页壁纸配置签名（图源/URL/文件夹/类别/模糊/频率/开关），
+  /// 任一变化且处于自动更新模式时立即取一张，不等下一轮 timer。
+  String _lastHomeWallpaperConfig = "";
+
+  /// 主页壁纸相关设置的当前值拼串，用于检测「配置被调整」。
+  String _homeWallpaperConfig() {
+    final s = _settingsService;
+    return "${s.wallpaperSourceType}|${s.wallpaperUrl}|${s.wallpaperFolderPath}|"
+        "${s.wallpaperCategories.join(',')}|${s.wallpaperBlurLevel}|"
+        "${s.autoUpdateWallpaper}|${s.wallpaperUpdateIntervalMinutes}";
+  }
 
   void _onSettingsChanged() {
     final enabled = _settingsService.timeBasedWallpaperEnabled;
@@ -167,16 +178,25 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     final interval = _settingsService.wallpaperUpdateIntervalMinutes;
     if (autoUpdate != _lastAutoUpdateEnabled ||
         interval != _lastAutoUpdateIntervalMinutes) {
-      final becameEnabled = autoUpdate && !_lastAutoUpdateEnabled;
       _lastAutoUpdateEnabled = autoUpdate;
       _lastAutoUpdateIntervalMinutes = interval;
       debugPrint(
           "LTV-WP settings changed: autoUpdate=$autoUpdate interval=$interval");
       _rescheduleAutoUpdateTimer();
-      if (becameEnabled) {
-        unawaited(fetchChannel(channelHome));
-      }
     }
+
+    // 2026-12-04 用户要求：每次调整主页壁纸（图源/URL/文件夹/类别/模糊/
+    // 频率/自动开关），只要处于自动更新模式就立即取一张，不必等下一轮
+    // 定时器，否则看不出设置是否生效。用 _initialized 门控避开启动期，
+    // 与上面 becameEnabled 的立即取图合并到此，避免重复取两张。
+    final homeConfig = _homeWallpaperConfig();
+    if (_initialized &&
+        homeConfig != _lastHomeWallpaperConfig &&
+        _settingsService.autoUpdateWallpaper) {
+      debugPrint("LTV-WP home config changed: immediate fetch");
+      unawaited(fetchChannel(channelHome));
+    }
+    _lastHomeWallpaperConfig = homeConfig;
 
     final bgAutoUpdate = _settingsService.backgroundAutoUpdate;
     final bgInterval = _settingsService.backgroundUpdateIntervalMinutes;
@@ -289,6 +309,7 @@ class WallpaperService extends ChangeNotifier with WidgetsBindingObserver {
     _lastBgAutoUpdateIntervalMinutes =
         _settingsService.backgroundUpdateIntervalMinutes;
     _lastBackgroundSourceType = _settingsService.backgroundSourceType;
+    _lastHomeWallpaperConfig = _homeWallpaperConfig();
     _initialized = true;
     debugPrint("LTV-WP init: bgSource=${_settingsService.backgroundSourceType} "
         "appsBg=${_remoteAppsBackground != null ? "LEGACY_REMOTE(${_remoteAppsBackgroundUrl})" : "none"}");

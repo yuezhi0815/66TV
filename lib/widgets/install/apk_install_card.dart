@@ -299,48 +299,54 @@ class _ApkInstallCardState extends State<ApkInstallCard> {
           ],
         );
       case _InstallPhase.done:
-        return Column(
-          children: [
-            const SizedBox(height: 20),
-            Icon(
-              _handedOff
-                  ? Icons.open_in_new
-                  : _doneSuccess
-                      ? Icons.check_circle
-                      : Icons.error,
-              size: 60,
-              color: _handedOff
-                  ? Colors.lightBlueAccent
-                  : _doneSuccess
-                      ? Colors.green
-                      : Colors.redAccent,
-            ),
-            const SizedBox(height: 14),
-            Text(
-              _handedOff
-                  ? l10n.installHandoffTitle
-                  : _doneSuccess
-                      ? l10n.installSuccessTitle
-                      : l10n.installFailedTitle,
-              style: const TextStyle(color: Colors.white, fontSize: 17),
-            ),
-            if (_handedOff) ...[
-              const SizedBox(height: 8),
-              Text(
-                l10n.installHandoffMessage,
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
-                textAlign: TextAlign.center,
+        // 2026-12-04 用户要求：图标、标题、小字整体居中（外层 Column
+        // 左对齐会让内容块 wrap 后靠左，需撑满宽度再居中）。
+        return SizedBox(
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 20),
+              Icon(
+                _handedOff
+                    ? Icons.open_in_new
+                    : _doneSuccess
+                        ? Icons.check_circle
+                        : Icons.error,
+                size: 60,
+                color: _handedOff
+                    ? Colors.lightBlueAccent
+                    : _doneSuccess
+                        ? Colors.green
+                        : Colors.redAccent,
               ),
-            ] else if (_doneDetail.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 14),
               Text(
-                _doneDetail,
-                style: const TextStyle(color: Colors.white54, fontSize: 12),
-                textAlign: TextAlign.center,
+                _handedOff
+                    ? l10n.installHandoffTitle
+                    : _doneSuccess
+                        ? l10n.installSuccessTitle
+                        : l10n.installFailedTitle,
+                style: const TextStyle(color: Colors.white, fontSize: 17),
               ),
+              if (_handedOff) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.installHandoffMessage,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  textAlign: TextAlign.center,
+                ),
+              ] else if (_doneDetail.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _doneDetail,
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              const SizedBox(height: 20),
             ],
-            const SizedBox(height: 20),
-          ],
+          ),
         );
     }
   }
