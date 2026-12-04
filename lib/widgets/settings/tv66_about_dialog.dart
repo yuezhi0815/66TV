@@ -137,6 +137,13 @@ class TV66AboutDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
 
+                  // 2026-12-04 用户要求：加「Gitee 仓库（使用说明）」长按钮，
+                  // 样式同【关于LTvLauncher】的 _LinkButton，跳转仓库主页。
+                  _GiteeLinkButton(
+                    accentColor: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: 14),
+
                   // 2026-12-03 用户要求：关闭左边加【检查更新】按钮。
                   // 点击后关闭当前对话框，走 gitee release 检查逻辑。
                   Row(
@@ -239,5 +246,70 @@ class TV66AboutDialog extends StatelessWidget {
         ),
       ));
     }
+  }
+}
+
+/// 2026-12-04：「Gitee 仓库（使用说明）」长按钮，样式复用
+/// 【关于LTvLauncher】的 _LinkButton（同款焦点态），跳转 Gitee 仓库主页。
+class _GiteeLinkButton extends StatefulWidget {
+  final Color accentColor;
+
+  const _GiteeLinkButton({required this.accentColor});
+
+  @override
+  State<_GiteeLinkButton> createState() => _GiteeLinkButtonState();
+}
+
+class _GiteeLinkButtonState extends State<_GiteeLinkButton> {
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    const url = "https://gitee.com/shelltv/66TV";
+    return Actions(
+      actions: <Type, Action<Intent>>{
+        ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) => FLauncherChannel().openUrl(url)),
+        ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+            onInvoke: (_) => FLauncherChannel().openUrl(url)),
+      },
+      child: Focus(
+        onFocusChange: (hasFocus) => setState(() => _focused = hasFocus),
+        child: GestureDetector(
+          onTap: () => FLauncherChannel().openUrl(url),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: _focused
+                  ? widget.accentColor.withOpacity(0.2)
+                  : Colors.white.withOpacity(0.06),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: _focused ? widget.accentColor : Colors.transparent,
+                width: _focused ? 2 : 0,
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.code,
+                    size: 16,
+                    color: _focused ? Colors.white : Colors.white70),
+                const SizedBox(width: 8),
+                const Text(
+                  "Gitee 仓库（使用说明）",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
