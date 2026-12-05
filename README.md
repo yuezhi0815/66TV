@@ -31,7 +31,7 @@ FLauncher（原版，etienn01）
   - **应用安装功能**：集成应用安装功能。
 
 因此可以简单理解为：**66TV = LTvLauncher（= FLauncher 增强版）+ 影视观看场景定制**。感谢上游 [LeanBitLab](https://github.com/leanbitlab-org) 与 [FLauncher](https://github.com/osrosal/flauncher) 的开源工作。
-
+  - **联系作者**: QQ_ 3877275490，邮件_ 3877275490@qq.com
 ---
 
 ## 📸 截图
